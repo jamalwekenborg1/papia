@@ -1,0 +1,93 @@
+# Papia – databank: lessen en audio toevoegen
+
+Alle leerinhoud staat in **`src/data/`**. Elk bestand is gewone TypeScript met
+korte hulpfuncties, zodat je regels kunt kopiëren en aanpassen. Na het wijzigen:
+`npm test` (controleert de databank) en `npm run build`.
+
+| Bestand | Inhoud |
+|---|---|
+| `words.ts` | Woorden / flitskaarten |
+| `sentences.ts` | Zinnen voor meerkeuze, zinnen bouwen en vertalen |
+| `grammar.ts` | Grammatica-uitleg, ezelsbruggetjes en invulvragen |
+| `conversations.ts` | Praktische gesprekken |
+| `lessons.ts` | Dagelijkse lessen (volgorde = leerroute) |
+| `audio.ts` | Losse audiotracks (luisteroefeningen) |
+| `categories.ts` | De 8 categorieën |
+| `types.ts` | Beschrijving van alle velden |
+
+## Woord toevoegen (`words.ts`)
+
+```ts
+w('palu', 'palu', 'boom', 'vakantie'),
+w('kunuku', 'kunuku', 'platteland / buitengebied', 'vakantie', { audio: 'audio/woorden/kunuku.mp3' }),
+w('twijfel', 'woord', 'betekenis', 'eten', { review: true, note: 'Spelling controleren' }),
+```
+
+Het id krijgt automatisch het voorvoegsel `w-`. Voeg het woord ook toe aan een les
+in `lessons.ts` (de test controleert dat elk woord in een les zit).
+
+## Zin toevoegen (`sentences.ts`)
+
+```ts
+s('e17', 'Mi ke un djus di fruta.', 'Ik wil een vruchtensap.', 'eten', ['ke'], {
+  altNl: ['Ik wil graag een vruchtensap.'],   // extra goede Nederlandse antwoorden
+  alt: ['...'],                                // extra goede Papiamentse antwoorden
+  audio: 'audio/zinnen/e17.mp3'
+}),
+```
+
+Het vierde argument is de lijst met **grammatica** die in de zin voorkomt
+(`ta, a, lo, ke, mester, por, no, tin, pasobra, pero, i, unda, kiko, ken, kuantu`).
+Dit is belangrijk: de **herhalingsmodus** toont alleen zinnen waarvan alle
+grammatica al geleerd is. De test waarschuwt als je een tag vergeet.
+
+Uit elke zin maakt de app automatisch 4 herhalingsvragen (meerkeuze, zinnen
+bouwen en vertalen in beide richtingen).
+
+## Les toevoegen (`lessons.ts`)
+
+```ts
+L('24', 'Op de markt', 'winkelen', [],          // [] = geen nieuwe grammatica
+  ['tienda', 'kumpra'],                          // woord-ids zonder "w-"
+  ['w1', 'w5'],                                  // zin-ids zonder "s-"
+  'Korte beschrijving.', 'c-markt'),             // optioneel gesprek
+```
+
+Regel (automatisch getest): een les mag alleen zinnen gebruiken met grammatica
+die in deze of een eerdere les is geïntroduceerd.
+
+## Gesprek toevoegen (`conversations.ts`)
+
+```ts
+{
+  id: 'c-bakker', title: 'Bij de bakker', situation: 'Je koopt brood.',
+  category: 'winkelen', emoji: '🥖',
+  audio: 'audio/gesprekken/bakker.mp3',          // optioneel: hele gesprek
+  lines: [
+    l('Jij', 'Bon dia. Mi ke pan, por fabor.', 'Goedemorgen. Ik wil brood, alstublieft.', { audio: 'audio/gesprekken/bakker-1.mp3' }),
+    l('Verkoper', 'Bon dia! ...', '...', { review: true })
+  ]
+}
+```
+
+De spreker **`Jij`** is de leerling: die zinnen worden verborgen in de oefenmodus
+en gevraagd in de gespreksquiz.
+
+## Audio (MP3) toevoegen
+
+1. Zet het bestand in `public/audio/…`, bijvoorbeeld `public/audio/woorden/awa.mp3`.
+2. Koppel het in de databank **zonder** `public/`: `audio: 'audio/woorden/awa.mp3'`.
+   Dit kan bij woorden, zinnen, gespreksregels, hele gesprekken en grammatica-voorbeelden.
+3. Losse tracks (zonder woord/zin) zet je in `audio.ts`.
+4. `npm run build` – alle MP3's in `public/audio` worden automatisch in de
+   offline-cache gezet (max. 15 MB per bestand).
+
+Aanbevolen: mono, 64–96 kbps, korte bestanden per woord/zin.
+Een luidsprekerknop verschijnt automatisch zodra er audio gekoppeld is.
+
+## Twijfelachtige vertalingen
+
+Zet `review: true` (en eventueel `note: '…'`) bij alles wat nog niet door een
+moedertaalspreker (Curaçao) is gecontroleerd. In de app krijgt het een oranje
+**⚠ controle**-label en staat het op de pagina *Meer → Ter controle*, waar je de
+lijst kunt kopiëren. Na controle: verwijder `review: true`.

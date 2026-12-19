@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-lagoon-50: #effbf8;
+  --color-lagoon-100: #d5f4ec;
+  --color-lagoon-200: #ade8da;
+  --color-lagoon-300: #79d5c3;
+  --color-lagoon-400: #43baa6;
+  --color-lagoon-500: #22a08d;
+  --color-lagoon-600: #168073;
+  --color-lagoon-700: #15675e;
+  --color-lagoon-800: #15524c;
+  --color-lagoon-900: #144440;
+  --color-sea-50: #eff8ff;
+  --color-sea-100: #dbeefe;
+  --color-sea-200: #bfe2fe;
+  --color-sea-300: #93d0fd;
+  --color-sea-400: #60b5fa;
+  --color-sea-500: #3b96f6;
+  --color-sea-600: #2579eb;
+  --color-sea-700: #1d63d8;
+  --color-sea-800: #1e50af;
+  --color-sea-900: #1e468a;
+  --color-sand: #f7fbfa;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-sand text-slate-800 antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility card {
+  @apply rounded-3xl bg-white p-5 shadow-[0_2px_12px_rgba(15,80,90,0.07)] ring-1 ring-slate-900/5;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-semibold transition active:scale-[0.98] disabled:opacity-40 disabled:active:scale-100;
+}
+@utility btn-primary {
+  @apply btn bg-lagoon-600 text-white shadow-sm hover:bg-lagoon-700;
+}
+@utility btn-sea {
+  @apply btn bg-sea-600 text-white shadow-sm hover:bg-sea-700;
+}
+@utility btn-ghost {
+  @apply btn bg-white text-lagoon-800 ring-1 ring-lagoon-200 hover:bg-lagoon-50;
+}
+@utility chip {
+  @apply rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition;
+}
+@utility option {
+  @apply w-full rounded-2xl border-2 border-slate-200 bg-white px-4 py-3.5 text-left font-medium transition active:scale-[0.99];
+}
+
+@keyframes pop {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-pop {
+  animation: pop 0.22s ease-out;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+.animate-shake {
+  animation: shake 0.25s ease-in-out 2;
+}
+
+.flip {
+  perspective: 1200px;
+}
+.flip-inner {
+  transition: transform 0.45s;
+  transform-style: preserve-3d;
+}
+.flip-inner.flipped {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Grid-items mogen krimpen zodat lange (afgekapte) tekst niet buiten beeld loopt. */
+.grid > * {
+  min-width: 0;
+}

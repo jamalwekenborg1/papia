@@ -1,0 +1,201 @@
+import type { CategoryId, GrammarId, Sentence } from './types';
+
+/**
+ * ZINNEN – basis voor meerkeuze, zinnen bouwen en zelfstandig vertalen.
+ *
+ * s('id', 'Papiamentu', 'Nederlands', 'categorie', ['grammatica', ...], { extra })
+ * - grammatica: welke grammatica-onderdelen in de zin voorkomen. De
+ *   herhalingsmodus gebruikt dit om nooit nieuwe grammatica te tonen.
+ * - extra: { alt: [...andere goede pap-vertalingen], altNl: [...], review: true, note, audio }
+ */
+const s = (
+  id: string,
+  pap: string,
+  nl: string,
+  category: CategoryId,
+  grammar: GrammarId[] = [],
+  extra: Partial<Sentence> = {}
+): Sentence => ({ id: `s-${id}`, pap, nl, category, grammar, ...extra });
+
+const CHECK = { review: true };
+
+export const sentences: Sentence[] = [
+  // ── Kennismaken ─────────────────────────────────────────
+  s('k1', 'Bon dia, kon ta bai?', 'Goedemorgen, hoe gaat het?', 'kennismaken', ['ta']),
+  s('k2', 'Mi ta bon, danki.', 'Het gaat goed met me, dank je.', 'kennismaken', ['ta'], {
+    altNl: ['Ik ben goed, dank je.', 'Goed, dank je.']
+  }),
+  s('k3', 'Kon bo yama?', 'Hoe heet je?', 'kennismaken'),
+  s('k4', 'Mi yama Anna.', 'Ik heet Anna.', 'kennismaken'),
+  s('k5', 'Di unda bo ta?', 'Waar kom je vandaan?', 'kennismaken', ['unda', 'ta']),
+  s('k6', 'Mi ta di Hulanda.', 'Ik kom uit Nederland.', 'kennismaken', ['ta']),
+  s('k7', 'Kuantu aña bo tin?', 'Hoe oud ben je?', 'kennismaken', ['kuantu', 'tin']),
+  s('k8', 'Mi tin trinta aña.', 'Ik ben dertig jaar.', 'kennismaken', ['tin'], {
+    altNl: ['Ik ben dertig jaar oud.', 'Ik ben 30 jaar.']
+  }),
+  s('k9', 'Ken bo ta?', 'Wie ben jij?', 'kennismaken', ['ken', 'ta'], { altNl: ['Wie ben je?'] }),
+  s('k10', 'Esaki ta mi amigu Marco.', 'Dit is mijn vriend Marco.', 'kennismaken', ['ta']),
+  s('k11', 'Mi ta papia un tiki Papiamentu.', 'Ik spreek een beetje Papiamentu.', 'kennismaken', ['ta']),
+  s('k12', 'Bo ta papia Hulandes?', 'Spreek je Nederlands?', 'kennismaken', ['ta']),
+  s('k13', 'Mi no ta komprondé.', 'Ik begrijp het niet.', 'kennismaken', ['no', 'ta'], {
+    altNl: ['Ik begrijp niet.', 'Ik snap het niet.']
+  }),
+  s('k14', 'Bo por papia mas pokopoko?', 'Kun je langzamer praten?', 'kennismaken', ['por'], {
+    ...CHECK,
+    note: 'Spelling "pokopoko" / "poko poko" controleren.',
+    altNl: ['Kun je langzamer spreken?']
+  }),
+  s('k15', 'Mi ta biba na Amsterdam.', 'Ik woon in Amsterdam.', 'kennismaken', ['ta']),
+  s('k16', 'Unda bo ta biba?', 'Waar woon je?', 'kennismaken', ['unda', 'ta']),
+  s('k17', 'Mi ta siña Papiamentu.', 'Ik leer Papiamentu.', 'kennismaken', ['ta'], {
+    altNl: ['Ik ben Papiamentu aan het leren.']
+  }),
+  s('k18', 'Mi ta di Hulanda, pero mi ta biba na Kòrsou.', 'Ik kom uit Nederland, maar ik woon op Curaçao.', 'kennismaken', ['ta', 'pero']),
+  s('k19', 'Mi yama Anna i e ta mi amiga.', 'Ik heet Anna en zij is mijn vriendin.', 'kennismaken', ['i', 'ta']),
+
+  // ── Eten en drinken ─────────────────────────────────────
+  s('e1', 'Mi tin hamber.', 'Ik heb honger.', 'eten', ['tin']),
+  s('e2', 'Mi tin set.', 'Ik heb dorst.', 'eten', ['tin']),
+  s('e3', 'Mi ke awa.', 'Ik wil water.', 'eten', ['ke']),
+  s('e4', 'Mi ke un kòfi, por fabor.', 'Ik wil een koffie, alsjeblieft.', 'eten', ['ke'], {
+    altNl: ['Ik wil graag een koffie, alsjeblieft.']
+  }),
+  s('e5', 'Mi ta kome piská.', 'Ik eet vis.', 'eten', ['ta'], { altNl: ['Ik ben vis aan het eten.'] }),
+  s('e6', 'Mi no ta kome karni.', 'Ik eet geen vlees.', 'eten', ['no', 'ta']),
+  s('e7', 'Mi a kome galiña.', 'Ik heb kip gegeten.', 'eten', ['a'], { altNl: ['Ik at kip.'] }),
+  s('e8', 'E kuminda ta dushi.', 'Het eten is lekker.', 'eten', ['ta']),
+  s('e9', 'Kiko bo ke bebe?', 'Wat wil je drinken?', 'eten', ['kiko', 'ke']),
+  s('e10', 'Tin pan i keshi.', 'Er is brood en kaas.', 'eten', ['tin', 'i']),
+  s('e11', 'Mi ke aros, pero no batata.', 'Ik wil rijst, maar geen aardappel.', 'eten', ['ke', 'pero', 'no']),
+  s('e12', 'Mi mester bebe awa, pasobra ta hasi kalor.', 'Ik moet water drinken, want het is warm.', 'eten', ['mester', 'pasobra', 'ta'], {
+    altNl: ['Ik moet water drinken, omdat het warm is.']
+  }),
+  s('e13', 'Lo mi kome funchi mañan.', 'Ik zal morgen funchi eten.', 'eten', ['lo'], {
+    altNl: ['Morgen eet ik funchi.', 'Ik ga morgen funchi eten.']
+  }),
+  s('e14', 'Mi por haña un otro serbes?', 'Mag ik nog een bier?', 'eten', ['por'], {
+    ...CHECK,
+    altNl: ['Kan ik nog een bier krijgen?']
+  }),
+  s('e15', 'Mi gusta pastechi.', 'Ik houd van pastechi.', 'eten', [], {
+    altNl: ['Ik vind pastechi lekker.']
+  }),
+  s('e16', 'Kuantu pastechi bo ke?', 'Hoeveel pastechi wil je?', 'eten', ['kuantu', 'ke']),
+
+  // ── Restaurants ─────────────────────────────────────────
+  s('r1', 'Un mesa pa dos, por fabor.', 'Een tafel voor twee, alstublieft.', 'restaurant', [], {
+    altNl: ['Een tafel voor twee, alsjeblieft.']
+  }),
+  s('r2', 'E kuenta, por fabor.', 'De rekening, alstublieft.', 'restaurant', [], {
+    altNl: ['De rekening, alsjeblieft.']
+  }),
+  s('r3', 'Kiko bo ta rekomendá?', 'Wat raad je aan?', 'restaurant', ['kiko', 'ta'], {
+    ...CHECK,
+    altNl: ['Wat raadt u aan?']
+  }),
+  s('r4', 'Mi por haña e menu, por fabor?', 'Mag ik de menukaart, alstublieft?', 'restaurant', ['por'], CHECK),
+  s('r5', 'E kuminda tabata masha dushi.', 'Het eten was heel lekker.', 'restaurant', ['ta']),
+  s('r6', 'Unda e baño ta?', 'Waar is het toilet?', 'restaurant', ['unda', 'ta']),
+  s('r7', 'Ken ta paga?', 'Wie betaalt?', 'restaurant', ['ken', 'ta']),
+  s('r8', 'Kuantu e kuminda ta kosta?', 'Hoeveel kost het eten?', 'restaurant', ['kuantu', 'ta']),
+  s('r9', 'Mi ke piská, pasobra mi no ta kome karni.', 'Ik wil vis, want ik eet geen vlees.', 'restaurant', ['ke', 'pasobra', 'no', 'ta']),
+  s('r10', 'Tin un mesa pafó?', 'Is er een tafel buiten?', 'restaurant', ['tin']),
+  s('r11', 'Mi por paga ku karchi?', 'Kan ik met (de) kaart betalen?', 'restaurant', ['por'], {
+    ...CHECK,
+    note: 'Woord voor bankpas/kaart ("karchi") controleren.'
+  }),
+  s('r12', 'Nos ke dos serbes i un awa.', 'Wij willen twee bier en een water.', 'restaurant', ['ke', 'i']),
+
+  // ── Dagelijkse gesprekken ───────────────────────────────
+  s('d1', 'Kiko bo ta hasi?', 'Wat ben je aan het doen?', 'dagelijks', ['kiko', 'ta'], { altNl: ['Wat doe je?'] }),
+  s('d2', 'Mi ta traha.', 'Ik ben aan het werk.', 'dagelijks', ['ta'], { altNl: ['Ik werk.'] }),
+  s('d3', 'Mi mester bai trabou.', 'Ik moet naar mijn werk.', 'dagelijks', ['mester'], {
+    altNl: ['Ik moet naar het werk.', 'Ik moet naar werk gaan.']
+  }),
+  s('d4', 'Ki ora ta?', 'Hoe laat is het?', 'dagelijks'),
+  s('d5', 'Awe ta hasi kalor.', 'Het is warm vandaag.', 'dagelijks', ['ta'], { altNl: ['Vandaag is het warm.'] }),
+  s('d6', 'Mi ta kansá.', 'Ik ben moe.', 'dagelijks', ['ta']),
+  s('d7', 'Mi no sa.', 'Ik weet het niet.', 'dagelijks', ['no'], { altNl: ['Ik weet niet.'] }),
+  s('d8', 'Mi tin un ruman homber.', 'Ik heb een broer.', 'dagelijks', ['tin']),
+  s('d9', 'Unda bo kas ta?', 'Waar is je huis?', 'dagelijks', ['unda', 'ta']),
+  s('d10', 'Mi no por bin, pasobra mi ta malu.', 'Ik kan niet komen, want ik ben ziek.', 'dagelijks', ['no', 'por', 'pasobra', 'ta']),
+  s('d11', 'Mi mama i mi tata ta na kas.', 'Mijn moeder en mijn vader zijn thuis.', 'dagelijks', ['i', 'ta']),
+  s('d12', 'Ayera mi a traha.', 'Gisteren heb ik gewerkt.', 'dagelijks', ['a'], { altNl: ['Ik heb gisteren gewerkt.'] }),
+  s('d13', 'Ken ta bo amigu?', 'Wie is je vriend?', 'dagelijks', ['ken', 'ta']),
+  s('d14', 'Pasa un bon dia!', 'Fijne dag!', 'dagelijks', [], { altNl: ['Prettige dag!', 'Een fijne dag!'] }),
+  s('d15', 'Mi ta kontentu.', 'Ik ben blij.', 'dagelijks', ['ta']),
+  s('d16', 'Mi ke drumi, pero mi mester traha.', 'Ik wil slapen, maar ik moet werken.', 'dagelijks', ['ke', 'pero', 'mester']),
+
+  // ── Voetbal ─────────────────────────────────────────────
+  s('v1', 'Mi ta wak e wega.', 'Ik kijk naar de wedstrijd.', 'voetbal', ['ta']),
+  s('v2', 'Ken a gana?', 'Wie heeft gewonnen?', 'voetbal', ['ken', 'a']),
+  s('v3', 'Kòrsou a gana!', 'Curaçao heeft gewonnen!', 'voetbal', ['a']),
+  s('v4', 'Nos a pèrdè.', 'Wij hebben verloren.', 'voetbal', ['a']),
+  s('v5', 'E hungadó a hasi un gol.', 'De speler heeft een doelpunt gemaakt.', 'voetbal', ['a'], {
+    ...CHECK,
+    note: 'Mogelijk is "a marka un gol" gangbaarder.'
+  }),
+  s('v6', 'Mi ta hunga futbòl.', 'Ik speel voetbal.', 'voetbal', ['ta']),
+  s('v7', 'Mañan Kòrsou lo hunga.', 'Morgen speelt Curaçao.', 'voetbal', ['lo'], {
+    ...CHECK,
+    note: 'Woordvolgorde met lo controleren ("Mañan lo Kòrsou hunga").',
+    altNl: ['Curaçao speelt morgen.', 'Morgen zal Curaçao spelen.']
+  }),
+  s('v8', 'E wega tabata bon, pero nos a pèrdè.', 'De wedstrijd was goed, maar we hebben verloren.', 'voetbal', ['ta', 'pero', 'a']),
+  s('v9', 'Mi no por hunga futbòl bon.', 'Ik kan niet goed voetballen.', 'voetbal', ['no', 'por']),
+  s('v10', 'Ken ta hunga awe?', 'Wie speelt er vandaag?', 'voetbal', ['ken', 'ta'], { altNl: ['Wie speelt vandaag?'] }),
+  s('v11', 'Mi ke wak futbòl, pasobra Kòrsou ta hunga.', 'Ik wil voetbal kijken, want Curaçao speelt.', 'voetbal', ['ke', 'pasobra', 'ta']),
+
+  // ── Winkelen ────────────────────────────────────────────
+  s('w1', 'Kuantu esaki ta kosta?', 'Hoeveel kost dit?', 'winkelen', ['kuantu', 'ta']),
+  s('w2', 'E ta muchu karu.', 'Het is te duur.', 'winkelen', ['ta']),
+  s('w3', 'E ta barata.', 'Het is goedkoop.', 'winkelen', ['ta']),
+  s('w4', 'Mi ta buska sapatu.', 'Ik zoek schoenen.', 'winkelen', ['ta']),
+  s('w5', 'Mi ke kumpra esaki.', 'Ik wil dit kopen.', 'winkelen', ['ke']),
+  s('w6', 'Mi no tin plaka.', 'Ik heb geen geld.', 'winkelen', ['no', 'tin']),
+  s('w7', 'Mi a kumpra paña.', 'Ik heb kleren gekocht.', 'winkelen', ['a'], { altNl: ['Ik heb kleding gekocht.'] }),
+  s('w8', 'Mi por purba esaki?', 'Mag ik dit passen?', 'winkelen', ['por'], { altNl: ['Kan ik dit passen?', 'Mag ik dit proberen?'] }),
+  s('w9', 'Unda e tienda ta?', 'Waar is de winkel?', 'winkelen', ['unda', 'ta']),
+  s('w10', 'Mi mester kumpra pan i lechi.', 'Ik moet brood en melk kopen.', 'winkelen', ['mester', 'i']),
+  s('w11', 'Bo tin esaki na blou?', 'Heb je dit in het blauw?', 'winkelen', ['tin'], CHECK),
+  s('w12', 'Mi ta wak so, danki.', 'Ik kijk alleen even, dank je.', 'winkelen', ['ta'], CHECK),
+
+  // ── Vakantie ────────────────────────────────────────────
+  s('h1', 'Unda e playa ta?', 'Waar is het strand?', 'vakantie', ['unda', 'ta']),
+  s('h2', 'Mi ta bai playa.', 'Ik ga naar het strand.', 'vakantie', ['ta']),
+  s('h3', 'E laman ta bunita.', 'De zee is mooi.', 'vakantie', ['ta']),
+  s('h4', 'Unda e hotèl ta?', 'Waar is het hotel?', 'vakantie', ['unda', 'ta']),
+  s('h5', 'Mi a yega ayera.', 'Ik ben gisteren aangekomen.', 'vakantie', ['a']),
+  s('h6', 'Aki ta masha bunita.', 'Het is hier heel mooi.', 'vakantie', ['ta']),
+  s('h7', 'Mi ke landa, pero e awa ta friu.', 'Ik wil zwemmen, maar het water is koud.', 'vakantie', ['ke', 'pero', 'ta']),
+  s('h8', 'Lo nos bai sambuyá mañan.', 'We gaan morgen duiken.', 'vakantie', ['lo'], {
+    altNl: ['Wij zullen morgen gaan duiken.', 'Morgen gaan we duiken.']
+  }),
+  s('h9', 'Mi ke hür un outo.', 'Ik wil een auto huren.', 'vakantie', ['ke'], {
+    ...CHECK,
+    note: 'Spelling van "hür" (huren) controleren.'
+  }),
+  s('h10', 'Mi ta di vakashon.', 'Ik ben op vakantie.', 'vakantie', ['ta'], CHECK),
+  s('h11', 'Lo mi bolbe bin!', 'Ik kom terug!', 'vakantie', ['lo'], {
+    ...CHECK,
+    altNl: ['Ik zal terugkomen!']
+  }),
+  s('h12', 'Tin bùs pa Punda?', 'Is er een bus naar Punda?', 'vakantie', ['tin'], CHECK),
+
+  // ── Verleden, heden en toekomst ─────────────────────────
+  s('t1', 'Mi ta kome.', 'Ik eet.', 'tijd', ['ta'], { altNl: ['Ik ben aan het eten.'] }),
+  s('t2', 'Mi a kome.', 'Ik heb gegeten.', 'tijd', ['a'], { altNl: ['Ik at.'] }),
+  s('t3', 'Lo mi kome.', 'Ik zal eten.', 'tijd', ['lo'], { altNl: ['Ik ga eten.'] }),
+  s('t4', 'Mi tabata kome.', 'Ik was aan het eten.', 'tijd', ['ta']),
+  s('t5', 'Lo mi bai mañan.', 'Ik ga morgen.', 'tijd', ['lo'], { altNl: ['Ik zal morgen gaan.'] }),
+  s('t6', 'Mi a bai ayera.', 'Ik ben gisteren gegaan.', 'tijd', ['a'], { altNl: ['Ik ging gisteren.'] }),
+  s('t7', 'E ta papia awor.', 'Hij praat nu.', 'tijd', ['ta'], { altNl: ['Zij praat nu.', 'Hij is nu aan het praten.', 'Zij is nu aan het praten.'] }),
+  s('t8', 'E no a traha.', 'Hij heeft niet gewerkt.', 'tijd', ['no', 'a'], { altNl: ['Zij heeft niet gewerkt.'] }),
+  s('t9', 'Kiko bo a hasi ayera?', 'Wat heb je gisteren gedaan?', 'tijd', ['kiko', 'a']),
+  s('t10', 'Kiko lo bo hasi mañan?', 'Wat ga je morgen doen?', 'tijd', ['kiko', 'lo'], { altNl: ['Wat zul je morgen doen?'] }),
+  s('t11', 'Nan a bai kas.', 'Ze zijn naar huis gegaan.', 'tijd', ['a'], { altNl: ['Zij zijn naar huis gegaan.'] }),
+  s('t12', 'Ayera mi a kome, awe mi ta kome i mañan lo mi kome.', 'Gisteren at ik, vandaag eet ik en morgen zal ik eten.', 'tijd', ['a', 'ta', 'lo', 'i']),
+  s('t13', 'Mi no ta bai awe, pasobra mi ta kansá.', 'Ik ga vandaag niet, want ik ben moe.', 'tijd', ['no', 'ta', 'pasobra'])
+];
+
+export const sentenceById = Object.fromEntries(sentences.map((x) => [x.id, x])) as Record<string, Sentence>;

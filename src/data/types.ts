@@ -1,0 +1,119 @@
+/**
+ * Papia databank – types.
+ *
+ * Alle leerinhoud staat in src/data/. Zie DATABANK.md voor uitleg over
+ * het toevoegen van woorden, zinnen, grammatica, gesprekken, lessen en audio.
+ */
+
+export type CategoryId =
+  | 'kennismaken'
+  | 'eten'
+  | 'restaurant'
+  | 'dagelijks'
+  | 'voetbal'
+  | 'winkelen'
+  | 'vakantie'
+  | 'tijd';
+
+export type GrammarId =
+  | 'ta' | 'a' | 'lo' | 'ke' | 'mester' | 'por' | 'no' | 'tin'
+  | 'pasobra' | 'pero' | 'i' | 'unda' | 'kiko' | 'ken' | 'kuantu';
+
+/** Gemeenschappelijke velden voor alles wat een vertaling bevat. */
+export interface Checkable {
+  /**
+   * true = vertaling of spelling is niet 100% bevestigd en moet door een
+   * moedertaalspreker (Curaçao) gecontroleerd worden. Wordt in de app
+   * gemarkeerd met een oranje "controle"-label.
+   */
+  review?: boolean;
+  /** Toelichting, bijv. waarom iets gecontroleerd moet worden. */
+  note?: string;
+  /** Pad naar MP3 in /public, bijv. "audio/woorden/awa.mp3". */
+  audio?: string;
+}
+
+/** Woord / flitskaart. */
+export interface Word extends Checkable {
+  id: string;
+  pap: string;
+  nl: string;
+  category: CategoryId;
+  /** Extra geaccepteerde Papiamentse schrijfwijzen. */
+  alt?: string[];
+}
+
+/** Voorbeeldzin – basis voor meerkeuze, zinnen bouwen en vertalen. */
+export interface Sentence extends Checkable {
+  id: string;
+  pap: string;
+  nl: string;
+  category: CategoryId;
+  /** Grammatica die in deze zin voorkomt (voor herhalingsmodus). */
+  grammar: GrammarId[];
+  /** Extra goede Papiamentse vertalingen. */
+  alt?: string[];
+  /** Extra goede Nederlandse vertalingen. */
+  altNl?: string[];
+}
+
+/** Losse grammatica-meerkeuzevraag (invulvraag). */
+export interface GrammarQuestion extends Checkable {
+  id: string;
+  grammar: GrammarId;
+  /** Zin met ___ op de plek van het ontbrekende woord. */
+  prompt: string;
+  /** Nederlandse betekenis als hint. */
+  hint: string;
+  options: string[];
+  answer: string;
+  explanation: string;
+}
+
+export interface GrammarTopic {
+  id: GrammarId;
+  title: string;
+  meaning: string;
+  explanation: string;
+  /** Ezelsbruggetje. */
+  mnemonic: string;
+  examples: { pap: string; nl: string; review?: boolean; audio?: string }[];
+  tip?: string;
+}
+
+export interface DialogueLine extends Checkable {
+  speaker: string;
+  pap: string;
+  nl: string;
+}
+
+export interface Conversation {
+  id: string;
+  title: string;
+  situation: string;
+  category: CategoryId;
+  emoji: string;
+  lines: DialogueLine[];
+  /** Optioneel: één MP3 met het hele gesprek. */
+  audio?: string;
+}
+
+export interface Lesson {
+  id: string;
+  title: string;
+  category: CategoryId;
+  /** Nieuwe grammatica in deze les (leeg = alleen woordenschat). */
+  grammar: GrammarId[];
+  words: string[];
+  sentences: string[];
+  /** Optioneel gesprek dat aan het eind getoond wordt. */
+  conversation?: string;
+  description: string;
+}
+
+export interface Category {
+  id: CategoryId;
+  title: string;
+  emoji: string;
+  color: string;
+}

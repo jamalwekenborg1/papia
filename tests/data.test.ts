@@ -1,0 +1,116 @@
+import { describe, expect, it } from 'vitest';
+import {
+  conversations,
+  grammarQuestions,
+  grammarTopics,
+  lessons,
+  sentences,
+  words,
+  wordById,
+  sentenceById,
+  conversationById,
+  categories
+} from '../src/data';
+import { questionBank, tokenize, buildFromSentence, lessonSession } from '../src/lib/questions';
+import type { GrammarId } from '../src/data';
+
+const REQUIRED_GRAMMAR: GrammarId[] = ['ta', 'a', 'lo', 'ke', 'mester', 'por', 'no', 'tin', 'pasobra', 'pero', 'i', 'unda', 'kiko', 'ken', 'kuantu'];
+
+function unique(ids: string[]) {
+  return new Set(ids).size === ids.length;
+}
+
+describe('databank', () => {
+  it('heeft minstens 100 flitskaarten', () => expect(words.length).toBeGreaterThanOrEqual(100));
+  it('heeft minstens 150 herhalingsvragen', () => expect(questionBank().length).toBeGreaterThanOrEqual(150));
+  it('heeft minstens 15 gesprekken', () => expect(conversations.length).toBeGreaterThanOrEqual(15));
+  it('heeft alle 8 categorieën', () => expect(categories.length).toBe(8));
+
+  it('heeft unieke ids', () => {
+    expect(unique(words.map((x) => x.id))).toBe(true);
+    expect(unique(sentences.map((x) => x.id))).toBe(true);
+    expect(unique(grammarQuestions.map((x) => x.id))).toBe(true);
+    expect(unique(conversations.map((x) => x.id))).toBe(true);
+    expect(unique(lessons.map((x) => x.id))).toBe(true);
+  });
+
+  it('dekt alle gevraagde grammatica', () => {
+    const ids = grammarTopics.map((g) => g.id);
+    for (const g of REQUIRED_GRAMMAR) {
+      expect(ids).toContain(g);
+      expect(grammarQuestions.filter((q) => q.grammar === g).length).toBeGreaterThanOrEqual(3);
+      expect(grammarTopics.find((t) => t.id === g)!.mnemonic.length).toBeGreaterThan(5);
+    }
+  });
+
+  it('grammaticavragen hebben het antwoord in de opties', () => {
+    for (const q of grammarQuestions) {
+      expect(q.options).toContain(q.answer);
+      expect(q.prompt).toContain('___');
+    }
+  });
+
+  it('gemarkeerde grammatica in zinnen komt echt voor in de zin', () => {
+    for (const s of sentences) {
+      const toks = tokenize(s.pap).map((t) => t.toLowerCase());
+      for (const g of s.grammar) {
+        const ok = g === 'ta' ? toks.some((t) => t === 'ta' || t === 'tabata') : toks.includes(g);
+        expect(ok, `${s.id} mist "${g}": ${s.pap}`).toBe(true);
+      }
+    }
+  });
+
+  it('zinnen met grammaticawoorden zijn ook getagd', () => {
+    const tagged: GrammarId[] = ['a', 'lo', 'ke', 'mester', 'por', 'tin', 'pasobra', 'pero', 'unda', 'kiko', 'ken', 'kuantu'];
+    for (const s of sentences) {
+      const toks = tokenize(s.pap).map((t) => t.toLowerCase());
+      for (const g of tagged) {
+        if (g === 'por' && s.pap.toLowerCase().includes('por fabor') && toks.filter((t) => t === 'por').length === 1) continue;
+        if (toks.includes(g)) expect(s.grammar, `${s.id} gebruikt "${g}" maar is niet getagd`).toContain(g);
+      }
+    }
+  });
+
+  it('lessen verwijzen naar bestaande items', () => {
+    for (const l of lessons) {
+      for (const w of l.words) expect(wordById[w], `${l.id}: ${w}`).toBeTruthy();
+      for (const s of l.sentences) expect(sentenceById[s], `${l.id}: ${s}`).toBeTruthy();
+      if (l.conversation) expect(conversationById[l.conversation]).toBeTruthy();
+    }
+  });
+
+  it('elk woord komt in minstens één les voor', () => {
+    const inLessons = new Set(lessons.flatMap((l) => l.words));
+    const missing = words.filter((w) => !inLessons.has(w.id)).map((w) => w.id);
+    expect(missing).toEqual([]);
+  });
+
+  it('lessen introduceren grammatica vóór gebruik', () => {
+    const known = new Set<GrammarId>();
+    for (const l of lessons) {
+      l.grammar.forEach((g) => known.add(g));
+      for (const sid of l.sentences) {
+        for (const g of sentenceById[sid].grammar) {
+          expect(known.has(g), `${l.id} gebruikt "${g}" in ${sid} vóór introductie`).toBe(true);
+        }
+      }
+    }
+    for (const g of REQUIRED_GRAMMAR) expect(known.has(g), `grammatica ${g} wordt nergens geïntroduceerd`).toBe(true);
+  });
+
+  it('zinnen bouwen kan altijd opgelost worden', () => {
+    for (const s of sentences) {
+      const q = buildFromSentence(s);
+      const pool = [...q.tokens];
+      for (const t of q.answer.split(' ')) {
+        const i = pool.indexOf(t);
+        expect(i, `${s.id}: token ${t}`).toBeGreaterThanOrEqual(0);
+        pool.splice(i, 1);
+      }
+    }
+  });
+
+  it('lessessies zijn niet leeg', () => {
+    for (const l of lessons) expect(lessonSession(l).length).toBeGreaterThan(4);
+  });
+});
