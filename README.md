@@ -18,8 +18,10 @@ npm run icons      # app-iconen opnieuw genereren uit public/icons/icon.svg
 
 ## Installeren op je telefoon
 
-Zet de inhoud van `dist/` op een HTTPS-host (bijv. Netlify, Vercel, GitHub Pages;
-de app gebruikt relatieve paden en hash-routing, dus een submap werkt ook).
+De app wordt bij elke push naar `main` automatisch gebouwd en gepubliceerd op
+GitHub Pages (`.github/workflows/deploy.yml`). Eenmalig instellen:
+**Settings → Pages → Source: GitHub Actions**. Het adres wordt dan
+`https://<gebruikersnaam>.github.io/papia/`.
 
 - **iPhone:** open in Safari → Deel → *Zet op beginscherm*.
 - **Android:** open in Chrome → menu → *App installeren* (of via *Meer → Installeer Papia* in de app).
