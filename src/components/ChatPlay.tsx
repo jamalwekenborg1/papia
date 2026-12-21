@@ -3,6 +3,7 @@ import type { Conversation } from '../data';
 import { conversations, responses } from '../data';
 import { tooSimilar } from '../lib/answer';
 import { shuffle } from '../lib/random';
+import { useFullscreen } from '../lib/fullscreen';
 import { playCorrect, playWrong } from '../lib/sound';
 import { useProgress } from '../state/ProgressContext';
 import { AudioButton } from './AudioPlayer';
@@ -21,6 +22,7 @@ interface Turn {
  * terugzegt. Een fout antwoord geeft een hint en je probeert opnieuw.
  */
 export default function ChatPlay({ conversation: c, onExit, onDone }: { conversation: Conversation; onExit: () => void; onDone: (score: { correct: number; total: number }) => void }) {
+  useFullscreen();
   const { progress, answer } = useProgress();
   const sound = progress.settings.feedbackSound;
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Question } from '../lib/questions';
 import { playCorrect, playWrong } from '../lib/sound';
 import { XP } from '../state/progress';
+import { useFullscreen } from '../lib/fullscreen';
 import { useProgress } from '../state/ProgressContext';
 import Icon from './Icon';
 import ProgressBar from './ProgressBar';
@@ -9,6 +10,7 @@ import MatchPairs from './exercises/MatchPairs';
 import MultipleChoice from './exercises/MultipleChoice';
 import SentenceBuilder from './exercises/SentenceBuilder';
 import Translate from './exercises/Translate';
+import OrderLines from './exercises/OrderLines';
 import type { ExerciseResult } from './exercises/types';
 
 export interface RunSummary {
@@ -32,6 +34,7 @@ interface Props {
  * reeks opnieuw aangeboden (één keer), en het herhalingssysteem onthoudt ze.
  */
 export default function QuestionRunner({ questions, onExit, onFinish, finishExtra, onRestart, title }: Props) {
+  useFullscreen();
   const { answer, progress } = useProgress();
   const [queue, setQueue] = useState<Question[]>(questions);
   const [idx, setIdx] = useState(0);
@@ -149,6 +152,7 @@ export default function QuestionRunner({ questions, onExit, onFinish, finishExtr
         {q.kind === 'match' && <MatchPairs key={key} question={q} onResult={handleResult} done={done} />}
         {q.kind === 'build' && <SentenceBuilder key={key} question={q} onResult={handleResult} done={done} />}
         {q.kind === 'translate' && <Translate key={key} question={q} onResult={handleResult} done={done} />}
+        {q.kind === 'order' && <OrderLines key={key} question={q} onResult={handleResult} done={done} />}
       </div>
 
       {result && (

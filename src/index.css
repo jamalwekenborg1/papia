@@ -112,3 +112,8 @@ button:disabled {
 .grid > * {
   min-width: 0;
 }
+
+/* Tijdens een oefening geen navigatiebalk. */
+body.fs nav[aria-label='Hoofdmenu'] {
+  display: none;
+}

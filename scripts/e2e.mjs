@@ -36,7 +36,7 @@ const progress = () => page.evaluate(() => JSON.parse(localStorage.getItem('papi
 
 /** Beantwoord vragen tot het eindscherm verschijnt. */
 async function playRun(maxSteps = 60) {
-  const any = '[data-testid=finish], [data-testid=mc-option], [data-testid=match-L], [data-testid=build-token], [data-testid=translate-input]';
+  const any = '[data-testid=finish], [data-testid=mc-option], [data-testid=match-L], [data-testid=build-token], [data-testid=translate-input], [data-testid=order-line]';
   for (let i = 0; i < maxSteps; i++) {
     await page.locator(any).first().waitFor({ timeout: 5000 });
     if (await page.locator('[data-testid=finish]').count()) return true;
@@ -54,6 +54,12 @@ async function playRun(maxSteps = 60) {
         await page.locator(`[data-testid=match-L][data-pair="${id}"]`).click();
         await page.locator(`[data-testid=match-R][data-pair="${id}"]`).click();
       }
+    } else if (await page.locator('[data-testid=order-line]').count()) {
+      // Klik de regels in de juiste volgorde (data-index = juiste positie).
+      const n = await page.locator('[data-testid=order-line]').count();
+      for (let k = 0; k < n; k++) await page.locator(`[data-testid=order-line][data-index="${k}"]`).click();
+      await page.locator('[data-testid=check]').click();
+      if (!(await page.locator('[data-testid=feedback]').textContent()).includes('Bon!')) throw new Error('volgorde in juiste orde werd fout gerekend');
     } else if (await page.locator('[data-testid=build-token]').count()) {
       await page.locator('[data-testid=build-token]').first().click();
       await page.locator('[data-testid=check]').click();
@@ -90,11 +96,12 @@ try {
   await page.goto(BASE);
   await page.getByRole('heading', { name: 'Vandaag' }).waitFor();
   ok(await page.locator('[data-testid=streak]').isVisible(), 'streak zichtbaar');
+  ok(await page.locator('[data-testid=word-of-the-day]').isVisible(), 'woord van de dag zichtbaar');
   await shot('01-dashboard');
 
   console.log('Les 1');
   await page.goto(BASE + '#/lessen');
-  ok((await page.locator('[data-testid=lesson-link]').count()) >= 35, 'minstens 35 lessen');
+  ok((await page.locator('[data-testid=lesson-link]').count()) >= 45, 'minstens 45 lessen');
   await page.locator('[data-testid=lesson-link]').first().click();
   await shot('02-les-intro');
   await page.locator('[data-testid=start-lesson]').click();
@@ -108,7 +115,7 @@ try {
   await page.locator('[data-testid=done]').click();
 
   console.log('Oefenmodi');
-  for (const mode of ['mix', 'reply', 'mc', 'match', 'build', 'translate']) {
+  for (const mode of ['mix', 'reply', 'order', 'mc', 'match', 'build', 'translate']) {
     await page.goto(BASE + '#/oefenen');
     await page.locator(`[data-testid=mode-${mode}]`).click();
     if (mode === 'translate') await shot('05-vertalen');
@@ -174,6 +181,11 @@ try {
   ok(await playChat(true), 'gesprek gespeeld (met één fout antwoord)');
   await shot('11b-chat');
 
+  await page.goto(BASE + '#/gesprekken/c-telefoon');
+  await page.locator('[data-testid=conversation-order]').click();
+  await shot('16-volgorde');
+  ok(await playRun(), 'gesprek op volgorde gezet (3 rondes)');
+
   console.log('Gespreksbasis');
   await page.goto(BASE + '#/gespreksbasis');
   ok((await page.locator('[data-testid=basics-conversation]').count()) >= 6, 'oefengesprekken op gespreksbasis');
@@ -223,6 +235,11 @@ try {
   await shot('13-voortgang');
   await page.goto(BASE + '#/controle');
   ok((await page.locator('[data-testid=flag-item]').count()) > 10, 'lijst met te controleren vertalingen');
+  await page.goto(BASE + '#/voortgang');
+  const badgesOn = await page.locator('[data-testid=badges] [data-unlocked="1"]').count();
+  ok(badgesOn >= 2, `badges ontgrendeld (${badgesOn})`);
+  await page.locator('[data-testid=badges]').scrollIntoViewIfNeeded();
+  await shot('17-badges');
 
   console.log('Persistentie');
   const xpBefore = (await progress()).xp;

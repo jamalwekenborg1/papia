@@ -2,6 +2,7 @@
  * Vraaggenerator: zet de databank om in oefenvragen.
  */
 import {
+  conversations,
   grammarQuestions,
   lessons,
   responses,
@@ -11,6 +12,7 @@ import {
   words,
   wordById,
   type CategoryId,
+  type Conversation,
   type GrammarId,
   type GrammarQuestion,
   type Lesson,
@@ -58,7 +60,14 @@ export interface MatchQuestion extends Base {
   kind: 'match';
   pairs: { itemId: string; left: string; right: string }[];
 }
-export type Question = MCQuestion | BuildQuestion | TranslateQuestion | MatchQuestion;
+export interface OrderQuestion extends Base {
+  kind: 'order';
+  title: string;
+  situation?: string;
+  /** Regels in de juiste volgorde. */
+  lines: { speaker: string; pap: string; nl: string }[];
+}
+export type Question = MCQuestion | BuildQuestion | TranslateQuestion | MatchQuestion | OrderQuestion;
 export type QuestionKind = Question['kind'];
 
 const PROPER = new Set(['Kòrsou', 'Hulanda', 'Hulandes', 'Anna', 'Marco', 'Papiamentu', 'Amsterdam', 'Punda']);
@@ -256,6 +265,22 @@ export function translateFromResponse(r: ResponsePair): TranslateQuestion {
   };
 }
 
+/** Gesprek op volgorde: een stukje van 4 regels uit een gesprek. */
+export function orderFromConversation(c: Conversation, len = 4, rand = Math.random): OrderQuestion {
+  const n = Math.min(len, c.lines.length);
+  const start = Math.floor(rand() * (c.lines.length - n + 1));
+  const lines = c.lines.slice(start, start + n).map(({ speaker, pap, nl }) => ({ speaker, pap, nl }));
+  return {
+    kind: 'order',
+    id: `order-${c.id}-${start}`,
+    itemIds: [],
+    title: c.title,
+    situation: c.situation,
+    lines,
+    review: c.lines.slice(start, start + n).some((l) => l.review)
+  };
+}
+
 export function matchFromWords(ws: Word[]): MatchQuestion {
   return {
     kind: 'match',
@@ -356,7 +381,9 @@ export function candidateItems(opts: PracticeOptions): string[] {
   const cat = opts.category && opts.category !== 'alle' ? opts.category : undefined;
   let ids: string[] = [];
   const resp = responses.filter((r) => !cat || r.category === cat).map((r) => r.id);
-  if (opts.kind === 'reply') {
+  if (opts.kind === 'order') {
+    ids = [];
+  } else if (opts.kind === 'reply') {
     ids = resp;
   } else if (opts.kind === 'match') {
     ids = words.filter((w) => !cat || w.category === cat).map((w) => w.id);
@@ -377,6 +404,11 @@ export function candidateItems(opts: PracticeOptions): string[] {
 
 export function practiceSession(opts: PracticeOptions, rand = Math.random): Question[] {
   const n = opts.count ?? 10;
+  if (opts.kind === 'order') {
+    const cat = opts.category && opts.category !== 'alle' ? opts.category : undefined;
+    const pool = conversations.filter((c) => !cat || c.category === cat);
+    return sample(pool, Math.min(5, pool.length), rand).map((c) => orderFromConversation(c, 4, rand));
+  }
   const ids = candidateItems(opts);
   if (!ids.length) return [];
   if (opts.kind === 'match') {
@@ -392,6 +424,7 @@ export function practiceSession(opts: PracticeOptions, rand = Math.random): Ques
   if (opts.kind === 'mix') {
     const wordIds = picked.filter((id) => id.startsWith('w-'));
     if (wordIds.length >= 3) qs.splice(Math.floor(qs.length / 2), 0, matchFromWords(wordIds.slice(0, 5).map((id) => wordById[id])));
+    if (!opts.onlySeen) qs.push(orderFromConversation(conversations[Math.floor(rand() * conversations.length)], 4, rand));
   }
   return qs;
 }

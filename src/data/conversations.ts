@@ -370,7 +370,87 @@ export const conversations: Conversation[] = [
       l('Dokter', 'Bo mester drumi i bebe hopi awa.', 'Je moet slapen en veel water drinken.'),
       l('Jij', 'Masha danki, dòkter.', 'Heel erg bedankt, dokter.')
     ]
+  },
+
+  // ── Uitbreiding 3 ───────────────────────────────────────
+  {
+    id: 'c-werk',
+    title: 'Over je werk praten',
+    situation: 'Je buurman wil weten wat je doet.',
+    category: 'dagelijks',
+    emoji: '💼',
+    lines: [
+      l('Buurman', 'Kiko bo ta traha?', 'Wat voor werk doe je?'),
+      l('Jij', 'Mi ta maestro na Hulanda. I bo?', 'Ik ben leraar in Nederland. En jij?'),
+      l('Buurman', 'Mi ta chofer di bùs.', 'Ik ben buschauffeur.'),
+      l('Jij', 'Bo gusta bo trabou?', 'Vind je je werk leuk?'),
+      l('Buurman', 'Si, mi gusta mi trabou. I mañan mi ta liber!', 'Ja, ik vind mijn werk leuk. En morgen ben ik vrij!'),
+      l('Jij', 'Dushi! Pasa un bon dia!', 'Lekker! Fijne dag!')
+    ]
+  },
+  {
+    id: 'c-richting',
+    title: 'De weg vragen in Punda',
+    situation: 'Je zoekt de pontjesbrug in Willemstad.',
+    category: 'vakantie',
+    emoji: '🗺️',
+    lines: [
+      l('Jij', 'Despensa, unda e brug ta?', 'Pardon, waar is de brug?', CHECK),
+      l('Man', 'Sigui stret i bira na man robes.', 'Ga rechtdoor en sla linksaf.', CHECK),
+      l('Jij', 'E ta leu?', 'Is het ver?'),
+      l('Man', 'No, e ta serka.', 'Nee, het is dichtbij.'),
+      l('Jij', 'Masha danki!', 'Heel erg bedankt!'),
+      l('Man', 'Ku gusto! Pasa un bon dia!', 'Graag gedaan! Fijne dag!')
+    ]
+  },
+  {
+    id: 'c-telefoon',
+    title: 'Aan de telefoon',
+    situation: 'Je belt een vriendin om af te spreken.',
+    category: 'dagelijks',
+    emoji: '📞',
+    lines: [
+      l('Anna', 'Haló?', 'Hallo?', CHECK),
+      l('Jij', 'Bon tardi, ta Tom. Kon ta bai?', 'Goedemiddag, met Tom. Hoe gaat het?'),
+      l('Anna', 'Bon, danki! Kiko ta pasa?', 'Goed, dank je! Wat is er?'),
+      l('Jij', 'Bo ke bai playa mañan?', 'Wil je morgen naar het strand?'),
+      l('Anna', 'Si, ku gusto! Ki ora?', 'Ja, graag! Hoe laat?'),
+      l('Jij', 'Mañan mainta. Lo mi manda bo un mensahe.', 'Morgenochtend. Ik stuur je een bericht.', CHECK),
+      l('Anna', 'Bon, te mañan!', 'Goed, tot morgen!')
+    ]
+  },
+  {
+    id: 'c-gevoel',
+    title: 'Hoe voel je je?',
+    situation: 'Een vriendin ziet dat je stil bent.',
+    category: 'dagelijks',
+    emoji: '💭',
+    lines: [
+      l('Lisa', 'Kiko bo tin? Bo ta tristu?', 'Wat is er met je? Ben je verdrietig?'),
+      l('Jij', 'No, mi ta kansá so.', 'Nee, ik ben alleen moe.', CHECK),
+      l('Lisa', 'Bo a drumi bon?', 'Heb je goed geslapen?'),
+      l('Jij', 'No, mi no a drumi bon.', 'Nee, ik heb niet goed geslapen.'),
+      l('Lisa', 'Bo mester sosegá un tiki.', 'Je moet even uitrusten.', CHECK),
+      l('Jij', 'Bo tin rason. Danki!', 'Je hebt gelijk. Dank je!')
+    ]
+  },
+  {
+    id: 'c-hotelprobleem',
+    title: 'Een probleem in het hotel',
+    situation: 'Er klopt iets niet met je kamer.',
+    category: 'vakantie',
+    emoji: '🛎️',
+    lines: [
+      l('Jij', 'Bon dia. Tin un problema ku mi kamber.', 'Goedemorgen. Er is een probleem met mijn kamer.', CHECK),
+      l('Receptie', 'Kiko ta pasa?', 'Wat is er aan de hand?'),
+      l('Jij', 'E airco no ta traha.', 'De airco doet het niet.', CHECK),
+      l('Receptie', 'Despensa! Lo mi manda un hende.', 'Sorry! Ik stuur iemand.', CHECK),
+      l('Jij', 'Danki. I e kamber ta sushi tambe.', 'Dank je. En de kamer is ook vies.'),
+      l('Receptie', 'Lo nos limpia e awor mesora.', 'We maken hem meteen schoon.', CHECK),
+      l('Jij', 'Masha danki!', 'Heel erg bedankt!')
+    ]
   }
+
 ];
 
 export const conversationById = Object.fromEntries(conversations.map((c) => [c.id, c])) as Record<string, Conversation>;

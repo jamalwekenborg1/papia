@@ -283,7 +283,72 @@ export const sentences: Sentence[] = [
   s('g61', 'Si, e solo ta fuerte.', 'Ja, de zon is sterk.', 'vakantie', ['ta']),
   s('g62', 'E awa ta dushi?', 'Is het water lekker?', 'vakantie', ['ta']),
   s('g63', 'Bo ta biba aki?', 'Woon jij hier?', 'vakantie', ['ta']),
-  s('g64', 'No, mi ta keda den un hotèl.', 'Nee, ik verblijf in een hotel.', 'vakantie', ['no', 'ta'], CHECK)
+  s('g64', 'No, mi ta keda den un hotèl.', 'Nee, ik verblijf in een hotel.', 'vakantie', ['no', 'ta'], CHECK),
+
+  // ── Uitbreiding 3 ───────────────────────────────────────
+  // Kleuren
+  s('x1', 'Ki kolo bo ke?', 'Welke kleur wil je?', 'winkelen', ['ke']),
+  s('x2', 'Mi ke e blou.', 'Ik wil de blauwe.', 'winkelen', ['ke']),
+  s('x3', 'E laman ta blou i bèrdè.', 'De zee is blauw en groen.', 'winkelen', ['ta', 'i']),
+  s('x4', 'Mi tin un outo kòrá.', 'Ik heb een rode auto.', 'winkelen', ['tin']),
+  s('x5', 'E paña blanku ta barata.', 'De witte kleren zijn goedkoop.', 'winkelen', ['ta']),
+  // Weer
+  s('x6', 'Lo kai awa awe?', 'Gaat het vandaag regenen?', 'vakantie', ['lo']),
+  s('x7', 'Tin hopi nubia.', 'Er zijn veel wolken.', 'vakantie', ['tin']),
+  s('x8', 'E solo ta kima!', 'De zon brandt!', 'vakantie', ['ta']),
+  s('x9', 'Tin hopi bientu awe.', 'Er is veel wind vandaag.', 'vakantie', ['tin'], { altNl: ['Het waait hard vandaag.'] }),
+  s('x10', 'Ayera a kai hopi awa.', 'Gisteren heeft het veel geregend.', 'vakantie', ['a']),
+  // In huis
+  s('x11', 'Unda e kushina ta?', 'Waar is de keuken?', 'dagelijks', ['unda', 'ta']),
+  s('x12', 'E kamber ta grandi i limpi.', 'De kamer is groot en schoon.', 'dagelijks', ['ta', 'i']),
+  s('x13', 'Bo por habri e bentana?', 'Kun je het raam openmaken?', 'dagelijks', ['por']),
+  s('x14', 'Mi ta drumi den e kama grandi.', 'Ik slaap in het grote bed.', 'dagelijks', ['ta']),
+  s('x15', 'Sera e porta, por fabor.', 'Doe de deur dicht, alsjeblieft.', 'dagelijks', [], { altNl: ['Sluit de deur, alsjeblieft.'] }),
+  // Werk
+  s('x16', 'Kiko bo ta traha?', 'Wat voor werk doe je?', 'dagelijks', ['kiko', 'ta'], { altNl: ['Wat doe je voor werk?'] }),
+  s('x17', 'Mi ta maestro.', 'Ik ben leraar.', 'dagelijks', ['ta']),
+  s('x18', 'Mi ta traha na un ofisina.', 'Ik werk op een kantoor.', 'dagelijks', ['ta']),
+  s('x19', 'Mi tata ta chofer di bùs.', 'Mijn vader is buschauffeur.', 'dagelijks', ['ta']),
+  s('x20', 'Mañan mi ta liber.', 'Morgen ben ik vrij.', 'dagelijks', ['ta']),
+  // Fruit
+  s('x21', 'Kuantu e mango ta kosta?', 'Hoeveel kost de mango?', 'eten', ['kuantu', 'ta']),
+  s('x22', 'Mi ke dos bakoba i un patia.', 'Ik wil twee bananen en een watermeloen.', 'eten', ['ke', 'i']),
+  s('x23', 'Mi gusta djus di sinas.', 'Ik houd van sinaasappelsap.', 'eten', [], { altNl: ['Ik vind sinaasappelsap lekker.'] }),
+  s('x24', 'E mango ta dushi i barata.', 'De mango is lekker en goedkoop.', 'eten', ['ta', 'i']),
+  s('x25', 'Tin awa di kokos?', 'Is er kokoswater?', 'eten', ['tin']),
+  // Richting
+  s('x26', 'Sigui stret i bira na man drechi.', 'Ga rechtdoor en sla rechtsaf.', 'vakantie', ['i'], { review: true }),
+  s('x27', 'Bira na man robes.', 'Sla linksaf.', 'vakantie', [], { review: true }),
+  s('x28', 'E hotèl ta leu?', 'Is het hotel ver?', 'vakantie', ['ta']),
+  s('x29', 'No, e ta serka.', 'Nee, het is dichtbij.', 'vakantie', ['no', 'ta']),
+  s('x30', 'Kon mi ta yega Punda?', 'Hoe kom ik in Punda?', 'vakantie', ['ta'], { review: true }),
+  // Gevoelens
+  s('x31', 'Mi ta tristu awe.', 'Ik ben verdrietig vandaag.', 'dagelijks', ['ta']),
+  s('x32', 'Bo ta rabiá?', 'Ben je boos?', 'dagelijks', ['ta']),
+  s('x33', 'Mi ta stimabo.', 'Ik houd van je.', 'dagelijks', ['ta']),
+  s('x34', 'Mi ta strañabo.', 'Ik mis je.', 'dagelijks', ['ta']),
+  s('x35', 'Mi ta spantá di kachó.', 'Ik ben bang voor honden.', 'dagelijks', ['ta'], { review: true, note: 'Voorzetsel "di" controleren.' }),
+  // Telefoneren
+  s('x36', 'Lo mi yama bo despues.', 'Ik bel je later.', 'dagelijks', ['lo'], { altNl: ['Ik zal je later bellen.'] }),
+  s('x37', 'Manda mi un mensahe.', 'Stuur me een bericht.', 'dagelijks', [], { review: true }),
+  s('x38', 'Mi no tin bo number.', 'Ik heb je nummer niet.', 'dagelijks', ['no', 'tin'], { review: true }),
+  s('x39', 'Ken ta yama?', 'Wie belt er?', 'dagelijks', ['ken', 'ta']),
+  s('x40', 'Bo a risibí mi mensahe?', 'Heb je mijn bericht ontvangen?', 'dagelijks', ['a'], { review: true }),
+  // Complimenten
+  s('x41', 'Bo ta papia Papiamentu bon!', 'Je spreekt goed Papiamentu!', 'kennismaken', ['ta']),
+  s('x42', 'Bo kas ta masha bunita.', 'Je huis is heel mooi.', 'kennismaken', ['ta']),
+  s('x43', 'E kuminda tabata masha dushi, danki!', 'Het eten was heel lekker, dank je!', 'kennismaken', ['ta']),
+  s('x44', 'Mi gusta bo paña.', 'Ik vind je kleren mooi.', 'kennismaken'),
+  s('x45', 'Bo tin rason.', 'Je hebt gelijk.', 'kennismaken', ['tin']),
+  // Problemen
+  s('x46', 'Tin un problema.', 'Er is een probleem.', 'vakantie', ['tin']),
+  s('x47', 'E airco no ta traha.', 'De airco doet het niet.', 'vakantie', ['no', 'ta'], { review: true }),
+  s('x48', 'E kamber ta sushi.', 'De kamer is vies.', 'vakantie', ['ta']),
+  s('x49', 'Bo por limpia e kamber, por fabor?', 'Kunt u de kamer schoonmaken, alstublieft?', 'vakantie', ['por']),
+  s('x50', 'Mi a pèrdè mi plaka.', 'Ik ben mijn geld kwijt.', 'vakantie', ['a'], { altNl: ['Ik heb mijn geld verloren.'] }),
+  s('x51', 'Mi a kome kaba.', 'Ik heb al gegeten.', 'tijd', ['a']),
+  s('x52', 'Bo a drumi bon?', 'Heb je goed geslapen?', 'tijd', ['a'])
+
 ];
 
 export const sentenceById = Object.fromEntries(sentences.map((x) => [x.id, x])) as Record<string, Sentence>;

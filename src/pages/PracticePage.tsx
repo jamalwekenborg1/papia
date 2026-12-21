@@ -9,6 +9,7 @@ import { useProgress } from '../state/ProgressContext';
 const modes = [
   { id: 'mix', label: 'Mix', desc: 'Alle soorten vragen door elkaar', icon: 'shuffle' },
   { id: 'reply', label: 'Wat antwoord je?', desc: 'Reageer op wat iemand tegen je zegt', icon: 'chat' },
+  { id: 'order', label: 'Gesprek op volgorde', desc: 'Zet de zinnen van een gesprek in de goede volgorde', icon: 'swap' },
   { id: 'mc', label: 'Meerkeuze', desc: 'Kies het juiste antwoord', icon: 'target' },
   { id: 'match', label: 'Woorden verbinden', desc: 'Koppel woord en betekenis', icon: 'swap' },
   { id: 'build', label: 'Zinnen bouwen', desc: 'Tik de woorden in de goede volgorde', icon: 'cards' },

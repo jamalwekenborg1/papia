@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader';
 import ProgressBar from '../components/ProgressBar';
 import { itemCategory, questionBank } from '../lib/questions';
 import { countDue } from '../lib/srs';
+import { computeBadges } from '../lib/badges';
 import { currentStreak } from '../state/progress';
 import { useProgress } from '../state/ProgressContext';
 
@@ -29,6 +30,8 @@ export default function ProgressPage() {
     .sort((a, b) => b[1].wrong - a[1].wrong || a[1].box - b[1].box)
     .slice(0, 8);
   const bankSize = questionBank().length;
+  const badges = computeBadges(progress, learnedGrammar.size);
+  const unlocked = badges.filter((b) => b.unlocked).length;
 
   const exportData = () => {
     const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
@@ -70,6 +73,25 @@ export default function ProgressPage() {
           </div>
         ))}
       </div>
+
+      <section className="card mt-5" data-testid="badges">
+        <div className="flex items-baseline justify-between">
+          <h2 className="font-bold">Prestaties</h2>
+          <span className="text-sm text-slate-500">
+            {unlocked}/{badges.length}
+          </span>
+        </div>
+        <ul className="mt-3 grid grid-cols-3 gap-3">
+          {badges.map((b) => (
+            <li key={b.id} className={`rounded-2xl p-3 text-center ${b.unlocked ? 'bg-amber-50 ring-1 ring-amber-200' : 'bg-slate-50 opacity-60'}`} title={b.description} data-unlocked={b.unlocked ? '1' : '0'}>
+              <p className={`text-3xl ${b.unlocked ? '' : 'grayscale'}`}>{b.emoji}</p>
+              <p className="mt-1 text-xs font-bold leading-tight">{b.title}</p>
+              <p className="mt-0.5 text-[10px] leading-tight text-slate-500">{b.description}</p>
+              {!b.unlocked && <ProgressBar value={b.progress * 100} max={100} className="mt-1.5 !h-1.5" />}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="card mt-5">
         <h2 className="font-bold">Per categorie</h2>

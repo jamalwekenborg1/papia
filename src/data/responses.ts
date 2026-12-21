@@ -76,7 +76,30 @@ export const responses: ResponsePair[] = [
   r('33', 'Kiko bo a hasi ayera?', 'Wat heb je gisteren gedaan?', 'Mi a bai playa.', 'Ik ben naar het strand gegaan.', 'tijd', ['kiko', 'a']),
   r('34', 'Kiko lo bo hasi mañan?', 'Wat ga je morgen doen?', 'Lo mi bai sambuyá.', 'Ik ga duiken.', 'tijd', ['kiko', 'lo']),
   r('35', 'Bo por bin djaweps?', 'Kun je donderdag komen?', 'Kisas, mi no sa ainda.', 'Misschien, ik weet het nog niet.', 'tijd', ['por', 'no']),
-  r('39', 'Ki ora nos ta topa?', 'Hoe laat spreken we af?', 'Mañan mainta.', 'Morgenochtend.', 'tijd', ['ta'])
+  r('39', 'Ki ora nos ta topa?', 'Hoe laat spreken we af?', 'Mañan mainta.', 'Morgenochtend.', 'tijd', ['ta']),
+
+  // ── Uitbreiding 3 ───────────────────────────────────────
+  r('41', 'Kiko bo ta traha?', 'Wat voor werk doe je?', 'Mi ta maestro.', 'Ik ben leraar.', 'dagelijks', ['kiko', 'ta']),
+  r('42', 'Ki kolo bo ke?', 'Welke kleur wil je?', 'Mi ke e blou.', 'Ik wil de blauwe.', 'winkelen', ['ke']),
+  r('43', 'Lo kai awa awe?', 'Gaat het vandaag regenen?', 'Kisas, tin hopi nubia.', 'Misschien, er zijn veel wolken.', 'vakantie', ['lo', 'tin']),
+  r('44', 'Bo ta tristu?', 'Ben je verdrietig?', 'No, mi ta kansá so.', 'Nee, ik ben alleen moe.', 'dagelijks', ['ta', 'no'], { review: true }),
+  r('45', 'Mi ta stimabo.', 'Ik houd van je.', 'Ami tambe ta stimabo!', 'Ik ook van jou!', 'dagelijks', ['ta']),
+  r('47', 'Bo ta papia Papiamentu bon!', 'Je spreekt goed Papiamentu!', 'Ai, masha danki!', 'Ach, heel erg bedankt!', 'kennismaken', ['ta'], { group: 'blij' }),
+  r('48', 'Tin un problema?', 'Is er een probleem?', 'Si, e airco no ta traha.', 'Ja, de airco doet het niet.', 'vakantie', ['tin', 'no', 'ta'], { review: true }),
+  r('49', 'Unda e kushina ta?', 'Waar is de keuken?', 'E ta aki, banda di e baño.', 'Hier, naast de badkamer.', 'dagelijks', ['unda', 'ta'], { review: true }),
+  r('50', 'Kon mi ta yega Punda?', 'Hoe kom ik in Punda?', 'Sigui stret i bira na man drechi.', 'Ga rechtdoor en sla rechtsaf.', 'vakantie', ['ta', 'i'], { review: true }),
+  r('51', 'E ta leu?', 'Is het ver?', 'No, e ta serka.', 'Nee, het is dichtbij.', 'vakantie', ['ta', 'no']),
+  r('52', 'Kuantu e mango ta kosta?', 'Hoeveel kost de mango?', 'Un florin.', 'Eén gulden.', 'eten', ['kuantu', 'ta']),
+  r('53', 'Bo ke un bakoba?', 'Wil je een banaan?', 'No, danki. Mi ke un mango.', 'Nee, dank je. Ik wil een mango.', 'eten', ['ke']),
+  r('54', 'Kiko bo tin?', 'Wat is er met je?', 'Mi tin dolor di stoma.', 'Ik heb buikpijn.', 'dagelijks', ['kiko', 'tin']),
+  r('55', 'Ken ta yama?', 'Wie belt er?', 'Ta Anna.', 'Het is Anna.', 'dagelijks', ['ken', 'ta']),
+  r('56', 'Bo a drumi bon?', 'Heb je goed geslapen?', 'Si, mi a drumi masha bon.', 'Ja, ik heb heel goed geslapen.', 'tijd', ['a']),
+  r('57', 'Bo ta rabiá?', 'Ben je boos?', 'No, mi no ta rabiá.', 'Nee, ik ben niet boos.', 'dagelijks', ['ta', 'no']),
+  r('58', 'Bo a kome kaba?', 'Heb je al gegeten?', 'Si, mi a kome kaba.', 'Ja, ik heb al gegeten.', 'tijd', ['a']),
+  r('59', 'Bo ta traha mañan?', 'Werk je morgen?', 'No, mañan mi ta liber.', 'Nee, morgen ben ik vrij.', 'dagelijks', ['ta', 'no']),
+  r('60', 'Bo tin rason!', 'Je hebt gelijk!', 'Sigur!', 'Zeker!', 'kennismaken', ['tin']),
+  r('61', 'Bo por limpia e kamber?', 'Kunt u de kamer schoonmaken?', 'Si, awor mesora.', 'Ja, meteen.', 'vakantie', ['por'], { review: true })
+
 ];
 
 export const responseById = Object.fromEntries(responses.map((x) => [x.id, x])) as Record<string, ResponsePair>;

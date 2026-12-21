@@ -84,3 +84,34 @@ describe('wat antwoord je?', () => {
     }
   });
 });
+
+describe('gesprek op volgorde', () => {
+  it('maakt geldige volgorde-vragen uit elk gesprek', async () => {
+    const { conversations } = await import('../src/data');
+    const { orderFromConversation, practiceSession } = await import('../src/lib/questions');
+    for (const c of conversations) {
+      const q = orderFromConversation(c, 4);
+      expect(q.lines.length).toBe(Math.min(4, c.lines.length));
+      const start = c.lines.findIndex((l) => l.pap === q.lines[0].pap);
+      expect(c.lines.slice(start, start + q.lines.length).map((l) => l.pap)).toEqual(q.lines.map((l) => l.pap));
+    }
+    expect(practiceSession({ kind: 'order', stats: {} }).every((q) => q.kind === 'order')).toBe(true);
+  });
+});
+
+describe('woord van de dag en badges', () => {
+  it('woord van de dag is stabiel per dag en wisselt', async () => {
+    const { wordOfTheDay } = await import('../src/lib/daily');
+    expect(wordOfTheDay('2026-01-01').word.id).toBe(wordOfTheDay('2026-01-01').word.id);
+    const ids = new Set(Array.from({ length: 20 }, (_, i) => wordOfTheDay(`2026-02-${String(i + 1).padStart(2, '0')}`).word.id));
+    expect(ids.size).toBeGreaterThan(10);
+  });
+  it('badges worden ontgrendeld', async () => {
+    const { computeBadges } = await import('../src/lib/badges');
+    const p = defaultProgress();
+    expect(computeBadges(p, 0).some((b) => b.unlocked)).toBe(false);
+    const p2 = { ...p, xp: 150, completedLessons: { 'l-01': { completedAt: '2026-01-01', bestScore: 90, times: 1 } } };
+    const unlocked = computeBadges(p2, 0).filter((b) => b.unlocked).map((b) => b.id);
+    expect(unlocked).toEqual(expect.arrayContaining(['les1', 'xp100']));
+  });
+});

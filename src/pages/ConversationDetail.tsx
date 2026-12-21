@@ -4,6 +4,8 @@ import { conversationById } from '../data';
 import AudioPlayer, { AudioButton } from '../components/AudioPlayer';
 import PageHeader from '../components/PageHeader';
 import ChatPlay from '../components/ChatPlay';
+import QuestionRunner from '../components/QuestionRunner';
+import { orderFromConversation } from '../lib/questions';
 import ReviewFlag from '../components/ReviewFlag';
 import { useProgress } from '../state/ProgressContext';
 
@@ -17,6 +19,7 @@ export default function ConversationDetail() {
   const [practice, setPractice] = useState(false);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
   const [playing, setPlaying] = useState(0);
+  const [ordering, setOrdering] = useState(0);
   const [finished, setFinished] = useState(false);
 
   if (!c) {
@@ -25,6 +28,21 @@ export default function ConversationDetail() {
         <p>Gesprek niet gevonden.</p>
         <Link to="/gesprekken" className="btn-primary mt-4">Terug</Link>
       </div>
+    );
+  }
+
+  if (ordering > 0) {
+    const n = c.lines.length;
+    const qs = [orderFromConversation(c, Math.min(4, n)), orderFromConversation(c, Math.min(5, n)), orderFromConversation(c, n)];
+    return (
+      <QuestionRunner
+        key={ordering}
+        title={c.title}
+        questions={qs}
+        onExit={() => setOrdering(0)}
+        onRestart={() => setOrdering((o) => o + 1)}
+        onFinish={() => finishConversation(c.id)}
+      />
     );
   }
 
@@ -105,6 +123,9 @@ export default function ConversationDetail() {
           💬 Speel het gesprek
         </button>
         <p className="-mt-1 text-center text-xs text-slate-500">De ander praat, jij kiest steeds wat je terugzegt.</p>
+        <button className="btn-ghost" onClick={() => setOrdering((o) => o + 1)} data-testid="conversation-order">
+          🔀 Zet het gesprek op volgorde
+        </button>
         <button
           className="btn-primary"
           onClick={() => {

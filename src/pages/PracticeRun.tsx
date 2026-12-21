@@ -10,6 +10,7 @@ const titles: Record<string, string> = {
   herhaling: 'Herhalingsmodus',
   mix: 'Mix',
   reply: 'Wat antwoord je?',
+  order: 'Gesprek op volgorde',
   mc: 'Meerkeuze',
   match: 'Woorden verbinden',
   build: 'Zinnen bouwen',

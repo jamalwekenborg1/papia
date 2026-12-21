@@ -4,6 +4,8 @@ import Icon from '../components/Icon';
 import { Ring } from '../components/ProgressBar';
 import { addDays, dayKey } from '../lib/date';
 import { countDue } from '../lib/srs';
+import { wordOfTheDay } from '../lib/daily';
+import { AudioButton } from '../components/AudioPlayer';
 import { currentStreak, todayActivity } from '../state/progress';
 import { useProgress } from '../state/ProgressContext';
 
@@ -24,6 +26,7 @@ export default function Dashboard() {
   const next = lessons.find((l) => !progress.completedLessons[l.id]);
   const done = lessons.filter((l) => progress.completedLessons[l.id]).length;
   const g = greeting();
+  const wotd = wordOfTheDay(today);
 
   const plan = [
     {
@@ -107,6 +110,23 @@ export default function Dashboard() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="card mt-6 border-l-4 border-sea-400" data-testid="word-of-the-day">
+        <p className="text-xs font-bold uppercase tracking-wide text-sea-600">Woord van de dag</p>
+        <div className="mt-1 flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="text-2xl font-bold text-lagoon-800">{wotd.word.pap}</p>
+            <p className="text-slate-500">{wotd.word.nl}</p>
+          </div>
+          <AudioButton src={wotd.word.audio} />
+        </div>
+        {wotd.example && (
+          <p className="mt-3 rounded-2xl bg-sea-50 px-3 py-2 text-sm">
+            <span className="font-semibold text-sea-900">{wotd.example.pap}</span>
+            <span className="text-slate-500"> – {wotd.example.nl}</span>
+          </p>
+        )}
       </section>
 
       <section className="mt-6 grid grid-cols-2 gap-3">
