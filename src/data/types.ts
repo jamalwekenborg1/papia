@@ -70,6 +70,30 @@ export interface GrammarQuestion extends Checkable {
   explanation: string;
 }
 
+/**
+ * Reactiepaar: wat iemand tegen je zegt en een passend antwoord.
+ * Basis voor de oefening "Wat antwoord je?".
+ */
+export interface ResponsePair extends Checkable {
+  id: string;
+  /** Wat de ander zegt (Papiamentu). */
+  prompt: string;
+  promptNl: string;
+  /** Jouw passende antwoord (Papiamentu). */
+  reply: string;
+  replyNl: string;
+  category: CategoryId;
+  /** Grammatica in vraag én antwoord samen. */
+  grammar: GrammarId[];
+  /** Extra goede antwoorden (Papiamentu) voor de vertaaloefening. */
+  alt?: string[];
+  /**
+   * Paren in dezelfde groep zijn onderling uitwisselbaar (bv. alle manieren
+   * om "hoe gaat het?" te beantwoorden). Ze worden nooit elkaars afleider.
+   */
+  group?: string;
+}
+
 export interface GrammarTopic {
   id: GrammarId;
   title: string;
@@ -108,6 +132,8 @@ export interface Lesson {
   sentences: string[];
   /** Optioneel gesprek dat aan het eind getoond wordt. */
   conversation?: string;
+  /** Reactieparen (ids zonder "rp-") voor "Wat antwoord je?". */
+  responses?: string[];
   description: string;
 }
 

@@ -46,3 +46,18 @@ export function checkAnswer(input: string, answers: string[]): { result: MatchRe
 }
 
 export const isCorrect = (r: MatchResult) => r !== 'wrong';
+
+/**
+ * Lijken twee zinnen zó op elkaar dat ze geen eerlijke afleider zijn?
+ * (zelfde zin zonder leestekens, of grote woordoverlap)
+ */
+export function tooSimilar(a: string, b: string, threshold = 0.5): boolean {
+  const na = normalize(a, false);
+  const nb = normalize(b, false);
+  if (na === nb) return true;
+  const ta = new Set(na.split(' '));
+  const tb = new Set(nb.split(' '));
+  const inter = [...ta].filter((x) => tb.has(x)).length;
+  const union = new Set([...ta, ...tb]).size;
+  return union > 0 && inter / union >= threshold;
+}

@@ -4,6 +4,8 @@
 import {
   grammarQuestions,
   lessons,
+  responses,
+  responseById,
   sentences,
   sentenceById,
   words,
@@ -12,9 +14,11 @@ import {
   type GrammarId,
   type GrammarQuestion,
   type Lesson,
+  type ResponsePair,
   type Sentence,
   type Word
 } from '../data';
+import { tooSimilar } from './answer';
 import { chunk, sample, shuffle } from './random';
 import { pickByPriority, type ItemStat } from './srs';
 
@@ -45,6 +49,8 @@ export interface BuildQuestion extends Base {
 export interface TranslateQuestion extends Base {
   kind: 'translate';
   direction: Direction;
+  /** Optionele situatie, bijv. wat de ander net zei. */
+  context?: string;
   prompt: string;
   answers: string[];
 }
@@ -60,6 +66,7 @@ const PROPER = new Set(['Kòrsou', 'Hulanda', 'Hulandes', 'Anna', 'Marco', 'Papi
 /** Grammatica die een item gebruikt. */
 export function itemGrammar(itemId: string): GrammarId[] {
   if (itemId.startsWith('s-')) return sentenceById[itemId]?.grammar ?? [];
+  if (itemId.startsWith('rp-')) return responseById[itemId]?.grammar ?? [];
   if (itemId.startsWith('g-')) {
     const g = grammarQuestions.find((q) => q.id === itemId);
     return g ? [g.grammar] : [];
@@ -72,7 +79,7 @@ export function itemAllowed(itemId: string, learned: ReadonlySet<GrammarId>): bo
 }
 
 export function itemCategory(itemId: string): CategoryId | undefined {
-  return sentenceById[itemId]?.category ?? wordById[itemId]?.category;
+  return sentenceById[itemId]?.category ?? wordById[itemId]?.category ?? responseById[itemId]?.category;
 }
 
 /** Splits een zin in klikbare woorden (zonder leestekens). */
@@ -191,6 +198,64 @@ export function translateFromSentence(s: Sentence, dir: Direction): TranslateQue
   };
 }
 
+/** Mag x als afleider dienen voor r? Niet als het (bijna) hetzelfde antwoord is. */
+function fairDistractor(r: ResponsePair, x: ResponsePair): boolean {
+  if (x.id === r.id) return false;
+  if (r.group && x.group === r.group) return false;
+  return !tooSimilar(x.reply, r.reply) && !tooSimilar(x.prompt, r.prompt);
+}
+
+/** "Wat antwoord je?" – kies de passende reactie op wat iemand zegt. */
+export function mcFromResponse(r: ResponsePair): MCQuestion {
+  const pool = shuffle(responses.filter((x) => fairDistractor(r, x) && !tooSimilar(x.reply, r.reply)));
+  // Liever afleiders uit dezelfde categorie, zodat je echt moet nadenken.
+  const ordered = [...pool.filter((x) => x.category === r.category), ...pool.filter((x) => x.category !== r.category)];
+  return {
+    kind: 'mc',
+    id: `mc-reply-${r.id}`,
+    itemIds: [r.id],
+    title: 'Wat antwoord je?',
+    prompt: r.prompt,
+    hint: r.promptNl,
+    options: pickOptions(r.reply, ordered.map((x) => x.reply)),
+    answer: r.reply,
+    explanation: `${r.reply} = ${r.replyNl}`,
+    review: r.review,
+    audio: r.audio
+  };
+}
+
+/** "Wat vroeg de ander?" – kies welke vraag bij het antwoord hoort. */
+export function mcFromResponseReverse(r: ResponsePair): MCQuestion {
+  const pool = shuffle(responses.filter((x) => fairDistractor(r, x) && !tooSimilar(x.prompt, r.prompt)));
+  return {
+    kind: 'mc',
+    id: `mc-ask-${r.id}`,
+    itemIds: [r.id],
+    title: 'Welke vraag past bij dit antwoord?',
+    prompt: r.reply,
+    hint: r.replyNl,
+    options: pickOptions(r.prompt, pool.map((x) => x.prompt)),
+    answer: r.prompt,
+    explanation: `${r.prompt} = ${r.promptNl}`,
+    review: r.review
+  };
+}
+
+/** Zelf terugpraten: typ je antwoord in het Papiamentu. */
+export function translateFromResponse(r: ResponsePair): TranslateQuestion {
+  return {
+    kind: 'translate',
+    id: `tr-reply-${r.id}`,
+    itemIds: [r.id],
+    direction: 'nl-pap',
+    context: `Iemand zegt: “${r.prompt}” (${r.promptNl})`,
+    prompt: r.replyNl,
+    answers: [r.reply, ...(r.alt ?? [])],
+    review: r.review
+  };
+}
+
 export function matchFromWords(ws: Word[]): MatchQuestion {
   return {
     kind: 'match',
@@ -211,6 +276,11 @@ export function questionBank(): Question[] {
     out.push(translateFromSentence(s, 'pap-nl'));
   }
   for (const w of words) out.push(mcFromWord(w, 'nl-pap'));
+  for (const r of responses) {
+    out.push(mcFromResponse(r));
+    out.push(mcFromResponseReverse(r));
+    out.push(translateFromResponse(r));
+  }
   return out;
 }
 
@@ -219,6 +289,14 @@ export function questionForItem(itemId: string, kinds: QuestionKind[] = ['mc', '
   if (itemId.startsWith('g-')) {
     const g = grammarQuestions.find((x) => x.id === itemId);
     return g ? mcFromGrammar(g) : null;
+  }
+  if (itemId.startsWith('rp-')) {
+    const r = responseById[itemId];
+    if (!r) return null;
+    const x = rand();
+    if (kinds.includes('translate') && x < 0.25) return translateFromResponse(r);
+    if (x < 0.4) return mcFromResponseReverse(r);
+    return mcFromResponse(r);
   }
   if (itemId.startsWith('w-')) {
     const w = wordById[itemId];
@@ -252,12 +330,17 @@ export function lessonSession(lesson: Lesson): Question[] {
     else if (m === 1) qs.push(buildFromSentence(s));
     else qs.push(translateFromSentence(s, 'nl-pap'));
   });
+  const rs = (lesson.responses ?? []).map((id) => responseById[id]).filter(Boolean);
+  const replyQs: Question[] = rs.map((r, i) => (i % 3 === 2 ? translateFromResponse(r) : mcFromResponse(r)));
   for (const w of sample(ws, 2)) qs.push(mcFromWord(w, 'nl-pap'));
-  return qs.slice(0, 18);
+  if (!replyQs.length) return qs.slice(0, 18);
+  // Lessen met gespreksbasis: reageren krijgt een vaste plek in de les.
+  return [...qs.slice(0, 14), ...replyQs.slice(0, 6)];
 }
 
 export interface PracticeOptions {
-  kind: QuestionKind | 'mix';
+  /** 'reply' = alleen "Wat antwoord je?" (reactieparen). */
+  kind: QuestionKind | 'mix' | 'reply';
   category?: CategoryId | 'alle';
   /** Alleen grammatica die al geleerd is. */
   learned?: ReadonlySet<GrammarId>;
@@ -272,7 +355,10 @@ export interface PracticeOptions {
 export function candidateItems(opts: PracticeOptions): string[] {
   const cat = opts.category && opts.category !== 'alle' ? opts.category : undefined;
   let ids: string[] = [];
-  if (opts.kind === 'match') {
+  const resp = responses.filter((r) => !cat || r.category === cat).map((r) => r.id);
+  if (opts.kind === 'reply') {
+    ids = resp;
+  } else if (opts.kind === 'match') {
     ids = words.filter((w) => !cat || w.category === cat).map((w) => w.id);
   } else if (opts.kind === 'build' || opts.kind === 'translate') {
     ids = sentences.filter((s) => !cat || s.category === cat).map((s) => s.id);
@@ -280,6 +366,7 @@ export function candidateItems(opts: PracticeOptions): string[] {
     ids = [
       ...sentences.filter((s) => !cat || s.category === cat).map((s) => s.id),
       ...words.filter((w) => !cat || w.category === cat).map((w) => w.id),
+      ...resp,
       ...(cat ? [] : grammarQuestions.map((g) => g.id))
     ];
   }
@@ -299,7 +386,8 @@ export function practiceSession(opts: PracticeOptions, rand = Math.random): Ques
       .map((g) => matchFromWords(g.map((id) => wordById[id])));
   }
   const picked = pickByPriority(ids, opts.stats, Math.min(ids.length, n), Date.now(), rand);
-  const kinds: QuestionKind[] = opts.kind === 'mix' ? ['mc', 'build', 'translate'] : [opts.kind];
+  const kinds: QuestionKind[] =
+    opts.kind === 'mix' || opts.kind === 'reply' ? ['mc', 'build', 'translate'] : [opts.kind];
   const qs = picked.map((id) => questionForItem(id, kinds, rand)).filter((q): q is Question => !!q);
   if (opts.kind === 'mix') {
     const wordIds = picked.filter((id) => id.startsWith('w-'));
@@ -315,6 +403,7 @@ export function lessonItemIds(lessonIds: string[]): Set<string> {
     if (!lessonIds.includes(l.id)) continue;
     l.words.forEach((x) => set.add(x));
     l.sentences.forEach((x) => set.add(x));
+    (l.responses ?? []).forEach((x) => set.add(x));
     grammarQuestions.filter((g) => l.grammar.includes(g.grammar)).forEach((g) => set.add(g.id));
   }
   return set;

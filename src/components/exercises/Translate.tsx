@@ -26,8 +26,14 @@ export default function Translate({ question: q, onResult, done }: ExerciseProps
   return (
     <div className="animate-pop">
       <p className="text-sm font-semibold uppercase tracking-wide text-lagoon-700">
-        Vertaal naar het {toPap ? 'Papiamentu' : 'Nederlands'}
+        {q.context ? 'Antwoord in het Papiamentu' : `Vertaal naar het ${toPap ? 'Papiamentu' : 'Nederlands'}`}
       </p>
+      {q.context && (
+        <p className="mt-3 inline-block rounded-2xl rounded-bl-md bg-white px-4 py-2.5 font-semibold text-slate-800 shadow-sm ring-1 ring-slate-900/5">
+          💬 {q.context}
+        </p>
+      )}
+      {q.context && <p className="mt-3 text-sm text-slate-500">Jij wilt zeggen:</p>}
       <div className="mt-2 flex items-start gap-2">
         <h2 className="flex-1 text-2xl font-bold leading-snug text-slate-900" data-testid="prompt">
           {q.prompt}

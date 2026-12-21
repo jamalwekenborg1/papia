@@ -201,7 +201,88 @@ export const words: Word[] = [
   w('semper', 'semper', 'altijd', 'tijd'),
   w('nunka', 'nunka', 'nooit', 'tijd'),
   w('despues', 'despues', 'daarna / later', 'tijd'),
-  w('tabata', 'tabata', 'was / waren (bezig)', 'tijd')
+  w('tabata', 'tabata', 'was / waren (bezig)', 'tijd'),
+
+  // ── Gespreksbasis ───────────────────────────────────────
+  w('i-bo', 'i bo?', 'en jij? / en met jou?', 'kennismaken'),
+  w('tambe', 'tambe', 'ook', 'kennismaken'),
+  w('tur-kos', 'tur kos', 'alles', 'kennismaken'),
+  w('nada', 'nada', 'niets', 'kennismaken'),
+  w('kiko-ta-pasa', 'kiko ta pasa?', 'hoe is het? / wat is er?', 'kennismaken'),
+  w('despensa', 'despensa', 'pardon / sorry', 'kennismaken'),
+  w('puntra', 'puntra', 'vragen (een vraag stellen)', 'kennismaken'),
+  w('algu', 'algu', 'iets', 'kennismaken'),
+  w('ami', 'ami', 'ik (met nadruk)', 'kennismaken'),
+  w('abo', 'abo', 'jij (met nadruk)', 'kennismaken'),
+  w('di-berdat', 'di bèrdat?', 'echt waar?', 'kennismaken'),
+  w('berdat', 'bèrdat', 'waar / de waarheid', 'kennismaken'),
+  w('keda', 'keda', 'blijven', 'vakantie'),
+  w('prome', 'promé', 'eerste', 'vakantie'),
+  w('biaha', 'biaha', 'keer / reis', 'vakantie'),
+  w('bisa', 'bisa', 'zeggen', 'dagelijks'),
+  w('atrobe', 'atrobe', 'opnieuw / nog een keer', 'dagelijks'),
+  w('ke-men', 'ke men', 'betekenen', 'dagelijks'),
+  w('ainda', 'ainda', 'nog', 'dagelijks'),
+  w('ku-gusto', 'ku gusto', 'met plezier / graag', 'kennismaken'),
+  w('no-ta-nada', 'no ta nada', 'geeft niks', 'kennismaken'),
+  w('yuda', 'yuda', 'helpen', 'dagelijks'),
+  w('sigur', 'sigur', 'zeker', 'dagelijks'),
+  w('felisidat', 'felisidat', 'gefeliciteerd', 'dagelijks'),
+  w('lat', 'lat', 'laat (te laat)', 'tijd', { review: true, note: 'Spelling en gebruik controleren.' }),
+  w('kisas', 'kisas', 'misschien', 'dagelijks'),
+  w('topa', 'topa', 'ontmoeten', 'tijd'),
+
+  // ── Dagen van de week ───────────────────────────────────
+  w('djadumingu', 'djadumingu', 'zondag', 'tijd'),
+  w('djaluna', 'djaluna', 'maandag', 'tijd'),
+  w('djamars', 'djamars', 'dinsdag', 'tijd'),
+  w('djarason', 'djarason', 'woensdag', 'tijd'),
+  w('djaweps', 'djaweps', 'donderdag', 'tijd'),
+  w('djabierne', 'djabièrnè', 'vrijdag', 'tijd', { review: true, note: 'Accenten controleren.' }),
+  w('djasabra', 'djasabra', 'zaterdag', 'tijd'),
+
+  // ── Getallen ────────────────────────────────────────────
+  w('onse', 'onse', 'elf', 'winkelen'),
+  w('dose', 'dosè', 'twaalf', 'winkelen', { review: true, note: 'Spelling/accent controleren.' }),
+  w('trese', 'trese', 'dertien', 'winkelen', { review: true }),
+  w('katorse', 'katorse', 'veertien', 'winkelen'),
+  w('kinse', 'kinse', 'vijftien', 'winkelen'),
+  w('binti', 'binti', 'twintig', 'winkelen'),
+  w('trinta', 'trinta', 'dertig', 'winkelen'),
+  w('kuarenta', 'kuarenta', 'veertig', 'winkelen'),
+  w('sinkuenta', 'sinkuenta', 'vijftig', 'winkelen'),
+  w('shen', 'shen', 'honderd', 'winkelen'),
+  w('hende', 'hende', 'mens / mensen', 'winkelen'),
+  w('florin', 'florin', 'gulden', 'winkelen'),
+
+  // ── Familie ─────────────────────────────────────────────
+  w('wela', 'wela', 'oma', 'dagelijks'),
+  w('tawela', 'tawela', 'opa', 'dagelijks'),
+  w('tio', 'tio', 'oom', 'dagelijks'),
+  w('tia', 'tia', 'tante', 'dagelijks'),
+  w('primu', 'primu', 'neef (zoon van oom/tante)', 'dagelijks'),
+  w('kasa', 'kasá', 'getrouwd', 'dagelijks'),
+
+  // ── Gezondheid ──────────────────────────────────────────
+  w('kabes', 'kabes', 'hoofd', 'dagelijks'),
+  w('man', 'man', 'hand / arm', 'dagelijks'),
+  w('pia', 'pia', 'voet / been', 'dagelijks'),
+  w('stoma', 'stoma', 'maag / buik', 'dagelijks'),
+  w('dolor', 'dolor', 'pijn', 'dagelijks'),
+  w('dokter', 'dòkter', 'dokter', 'dagelijks'),
+  w('botika', 'botika', 'apotheek', 'dagelijks'),
+  w('remedi', 'remedi', 'medicijn', 'dagelijks'),
+  w('tuma', 'tuma', 'nemen', 'dagelijks'),
+  w('sinti', 'sinti', 'voelen', 'dagelijks'),
+
+  // ── Uitgaan ─────────────────────────────────────────────
+  w('fiesta', 'fiesta', 'feest', 'vakantie'),
+  w('baila', 'baila', 'dansen', 'vakantie'),
+  w('musika', 'músika', 'muziek', 'vakantie'),
+  w('kanta', 'kanta', 'zingen', 'vakantie'),
+  w('nochi', 'nochi', 'nacht / avond', 'tijd'),
+  w('fuerte', 'fuerte', 'sterk', 'vakantie'),
+  w('den', 'den', 'in (binnenin)', 'vakantie')
 ];
 
 export const wordById = Object.fromEntries(words.map((x) => [x.id, x])) as Record<string, Word>;

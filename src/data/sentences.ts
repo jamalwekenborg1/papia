@@ -195,7 +195,95 @@ export const sentences: Sentence[] = [
   s('t10', 'Kiko lo bo hasi mañan?', 'Wat ga je morgen doen?', 'tijd', ['kiko', 'lo'], { altNl: ['Wat zul je morgen doen?'] }),
   s('t11', 'Nan a bai kas.', 'Ze zijn naar huis gegaan.', 'tijd', ['a'], { altNl: ['Zij zijn naar huis gegaan.'] }),
   s('t12', 'Ayera mi a kome, awe mi ta kome i mañan lo mi kome.', 'Gisteren at ik, vandaag eet ik en morgen zal ik eten.', 'tijd', ['a', 'ta', 'lo', 'i']),
-  s('t13', 'Mi no ta bai awe, pasobra mi ta kansá.', 'Ik ga vandaag niet, want ik ben moe.', 'tijd', ['no', 'ta', 'pasobra'])
+  s('t13', 'Mi no ta bai awe, pasobra mi ta kansá.', 'Ik ga vandaag niet, want ik ben moe.', 'tijd', ['no', 'ta', 'pasobra']),
+
+  // ── Gespreksbasis: beginnen ─────────────────────────────
+  s('g1', 'Bon dia! Kon ta?', 'Goedemorgen! Hoe is het?', 'kennismaken', ['ta']),
+  s('g2', 'Bon tardi, kon bo ta?', 'Goedemiddag, hoe gaat het met je?', 'kennismaken', ['ta'], { altNl: ['Goedemiddag, hoe is het met je?'] }),
+  s('g3', 'Kiko ta pasa?', 'Hoe is het?', 'kennismaken', ['kiko', 'ta'], { altNl: ['Wat is er?', 'Wat is er aan de hand?'] }),
+  s('g4', 'Despensa, bo ta papia Hulandes?', 'Pardon, spreek je Nederlands?', 'kennismaken', ['ta']),
+  s('g5', 'Bon dia, mi yama Tom.', 'Goedemorgen, ik heet Tom.', 'kennismaken'),
+  s('g6', 'Mi por puntra bo algu?', 'Mag ik je iets vragen?', 'kennismaken', ['por'], { altNl: ['Kan ik je iets vragen?'] }),
+
+  // ── Gespreksbasis: antwoorden en terugvragen ────────────
+  s('g7', 'Mi ta bon, danki. I bo?', 'Goed, dank je. En jij?', 'kennismaken', ['ta', 'i'], { altNl: ['Het gaat goed, dank je. En met jou?'] }),
+  s('g8', 'Ami tambe ta bon.', 'Met mij gaat het ook goed.', 'kennismaken', ['ta'], { alt: ['Mi tambe ta bon.'], altNl: ['Ik ben ook goed.'] }),
+  s('g9', 'Nada, tur kos bon.', 'Niks bijzonders, alles goed.', 'kennismaken', [], { altNl: ['Niets, alles goed.'] }),
+  s('g10', 'Mi tambe!', 'Ik ook!', 'kennismaken'),
+  s('g11', 'Danki, bo tambe!', 'Dank je, jij ook!', 'kennismaken'),
+  s('g12', 'Mi ta di Hulanda. I bo, di unda bo ta?', 'Ik kom uit Nederland. En jij, waar kom jij vandaan?', 'kennismaken', ['ta', 'i', 'unda']),
+
+  // ── Gespreksbasis: doorvragen ───────────────────────────
+  s('g13', 'Di bèrdat?', 'Echt waar?', 'dagelijks'),
+  s('g14', 'Ta bèrdat.', 'Dat is waar.', 'dagelijks', ['ta'], { altNl: ['Het is waar.'] }),
+  s('g15', 'Kuantu dia bo ta keda?', 'Hoeveel dagen blijf je?', 'vakantie', ['kuantu', 'ta']),
+  s('g16', 'Mi ta keda un siman.', 'Ik blijf een week.', 'vakantie', ['ta']),
+  s('g17', 'Bo gusta Kòrsou?', 'Vind je Curaçao leuk?', 'vakantie', [], { altNl: ['Houd je van Curaçao?'] }),
+  s('g18', 'Si, mi gusta Kòrsou hopi!', 'Ja, ik vind Curaçao heel leuk!', 'vakantie', [], { altNl: ['Ja, ik houd heel veel van Curaçao!'] }),
+  s('g19', 'Ta bo promé biaha na Kòrsou?', 'Is het je eerste keer op Curaçao?', 'vakantie', ['ta'], CHECK),
+
+  // ── Gespreksbasis: niet begrijpen ───────────────────────
+  s('g20', 'Kiko bo a bisa?', 'Wat zei je?', 'dagelijks', ['kiko', 'a'], { altNl: ['Wat heb je gezegd?'] }),
+  s('g21', 'Bo por bisa esei atrobe?', 'Kun je dat nog een keer zeggen?', 'dagelijks', ['por'], { altNl: ['Kun je dat herhalen?'] }),
+  s('g22', 'Kiko esei ke men?', 'Wat betekent dat?', 'dagelijks', ['kiko', 'ke'], { note: '"ke men" = betekenen (letterlijk: wil zeggen).' }),
+  s('g23', 'Kon bo ta bisa esaki na Papiamentu?', 'Hoe zeg je dit in het Papiamentu?', 'dagelijks', ['ta']),
+  s('g24', 'Mi no ta komprondé, mi ta siña ainda.', 'Ik begrijp het niet, ik ben nog aan het leren.', 'dagelijks', ['no', 'ta'], CHECK),
+
+  // ── Gespreksbasis: beleefd reageren ─────────────────────
+  s('g25', 'Ku gusto!', 'Met plezier!', 'kennismaken', [], { altNl: ['Graag gedaan!', 'Graag!'] }),
+  s('g26', 'No ta nada.', 'Geeft niks.', 'kennismaken', ['no', 'ta'], { altNl: ['Het is niets.', 'Geen probleem.'] }),
+  s('g27', 'Despensa, mi ta lat.', 'Sorry, ik ben te laat.', 'kennismaken', ['ta'], CHECK),
+  s('g28', 'Bo por yuda mi, por fabor?', 'Kun je me helpen, alsjeblieft?', 'dagelijks', ['por']),
+  s('g29', 'Sigur, ku gusto.', 'Zeker, graag.', 'dagelijks', [], { altNl: ['Zeker, met plezier.'] }),
+  s('g30', 'Felisidat!', 'Gefeliciteerd!', 'dagelijks'),
+
+  // ── Dagen van de week ───────────────────────────────────
+  s('g31', 'Ki dia ta awe?', 'Welke dag is het vandaag?', 'tijd', ['ta'], { altNl: ['Wat voor dag is het vandaag?'] }),
+  s('g32', 'Awe ta djaluna.', 'Vandaag is het maandag.', 'tijd', ['ta'], { altNl: ['Het is vandaag maandag.'] }),
+  s('g33', 'Mañan ta djamars.', 'Morgen is het dinsdag.', 'tijd', ['ta']),
+  s('g34', 'Djasabra lo mi bai playa.', 'Zaterdag ga ik naar het strand.', 'tijd', ['lo'], { altNl: ['Op zaterdag ga ik naar het strand.'] }),
+  s('g35', 'Djadumingu mi no ta traha.', 'Op zondag werk ik niet.', 'tijd', ['no', 'ta'], { altNl: ['Zondag werk ik niet.'] }),
+
+  // ── Getallen ────────────────────────────────────────────
+  s('g36', 'Mi tin binti aña.', 'Ik ben twintig jaar.', 'winkelen', ['tin'], { altNl: ['Ik ben 20 jaar.'] }),
+  s('g37', 'Esaki ta kosta sinkuenta florin.', 'Dit kost vijftig gulden.', 'winkelen', ['ta'], { altNl: ['Dit kost 50 gulden.'] }),
+  s('g38', 'Ta shen florin.', 'Het is honderd gulden.', 'winkelen', ['ta'], { altNl: ['Het kost honderd gulden.'] }),
+  s('g39', 'Nos ta kinse hende.', 'We zijn met vijftien mensen.', 'winkelen', ['ta'], { altNl: ['Wij zijn met 15 mensen.'] }),
+
+  // ── Familie ─────────────────────────────────────────────
+  s('g40', 'Bo tin yu?', 'Heb je kinderen?', 'dagelijks', ['tin']),
+  s('g41', 'Si, mi tin dos yu.', 'Ja, ik heb twee kinderen.', 'dagelijks', ['tin']),
+  s('g42', 'Bo ta kasá?', 'Ben je getrouwd?', 'dagelijks', ['ta']),
+  s('g43', 'Mi wela i mi tawela ta biba na Kòrsou.', 'Mijn oma en opa wonen op Curaçao.', 'dagelijks', ['i', 'ta']),
+  s('g44', 'Mi tio tin un kas grandi.', 'Mijn oom heeft een groot huis.', 'dagelijks', ['tin']),
+
+  // ── Gezondheid ──────────────────────────────────────────
+  s('g45', 'Mi tin dolor di kabes.', 'Ik heb hoofdpijn.', 'dagelijks', ['tin']),
+  s('g46', 'Unda tin un botika?', 'Waar is er een apotheek?', 'dagelijks', ['unda', 'tin'], { altNl: ['Waar is een apotheek?'] }),
+  s('g47', 'Mi mester bai dòkter.', 'Ik moet naar de dokter.', 'dagelijks', ['mester']),
+  s('g48', 'Kon bo ta sinti bo?', 'Hoe voel je je?', 'dagelijks', ['ta'], CHECK),
+  s('g49', 'Mi mester tuma remedi.', 'Ik moet medicijnen nemen.', 'dagelijks', ['mester'], { altNl: ['Ik moet medicijnen innemen.'] }),
+
+  // ── Uitgaan ─────────────────────────────────────────────
+  s('g50', 'Bo ke baila?', 'Wil je dansen?', 'vakantie', ['ke']),
+  s('g51', 'Si, ku gusto!', 'Ja, graag!', 'vakantie', [], { altNl: ['Ja, met plezier!'] }),
+  s('g52', 'E músika ta dushi!', 'De muziek is lekker!', 'vakantie', ['ta'], { altNl: ['De muziek is fijn!'] }),
+  s('g53', 'Tin fiesta awe nochi.', 'Er is vanavond een feest.', 'vakantie', ['tin'], { altNl: ['Vanavond is er een feest.'] }),
+  s('g54', 'Mi no por baila, pero mi ta kanta!', 'Ik kan niet dansen, maar ik zing wel!', 'vakantie', ['no', 'por', 'pero', 'ta']),
+
+  // ── Afspreken ───────────────────────────────────────────
+  s('g55', 'Ki ora nos ta topa?', 'Hoe laat spreken we af?', 'tijd', ['ta'], { altNl: ['Hoe laat zien we elkaar?'] }),
+  s('g56', 'Nos ta topa mañan.', 'We zien elkaar morgen.', 'tijd', ['ta'], { altNl: ['Wij zien elkaar morgen.'] }),
+  s('g57', 'Bo por bin djaweps?', 'Kun je donderdag komen?', 'tijd', ['por']),
+  s('g58', 'Kisas, mi no sa ainda.', 'Misschien, ik weet het nog niet.', 'tijd', ['no']),
+  s('g59', 'Lo mi yama bo.', 'Ik zal je bellen.', 'tijd', ['lo'], { altNl: ['Ik bel je.'] }),
+
+  // ── Smalltalk op het strand ─────────────────────────────
+  s('g60', 'Ta hasi kalor awe, no?', 'Het is warm vandaag, hè?', 'vakantie', ['ta'], CHECK),
+  s('g61', 'Si, e solo ta fuerte.', 'Ja, de zon is sterk.', 'vakantie', ['ta']),
+  s('g62', 'E awa ta dushi?', 'Is het water lekker?', 'vakantie', ['ta']),
+  s('g63', 'Bo ta biba aki?', 'Woon jij hier?', 'vakantie', ['ta']),
+  s('g64', 'No, mi ta keda den un hotèl.', 'Nee, ik verblijf in een hotel.', 'vakantie', ['no', 'ta'], CHECK)
 ];
 
 export const sentenceById = Object.fromEntries(sentences.map((x) => [x.id, x])) as Record<string, Sentence>;

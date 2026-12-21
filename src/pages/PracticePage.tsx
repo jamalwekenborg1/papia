@@ -8,10 +8,11 @@ import { useProgress } from '../state/ProgressContext';
 
 const modes = [
   { id: 'mix', label: 'Mix', desc: 'Alle soorten vragen door elkaar', icon: 'shuffle' },
+  { id: 'reply', label: 'Wat antwoord je?', desc: 'Reageer op wat iemand tegen je zegt', icon: 'chat' },
   { id: 'mc', label: 'Meerkeuze', desc: 'Kies het juiste antwoord', icon: 'target' },
   { id: 'match', label: 'Woorden verbinden', desc: 'Koppel woord en betekenis', icon: 'swap' },
   { id: 'build', label: 'Zinnen bouwen', desc: 'Tik de woorden in de goede volgorde', icon: 'cards' },
-  { id: 'translate', label: 'Vertalen', desc: 'Typ zelf de vertaling', icon: 'chat' }
+  { id: 'translate', label: 'Vertalen', desc: 'Typ zelf de vertaling', icon: 'cards' }
 ];
 
 export default function PracticePage() {

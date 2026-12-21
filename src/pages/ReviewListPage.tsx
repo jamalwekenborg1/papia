@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { conversations, grammarQuestions, grammarTopics, sentences, words } from '../data';
+import { conversations, grammarQuestions, grammarTopics, responses, sentences, words } from '../data';
 import PageHeader from '../components/PageHeader';
 
 interface Flag {
@@ -15,6 +15,7 @@ export default function ReviewListPage() {
     const out: Flag[] = [];
     words.forEach((w) => w.review && out.push({ id: w.id, where: 'Woord', pap: w.pap, nl: w.nl, note: w.note }));
     sentences.forEach((s) => s.review && out.push({ id: s.id, where: 'Zin', pap: s.pap, nl: s.nl, note: s.note }));
+    responses.forEach((r) => r.review && out.push({ id: r.id, where: 'Reactie', pap: `${r.prompt} → ${r.reply}`, nl: `${r.promptNl} → ${r.replyNl}`, note: r.note }));
     grammarQuestions.forEach((g) => g.review && out.push({ id: g.id, where: 'Grammaticavraag', pap: g.prompt.replace('___', g.answer), nl: g.hint, note: g.note }));
     grammarTopics.forEach((g) => g.examples.forEach((e, i) => e.review && out.push({ id: `${g.id}-ex${i}`, where: `Grammatica ${g.title}`, pap: e.pap, nl: e.nl })));
     conversations.forEach((c) =>

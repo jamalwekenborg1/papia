@@ -9,6 +9,7 @@ import { useProgress } from '../state/ProgressContext';
 const titles: Record<string, string> = {
   herhaling: 'Herhalingsmodus',
   mix: 'Mix',
+  reply: 'Wat antwoord je?',
   mc: 'Meerkeuze',
   match: 'Woorden verbinden',
   build: 'Zinnen bouwen',
@@ -38,7 +39,7 @@ export default function PracticeRun() {
       }
       return qs;
     }
-    const kind = (titles[mode] ? mode : 'mix') as QuestionKind | 'mix';
+    const kind = (titles[mode] ? mode : 'mix') as QuestionKind | 'mix' | 'reply';
     return practiceSession({ kind, category: cat, learned: known ? learnedGrammar : undefined, stats: progress.items, count: 10 });
   }, [mode, cat, known, run]); // eslint-disable-line react-hooks/exhaustive-deps
 

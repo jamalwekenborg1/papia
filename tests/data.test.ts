@@ -9,7 +9,9 @@ import {
   wordById,
   sentenceById,
   conversationById,
-  categories
+  categories,
+  responses,
+  responseById
 } from '../src/data';
 import { questionBank, tokenize, buildFromSentence, lessonSession } from '../src/lib/questions';
 import type { GrammarId } from '../src/data';
@@ -71,6 +73,34 @@ describe('databank', () => {
     }
   });
 
+  it('heeft minstens 35 lessen en 40 reactieparen', () => {
+    expect(lessons.length).toBeGreaterThanOrEqual(35);
+    expect(responses.length).toBeGreaterThanOrEqual(40);
+    expect(unique(responses.map((r) => r.id))).toBe(true);
+  });
+
+  it('grammatica-tags van reactieparen kloppen', () => {
+    const tagged: GrammarId[] = ['a', 'lo', 'ke', 'mester', 'pasobra', 'pero', 'unda', 'kiko', 'ken', 'kuantu', 'tin', 'ta'];
+    for (const r of responses) {
+      const toks = tokenize(`${r.prompt} ${r.reply}`).map((t) => t.toLowerCase());
+      for (const g of r.grammar) expect(toks.includes(g) || (g === 'ta' && toks.includes('tabata')), `${r.id} mist ${g}`).toBe(true);
+      for (const g of tagged) if (toks.includes(g)) expect(r.grammar, `${r.id} gebruikt "${g}" maar is niet getagd`).toContain(g);
+    }
+  });
+
+  it('elk reactiepaar komt in een les voor en lessen verwijzen naar bestaande paren', () => {
+    const used = new Set(lessons.flatMap((l) => l.responses ?? []));
+    for (const id of used) expect(responseById[id], id).toBeTruthy();
+    expect(responses.filter((r) => !used.has(r.id)).map((r) => r.id)).toEqual([]);
+  });
+
+  it('gesprekken hebben beurten voor "Jij" en een andere spreker', () => {
+    for (const c of conversations) {
+      expect(c.lines.some((l) => l.speaker === 'Jij'), c.id).toBe(true);
+      expect(c.lines.some((l) => l.speaker !== 'Jij'), c.id).toBe(true);
+    }
+  });
+
   it('lessen verwijzen naar bestaande items', () => {
     for (const l of lessons) {
       for (const w of l.words) expect(wordById[w], `${l.id}: ${w}`).toBeTruthy();
@@ -89,6 +119,9 @@ describe('databank', () => {
     const known = new Set<GrammarId>();
     for (const l of lessons) {
       l.grammar.forEach((g) => known.add(g));
+      for (const g of (l.responses ?? []).flatMap((id) => responseById[id].grammar)) {
+        expect(known.has(g), `${l.id} gebruikt "${g}" in een reactie vóór introductie`).toBe(true);
+      }
       for (const sid of l.sentences) {
         for (const g of sentenceById[sid].grammar) {
           expect(known.has(g), `${l.id} gebruikt "${g}" in ${sid} vóór introductie`).toBe(true);

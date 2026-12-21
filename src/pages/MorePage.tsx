@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader';
 import { useInstallPrompt } from '../lib/install';
 
 const links = [
+  { to: '/gespreksbasis', icon: 'chat', label: 'Gespreksbasis', sub: 'Een gesprek beginnen en terugpraten' },
   { to: '/grammatica', icon: 'lightbulb', label: 'Grammatica', sub: 'Uitleg en ezelsbruggetjes' },
   { to: '/gesprekken', icon: 'chat', label: 'Gesprekken', sub: 'Praktische vakantiegesprekken' },
   { to: '/audio', icon: 'music', label: 'Audio', sub: 'MP3-speler met herhalen' },

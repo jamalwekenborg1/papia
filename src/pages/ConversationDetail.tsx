@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { conversationById, conversations } from '../data';
+import { conversationById } from '../data';
 import AudioPlayer, { AudioButton } from '../components/AudioPlayer';
 import PageHeader from '../components/PageHeader';
-import QuestionRunner from '../components/QuestionRunner';
+import ChatPlay from '../components/ChatPlay';
 import ReviewFlag from '../components/ReviewFlag';
-import type { MCQuestion } from '../lib/questions';
-import { shuffle } from '../lib/random';
 import { useProgress } from '../state/ProgressContext';
 
 const ME = 'Jij';
@@ -18,7 +16,7 @@ export default function ConversationDetail() {
   const [showNl, setShowNl] = useState(true);
   const [practice, setPractice] = useState(false);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
-  const [quiz, setQuiz] = useState(0);
+  const [playing, setPlaying] = useState(0);
   const [finished, setFinished] = useState(false);
 
   if (!c) {
@@ -30,35 +28,13 @@ export default function ConversationDetail() {
     );
   }
 
-  if (quiz > 0) {
-    const allLines = conversations.flatMap((x) => x.lines.map((l) => l.pap));
-    const qs: MCQuestion[] = c.lines
-      .map((l, i) => ({ l, i }))
-      .filter(({ l }) => l.speaker === ME)
-      .map(({ l, i }) => {
-        const own = c.lines.filter((x) => x.pap !== l.pap).map((x) => x.pap);
-        const distract = shuffle([...shuffle(own).slice(0, 2), ...shuffle(allLines.filter((x) => x !== l.pap)).slice(0, 4)]);
-        const opts = Array.from(new Set(distract.filter((x) => x !== l.pap))).slice(0, 3);
-        return {
-          kind: 'mc' as const,
-          id: `conv-${c.id}-${i}`,
-          itemIds: [],
-          title: 'Wat zeg je in deze situatie?',
-          prompt: l.nl,
-          hint: i > 0 ? `${c.lines[i - 1].speaker}: ${c.lines[i - 1].pap}` : undefined,
-          options: shuffle([l.pap, ...opts]),
-          answer: l.pap,
-          review: l.review
-        };
-      });
+  if (playing > 0) {
     return (
-      <QuestionRunner
-        key={quiz}
-        title={c.title}
-        questions={qs}
-        onExit={() => setQuiz(0)}
-        onRestart={() => setQuiz((q) => q + 1)}
-        onFinish={() => finishConversation(c.id)}
+      <ChatPlay
+        key={playing}
+        conversation={c}
+        onExit={() => setPlaying(0)}
+        onDone={() => finishConversation(c.id)}
       />
     );
   }
@@ -125,9 +101,10 @@ export default function ConversationDetail() {
       </ol>
 
       <div className="mt-6 grid gap-3">
-        <button className="btn-sea" onClick={() => setQuiz(1)} data-testid="conversation-quiz">
-          Quiz: wat zeg jij?
+        <button className="btn-sea py-4 text-lg" onClick={() => setPlaying((p) => p + 1)} data-testid="conversation-play">
+          💬 Speel het gesprek
         </button>
+        <p className="-mt-1 text-center text-xs text-slate-500">De ander praat, jij kiest steeds wat je terugzegt.</p>
         <button
           className="btn-primary"
           onClick={() => {

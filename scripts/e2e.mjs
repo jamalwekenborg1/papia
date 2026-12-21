@@ -66,6 +66,25 @@ async function playRun(maxSteps = 60) {
   return !!(await page.locator('[data-testid=finish]').count());
 }
 
+/** Speel een chatgesprek; optioneel eerst één fout antwoord. */
+async function playChat(makeMistake) {
+  let mistake = makeMistake;
+  for (let i = 0; i < 40; i++) {
+    await page.locator('[data-testid=chat-option], [data-testid=chat-finished]').first().waitFor({ timeout: 6000 });
+    if (await page.locator('[data-testid=chat-finished]').count()) break;
+    if (mistake) {
+      await page.locator('[data-testid=chat-option][data-correct="0"]').first().click();
+      mistake = false;
+      if (!(await page.locator('[data-testid=chat-hint]').isVisible())) return false;
+    }
+    await page.locator('[data-testid=chat-option][data-correct="1"]').click();
+    await page.waitForTimeout(150);
+  }
+  const ok = await page.locator('[data-testid=chat-finished]').isVisible();
+  if (ok) await page.locator('[data-testid=chat-done]').click();
+  return ok;
+}
+
 try {
   console.log('Dashboard');
   await page.goto(BASE);
@@ -75,7 +94,7 @@ try {
 
   console.log('Les 1');
   await page.goto(BASE + '#/lessen');
-  ok((await page.locator('[data-testid=lesson-link]').count()) >= 20, 'minstens 20 lessen');
+  ok((await page.locator('[data-testid=lesson-link]').count()) >= 35, 'minstens 35 lessen');
   await page.locator('[data-testid=lesson-link]').first().click();
   await shot('02-les-intro');
   await page.locator('[data-testid=start-lesson]').click();
@@ -89,7 +108,7 @@ try {
   await page.locator('[data-testid=done]').click();
 
   console.log('Oefenmodi');
-  for (const mode of ['mix', 'mc', 'match', 'build', 'translate']) {
+  for (const mode of ['mix', 'reply', 'mc', 'match', 'build', 'translate']) {
     await page.goto(BASE + '#/oefenen');
     await page.locator(`[data-testid=mode-${mode}]`).click();
     if (mode === 'translate') await shot('05-vertalen');
@@ -151,8 +170,28 @@ try {
   await page.locator('[data-testid=conversation-done]').click();
   p = await progress();
   ok(p.conversationsDone.length === 1, 'gesprek afgerond opgeslagen');
-  await page.locator('[data-testid=conversation-quiz]').click();
-  ok(await playRun(), 'gespreksquiz doorlopen');
+  await page.locator('[data-testid=conversation-play]').click();
+  ok(await playChat(true), 'gesprek gespeeld (met één fout antwoord)');
+  await shot('11b-chat');
+
+  console.log('Gespreksbasis');
+  await page.goto(BASE + '#/gespreksbasis');
+  ok((await page.locator('[data-testid=basics-conversation]').count()) >= 6, 'oefengesprekken op gespreksbasis');
+  await shot('14-gespreksbasis');
+  await page.locator('[data-testid=basics-conversation]').first().click();
+  await page.locator('[data-testid=conversation-play]').click();
+  ok(await playChat(false), 'basisgesprek gespeeld zonder fouten');
+  await page.goto(BASE + '#/gespreksbasis');
+  await page.locator('[data-testid=basics-reply]').click();
+  await page.locator('[data-testid=mc-option], [data-testid=translate-input]').first().waitFor();
+  await shot('15-wat-antwoord-je');
+  ok(await playRun(), 'oefening "Wat antwoord je?" doorlopen');
+  await page.goto(BASE + '#/les/l-24');
+  ok(await page.locator('[data-testid=lesson-responses]').isVisible(), 'les 24 toont "Zo reageer je"');
+  await page.locator('[data-testid=start-lesson]').click();
+  ok(await playRun(), 'les 24 (gesprek beginnen) doorlopen');
+  p = await progress();
+  ok(p.completedLessons['l-24'], 'les 24 voltooid');
 
   console.log('Audio');
   await page.goto(BASE + '#/audio');

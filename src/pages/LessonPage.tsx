@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { categoryById, conversationById, grammarById, lessonById, lessons, sentenceById, wordById } from '../data';
+import { categoryById, conversationById, grammarById, lessonById, lessons, responseById, sentenceById, wordById } from '../data';
 import { AudioButton } from '../components/AudioPlayer';
 import PageHeader from '../components/PageHeader';
 import QuestionRunner from '../components/QuestionRunner';
@@ -135,6 +135,32 @@ export default function LessonPage() {
           })}
         </ul>
       </section>
+
+      {!!lesson.responses?.length && (
+        <section className="card mt-5" data-testid="lesson-responses">
+          <h2 className="text-lg font-bold">💬 Zo reageer je</h2>
+          <p className="text-sm text-slate-500">Wat iemand zegt – en wat jij terugzegt.</p>
+          <ul className="mt-3 grid gap-3">
+            {lesson.responses.map((rid) => {
+              const r = responseById[rid];
+              return (
+                <li key={rid} className="grid gap-1.5">
+                  <div className="max-w-[90%] justify-self-start rounded-2xl rounded-bl-md bg-slate-100 px-3 py-2">
+                    <p className="font-semibold">{r.prompt}</p>
+                    <p className="text-xs text-slate-500">{r.promptNl}</p>
+                  </div>
+                  <div className="max-w-[90%] justify-self-end rounded-2xl rounded-br-md bg-lagoon-600 px-3 py-2 text-white">
+                    <p className="font-semibold">
+                      {r.reply} <ReviewFlag show={r.review} note={r.note} small />
+                    </p>
+                    <p className="text-xs text-lagoon-50/90">{r.replyNl}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       <div className="sticky bottom-4 mt-6">
         <button className="btn-primary w-full py-4 text-lg shadow-lg" onClick={() => setStage('quiz')} data-testid="start-lesson">

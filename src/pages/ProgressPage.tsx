@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { categories, grammarQuestions, lessons, sentenceById, words, wordById } from '../data';
+import { categories, grammarQuestions, lessons, responseById, responses, sentenceById, words, wordById } from '../data';
 import Icon from '../components/Icon';
 import PageHeader from '../components/PageHeader';
 import ProgressBar from '../components/ProgressBar';
@@ -11,6 +11,8 @@ import { useProgress } from '../state/ProgressContext';
 function label(id: string): { pap: string; nl: string } {
   const w = wordById[id] ?? sentenceById[id];
   if (w) return { pap: w.pap, nl: w.nl };
+  const r = responseById[id];
+  if (r) return { pap: `${r.prompt} → ${r.reply}`, nl: r.replyNl };
   const g = grammarQuestions.find((q) => q.id === id);
   return g ? { pap: g.prompt.replace('___', g.answer), nl: g.hint } : { pap: id, nl: '' };
 }
@@ -75,7 +77,10 @@ export default function ProgressPage() {
           {categories.map((c) => {
             const ids = stats.filter(([id]) => itemCategory(id) === c.id);
             const strong = ids.filter(([, s]) => s.box >= 2).length;
-            const total = words.filter((w) => w.category === c.id).length + Object.values(sentenceById).filter((s) => s.category === c.id).length;
+            const total =
+              words.filter((w) => w.category === c.id).length +
+              Object.values(sentenceById).filter((s) => s.category === c.id).length +
+              responses.filter((r) => r.category === c.id).length;
             return (
               <li key={c.id}>
                 <div className="mb-1 flex justify-between text-sm">

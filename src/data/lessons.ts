@@ -3,7 +3,7 @@ import type { CategoryId, GrammarId, Lesson } from './types';
 /**
  * LESSEN – dagelijkse lessen in vaste volgorde.
  *
- * L('id', 'Titel', 'categorie', [nieuwe grammatica], [woord-ids zonder "w-"], [zin-ids zonder "s-"], 'beschrijving', 'gesprek-id?')
+ * L('id', 'Titel', 'categorie', [nieuwe grammatica], [woord-ids zonder "w-"], [zin-ids zonder "s-"], 'beschrijving', 'gesprek-id?', [reactiepaar-ids zonder "rp-"])
  *
  * Regel (wordt automatisch getest): een les mag alleen zinnen bevatten met
  * grammatica die in deze of een eerdere les is geïntroduceerd.
@@ -16,7 +16,8 @@ const L = (
   words: string[],
   sentences: string[],
   description: string,
-  conversation?: string
+  conversation?: string,
+  responses: string[] = []
 ): Lesson => ({
   id: `l-${id}`,
   title,
@@ -25,7 +26,8 @@ const L = (
   words: words.map((x) => `w-${x}`),
   sentences: sentences.map((x) => `s-${x}`),
   description,
-  conversation
+  conversation,
+  responses: responses.map((x) => `rp-${x}`)
 });
 
 export const lessons: Lesson[] = [
@@ -120,7 +122,57 @@ export const lessons: Lesson[] = [
   L('23', 'Mensen beschrijven', 'dagelijks', [],
     ['yu', 'homber', 'muhe', 'bon', 'grandi', 'chikitu', 'bunita', 'hopi', 'tiki', 'masha'],
     ['d11', 'd13', 'd8', 'k10'],
-    'Mensen en dingen beschrijven.', 'c-auto')
+    'Mensen en dingen beschrijven.', 'c-auto'),
+
+  // ── Gespreksbasis en uitbreiding ────────────────────────
+  L('24', 'Een gesprek beginnen', 'kennismaken', [],
+    ['kiko-ta-pasa', 'despensa', 'puntra', 'algu'],
+    ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'],
+    'Iemand aanspreken en vragen hoe het gaat.', 'c-straat', ['1', '3', '4', '37']),
+  L('25', 'Antwoorden en terugvragen', 'kennismaken', [],
+    ['i-bo', 'tambe', 'tur-kos', 'nada', 'ami', 'abo'],
+    ['g7', 'g8', 'g9', 'g10', 'g11', 'g12'],
+    'Antwoord geven en de vraag terugkaatsen met "I bo?".', 'c-kennismaking', ['2', '5', '6', '7', '13']),
+  L('26', 'Doorvragen', 'vakantie', [],
+    ['di-berdat', 'berdat', 'keda', 'prome', 'biaha'],
+    ['g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19'],
+    'Het gesprek gaande houden met vervolgvragen.', 'c-smalltalk', ['19', '20', '21', '8']),
+  L('27', 'Als je het niet begrijpt', 'dagelijks', [],
+    ['bisa', 'atrobe', 'ke-men', 'ainda'],
+    ['g20', 'g21', 'g22', 'g23', 'g24', 'k14'],
+    'Vragen om herhaling of uitleg.', 'c-nietbegrijpen', ['22', '9']),
+  L('28', 'Beleefd reageren', 'kennismaken', [],
+    ['ku-gusto', 'no-ta-nada', 'yuda', 'sigur', 'felisidat', 'lat'],
+    ['g25', 'g26', 'g27', 'g28', 'g29', 'g30'],
+    'Bedanken, excuses maken en reageren.', undefined, ['10', '11', '12', '15', '23', '36', '14']),
+  L('29', 'Dagen van de week', 'tijd', [],
+    ['djadumingu', 'djaluna', 'djamars', 'djarason', 'djaweps', 'djabierne', 'djasabra'],
+    ['g31', 'g32', 'g33', 'g34', 'g35'],
+    'De zeven dagen en zeggen welke dag het is.', undefined, ['26']),
+  L('30', 'Tellen tot honderd', 'winkelen', [],
+    ['onse', 'dose', 'trese', 'katorse', 'kinse', 'binti', 'trinta', 'kuarenta', 'sinkuenta', 'shen', 'hende', 'florin'],
+    ['g36', 'g37', 'g38', 'g39', 'k8'],
+    'Grotere getallen, prijzen en leeftijden.', undefined, ['8', '38']),
+  L('31', 'Familie', 'dagelijks', [],
+    ['wela', 'tawela', 'tio', 'tia', 'primu', 'kasa'],
+    ['g40', 'g41', 'g42', 'g43', 'g44'],
+    'Over je familie praten.', 'c-familie', ['28', '29', '32']),
+  L('32', 'Gezondheid', 'dagelijks', [],
+    ['kabes', 'man', 'pia', 'stoma', 'dolor', 'dokter', 'botika', 'remedi', 'tuma', 'sinti'],
+    ['g45', 'g46', 'g47', 'g48', 'g49', 'd10'],
+    'Zeggen dat je ziek bent en hulp vragen.', 'c-dokter', ['30']),
+  L('33', 'Uitgaan en feest', 'vakantie', [],
+    ['fiesta', 'baila', 'musika', 'kanta', 'nochi'],
+    ['g50', 'g51', 'g52', 'g53', 'g54'],
+    'Uitnodigen, dansen en reageren op een feest.', 'c-feest', ['24', '16', '25']),
+  L('34', 'Afspreken', 'tijd', [],
+    ['topa', 'kisas'],
+    ['g55', 'g56', 'g57', 'g58', 'g59'],
+    'Een afspraak maken en antwoorden.', 'c-afspreken', ['27', '35', '39', '34']),
+  L('35', 'Smalltalk op het strand', 'vakantie', [],
+    ['fuerte', 'den'],
+    ['g60', 'g61', 'g62', 'g63', 'g64'],
+    'Een praatje maken met een onbekende.', 'c-smalltalk', ['19', '20', '21', '31', '33', '17', '18', '40'])
 ];
 
 export const lessonById = Object.fromEntries(lessons.map((x) => [x.id, x])) as Record<string, Lesson>;

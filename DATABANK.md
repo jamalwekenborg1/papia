@@ -10,6 +10,7 @@ korte hulpfuncties, zodat je regels kunt kopiëren en aanpassen. Na het wijzigen
 | `sentences.ts` | Zinnen voor meerkeuze, zinnen bouwen en vertalen |
 | `grammar.ts` | Grammatica-uitleg, ezelsbruggetjes en invulvragen |
 | `conversations.ts` | Praktische gesprekken |
+| `responses.ts` | Reactieparen: wat iemand zegt → wat jij terugzegt |
 | `lessons.ts` | Dagelijkse lessen (volgorde = leerroute) |
 | `audio.ts` | Losse audiotracks (luisteroefeningen) |
 | `categories.ts` | De 8 categorieën |
@@ -50,11 +51,27 @@ bouwen en vertalen in beide richtingen).
 L('24', 'Op de markt', 'winkelen', [],          // [] = geen nieuwe grammatica
   ['tienda', 'kumpra'],                          // woord-ids zonder "w-"
   ['w1', 'w5'],                                  // zin-ids zonder "s-"
-  'Korte beschrijving.', 'c-markt'),             // optioneel gesprek
+  'Korte beschrijving.', 'c-markt',              // optioneel gesprek
+  ['16', '18']),                                 // optioneel: reactieparen zonder "rp-"
 ```
 
 Regel (automatisch getest): een les mag alleen zinnen gebruiken met grammatica
 die in deze of een eerdere les is geïntroduceerd.
+
+## Reactiepaar toevoegen (`responses.ts`)
+
+Voor de oefening **Wat antwoord je?** (en het omgekeerde: welke vraag hoort bij dit antwoord).
+
+```ts
+r('41', 'Bo ta bin?', 'Kom je?', 'Si, mi ta bin.', 'Ja, ik kom.', 'dagelijks', ['ta']),
+r('42', 'Kon ta?', 'Hoe is het?', 'Masha bon!', 'Heel goed!', 'kennismaken', ['ta'], { group: 'hoe' }),
+```
+
+- De grammatica-lijst geldt voor vraag + antwoord samen.
+- `group`: antwoorden die onderling uitwisselbaar zijn (bijv. alle antwoorden op
+  "hoe gaat het?") krijgen dezelfde groep, zodat een ander goed antwoord nooit als
+  "fout" afleider verschijnt.
+- Koppel het paar aan een les via het laatste argument van `L(...)`: `['41', '42']`.
 
 ## Gesprek toevoegen (`conversations.ts`)
 
@@ -70,8 +87,8 @@ die in deze of een eerdere les is geïntroduceerd.
 }
 ```
 
-De spreker **`Jij`** is de leerling: die zinnen worden verborgen in de oefenmodus
-en gevraagd in de gespreksquiz.
+De spreker **`Jij`** is de leerling: die zinnen worden verborgen in de oefenmodus,
+en bij **Speel het gesprek** kies je op die beurten zelf wat je zegt.
 
 ## Audio (MP3) toevoegen
 

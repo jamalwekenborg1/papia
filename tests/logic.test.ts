@@ -63,8 +63,24 @@ describe('herhalingsmodus', () => {
     expect(ids).not.toContain('s-e7'); // gebruikt "a"
   });
   it('maakt sessies van elk type', () => {
-    for (const kind of ['mc', 'build', 'translate', 'match', 'mix'] as const) {
+    for (const kind of ['mc', 'build', 'translate', 'match', 'mix', 'reply'] as const) {
       expect(practiceSession({ kind, stats: {} }).length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('wat antwoord je?', () => {
+  it('juiste antwoord staat tussen de opties en opties zijn uniek', async () => {
+    const { responses } = await import('../src/data');
+    const { mcFromResponse, mcFromResponseReverse } = await import('../src/lib/questions');
+    for (const r of responses) {
+      for (const q of [mcFromResponse(r), mcFromResponseReverse(r)]) {
+        expect(q.options).toContain(q.answer);
+        expect(new Set(q.options).size).toBe(q.options.length);
+        expect(q.options.length).toBeGreaterThanOrEqual(3);
+        const { tooSimilar } = await import('../src/lib/answer');
+        for (const o of q.options) if (o !== q.answer) expect(tooSimilar(o, q.answer), `${r.id}: "${o}" ~ "${q.answer}"`).toBe(false);
+      }
     }
   });
 });

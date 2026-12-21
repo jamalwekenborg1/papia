@@ -111,6 +111,8 @@ export default function Dashboard() {
 
       <section className="mt-6 grid grid-cols-2 gap-3">
         {[
+          { to: '/gespreksbasis', icon: 'chat', label: 'Gespreksbasis', sub: 'Beginnen & terugpraten', c: 'text-rose-600 bg-rose-50' },
+          { to: '/oefen/reply', icon: 'refresh', label: 'Wat antwoord je?', sub: 'Snel reageren', c: 'text-orange-600 bg-orange-50' },
           { to: '/grammatica', icon: 'lightbulb', label: 'Grammatica', sub: '15 onderwerpen', c: 'text-amber-600 bg-amber-50' },
           { to: '/gesprekken', icon: 'chat', label: 'Gesprekken', sub: 'Op vakantie', c: 'text-sea-600 bg-sea-50' },
           { to: '/oefenen', icon: 'target', label: 'Oefenen', sub: 'Kies je oefening', c: 'text-lagoon-600 bg-lagoon-50' },

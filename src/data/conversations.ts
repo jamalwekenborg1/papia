@@ -261,6 +261,115 @@ export const conversations: Conversation[] = [
       l('Maria', 'Lo bo bolbe?', 'Kom je terug?', CHECK),
       l('Jij', 'Si, lo mi bolbe bin! Ayó!', 'Ja, ik kom terug! Doei!', CHECK)
     ]
+  },
+
+  // ── Basisgesprekken (gespreksbasis) ─────────────────────
+  {
+    id: 'c-straat',
+    title: 'Iemand begroeten op straat',
+    situation: 'Je komt je buurvrouw tegen.',
+    category: 'kennismaken',
+    emoji: '🙋',
+    lines: [
+      l('Buurvrouw', 'Bon dia! Kon ta bai?', 'Goedemorgen! Hoe gaat het?'),
+      l('Jij', 'Bon dia! Mi ta bon, danki. I bo?', 'Goedemorgen! Goed, dank je. En met jou?'),
+      l('Buurvrouw', 'Mi ta bon tambe. Kiko bo ta hasi awe?', 'Met mij ook goed. Wat ga je vandaag doen?'),
+      l('Jij', 'Mi ta bai playa.', 'Ik ga naar het strand.'),
+      l('Buurvrouw', 'Dushi! Pasa un bon dia!', 'Heerlijk! Fijne dag!'),
+      l('Jij', 'Danki, bo tambe! Ayó!', 'Dank je, jij ook! Dag!')
+    ]
+  },
+  {
+    id: 'c-nietbegrijpen',
+    title: 'Als je het niet verstaat',
+    situation: 'Iemand vraagt je iets, maar praat snel.',
+    category: 'dagelijks',
+    emoji: '❓',
+    lines: [
+      l('Man', 'Bon tardi! Bo sa unda e tienda ta?', 'Goedemiddag! Weet jij waar de winkel is?'),
+      l('Jij', 'Despensa, mi no ta komprondé. Bo por papia mas pokopoko?', 'Sorry, ik begrijp het niet. Kun je langzamer praten?', CHECK),
+      l('Man', 'Bo sa unda e tienda ta?', 'Weet je waar de winkel is?'),
+      l('Jij', 'Si! E tienda ta aya.', 'Ja! De winkel is daar.'),
+      l('Man', 'Masha danki!', 'Heel erg bedankt!'),
+      l('Jij', 'Di nada!', 'Graag gedaan!')
+    ]
+  },
+  {
+    id: 'c-smalltalk',
+    title: 'Een praatje op het strand',
+    situation: 'Iemand naast je op het strand begint een gesprek.',
+    category: 'vakantie',
+    emoji: '🏖️',
+    lines: [
+      l('Vrouw', 'Ta hasi kalor awe, no?', 'Het is warm vandaag, hè?', CHECK),
+      l('Jij', 'Si, masha kalor! Bo ta biba aki?', 'Ja, heel warm! Woon jij hier?'),
+      l('Vrouw', 'Si, mi ta di Kòrsou. I bo?', 'Ja, ik kom van Curaçao. En jij?'),
+      l('Jij', 'Mi ta di Hulanda. Ta mi promé biaha na Kòrsou.', 'Ik kom uit Nederland. Het is mijn eerste keer op Curaçao.', CHECK),
+      l('Vrouw', 'Bon biní! Bo gusta Kòrsou?', 'Welkom! Vind je Curaçao leuk?'),
+      l('Jij', 'Si, mi gusta Kòrsou hopi!', 'Ja, ik vind Curaçao heel leuk!'),
+      l('Vrouw', 'Kuantu dia bo ta keda?', 'Hoeveel dagen blijf je?'),
+      l('Jij', 'Mi ta keda un siman.', 'Ik blijf een week.')
+    ]
+  },
+  {
+    id: 'c-afspreken',
+    title: 'Afspreken met een vriend',
+    situation: 'Een vriend nodigt je uit voor zaterdag.',
+    category: 'tijd',
+    emoji: '🤝',
+    lines: [
+      l('Ricky', 'Bo ke bai fiesta djasabra?', 'Wil je zaterdag naar een feest?'),
+      l('Jij', 'Si, ku gusto! Ki ora nos ta topa?', 'Ja, graag! Hoe laat spreken we af?'),
+      l('Ricky', 'Na nuebe or di anochi.', 'Om negen uur \'s avonds.', { ...CHECK, note: 'Tijdsaanduiding "nuebe or" controleren.' }),
+      l('Jij', 'Bon. Unda nos ta topa?', 'Goed. Waar spreken we af?'),
+      l('Ricky', 'Na mi kas.', 'Bij mij thuis.'),
+      l('Jij', 'Bon, te djasabra!', 'Goed, tot zaterdag!')
+    ]
+  },
+  {
+    id: 'c-feest',
+    title: 'Op een feestje',
+    situation: 'Iemand vraagt je ten dans.',
+    category: 'vakantie',
+    emoji: '💃',
+    lines: [
+      l('Maria', 'Bon nochi! Bo ke baila?', 'Goedenavond! Wil je dansen?'),
+      l('Jij', 'Mi no por baila bon...', 'Ik kan niet goed dansen...'),
+      l('Maria', 'No ta nada! Nos ta baila huntu.', 'Geeft niks! We dansen samen.', CHECK),
+      l('Jij', 'Bon, ku gusto!', 'Goed, graag!'),
+      l('Maria', 'E músika ta dushi, no?', 'De muziek is lekker, hè?', CHECK),
+      l('Jij', 'Si, masha dushi!', 'Ja, heel lekker!')
+    ]
+  },
+  {
+    id: 'c-familie',
+    title: 'Over je familie praten',
+    situation: 'Een collega wil je beter leren kennen.',
+    category: 'dagelijks',
+    emoji: '👨‍👩‍👧',
+    lines: [
+      l('Collega', 'Bo ta kasá?', 'Ben je getrouwd?'),
+      l('Jij', 'Si, mi ta kasá. I bo?', 'Ja, ik ben getrouwd. En jij?'),
+      l('Collega', 'Mi no ta kasá, pero mi tin un yu.', 'Ik ben niet getrouwd, maar ik heb een kind.'),
+      l('Jij', 'Kuantu aña e tin?', 'Hoe oud is het?'),
+      l('Collega', 'E tin sinku aña. Bo tin yu?', 'Vijf jaar. Heb jij kinderen?'),
+      l('Jij', 'Si, mi tin dos yu.', 'Ja, ik heb twee kinderen.')
+    ]
+  },
+  {
+    id: 'c-dokter',
+    title: 'Bij de dokter',
+    situation: 'Je hebt hoofdpijn en gaat naar de huisarts.',
+    category: 'dagelijks',
+    emoji: '🩺',
+    lines: [
+      l('Dokter', 'Bon dia. Kon bo ta sinti bo?', 'Goedemorgen. Hoe voel je je?', CHECK),
+      l('Jij', 'Mi no ta bon. Mi tin dolor di kabes.', 'Het gaat niet goed. Ik heb hoofdpijn.'),
+      l('Dokter', 'Desde kuantu dia?', 'Sinds hoeveel dagen?', CHECK),
+      l('Jij', 'Desde ayera.', 'Sinds gisteren.', CHECK),
+      l('Dokter', 'Bo mester drumi i bebe hopi awa.', 'Je moet slapen en veel water drinken.'),
+      l('Jij', 'Masha danki, dòkter.', 'Heel erg bedankt, dokter.')
+    ]
   }
 ];
 
