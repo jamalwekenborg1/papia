@@ -347,7 +347,91 @@ export const sentences: Sentence[] = [
   s('x49', 'Bo por limpia e kamber, por fabor?', 'Kunt u de kamer schoonmaken, alstublieft?', 'vakantie', ['por']),
   s('x50', 'Mi a pèrdè mi plaka.', 'Ik ben mijn geld kwijt.', 'vakantie', ['a'], { altNl: ['Ik heb mijn geld verloren.'] }),
   s('x51', 'Mi a kome kaba.', 'Ik heb al gegeten.', 'tijd', ['a']),
-  s('x52', 'Bo a drumi bon?', 'Heb je goed geslapen?', 'tijd', ['a'])
+  s('x52', 'Bo a drumi bon?', 'Heb je goed geslapen?', 'tijd', ['a']),
+
+  // ── Uitbreiding 4: grammatica in zinnen ─────────────────
+  // persoonlijke voornaamwoorden
+  s('y1', 'Nos ta bai playa.', 'Wij gaan naar het strand.', 'vakantie', ['pronomen', 'ta']),
+  s('y2', 'Boso ta kontentu?', 'Zijn jullie blij?', 'dagelijks', ['pronomen', 'ta']),
+  s('y3', 'Nan tin hamber.', 'Zij hebben honger.', 'eten', ['pronomen', 'tin']),
+  s('y4', 'E ta mi amigu.', 'Hij is mijn vriend.', 'kennismaken', ['pronomen', 'ta'], { altNl: ['Zij is mijn vriendin.'] }),
+  s('y5', 'Nos no ta kansá.', 'Wij zijn niet moe.', 'dagelijks', ['pronomen', 'no', 'ta']),
+  // lidwoorden
+  s('y6', 'E kas ta grandi.', 'Het huis is groot.', 'dagelijks', ['lidwoord', 'ta']),
+  s('y7', 'Mi tin un outo.', 'Ik heb een auto.', 'dagelijks', ['lidwoord', 'tin']),
+  s('y8', 'E outo ta karu.', 'De auto is duur.', 'winkelen', ['lidwoord', 'ta']),
+  s('y9', 'Mi a mira un kachó.', 'Ik heb een hond gezien.', 'dagelijks', ['lidwoord', 'a']),
+  // meervoud
+  s('y10', 'E kasnan ta bunita.', 'De huizen zijn mooi.', 'vakantie', ['nan', 'lidwoord', 'ta']),
+  s('y11', 'E yunan ta hunga.', 'De kinderen spelen.', 'dagelijks', ['nan', 'lidwoord', 'ta']),
+  s('y12', 'Mi tin dos kachó.', 'Ik heb twee honden.', 'dagelijks', ['tin']),
+  s('y13', 'E playanan ta bunita.', 'De stranden zijn mooi.', 'vakantie', ['nan', 'lidwoord', 'ta']),
+  s('y14', 'Unda e yunan ta?', 'Waar zijn de kinderen?', 'dagelijks', ['nan', 'lidwoord', 'unda', 'ta']),
+  // bezit
+  s('y15', 'Esaki ta mi kas.', 'Dit is mijn huis.', 'kennismaken', ['ta']),
+  s('y16', 'Su yu ta malu.', 'Zijn kind is ziek.', 'dagelijks', ['bezit', 'ta'], { altNl: ['Haar kind is ziek.'] }),
+  s('y17', 'Nos kas ta serka.', 'Ons huis is dichtbij.', 'dagelijks', ['bezit', 'pronomen', 'ta']),
+  s('y18', 'Boso outo ta karu.', 'Jullie auto is duur.', 'winkelen', ['bezit', 'pronomen', 'ta']),
+  s('y19', 'Maria i su mama ta bin.', 'Maria en haar moeder komen.', 'kennismaken', ['bezit', 'i', 'ta']),
+  // tabata
+  s('y20', 'Mi tabata kansá.', 'Ik was moe.', 'tijd', ['tabata']),
+  s('y21', 'E wega tabata bon.', 'De wedstrijd was goed.', 'voetbal', ['tabata', 'lidwoord']),
+  s('y22', 'Mi tabata traha ayera.', 'Ik was gisteren aan het werk.', 'tijd', ['tabata']),
+  s('y23', 'E kuminda tabata masha dushi.', 'Het eten was heel lekker.', 'eten', ['tabata', 'lidwoord']),
+  s('y24', 'Kiko bo tabata hasi?', 'Wat was je aan het doen?', 'tijd', ['tabata', 'kiko']),
+  // kon
+  s('y25', 'Kon bo ta?', 'Hoe gaat het met je?', 'kennismaken', ['kon', 'ta']),
+  s('y26', 'Kon mi por bai playa?', 'Hoe kom ik bij het strand?', 'vakantie', ['kon', 'por']),
+  s('y27', 'Kon e kuminda tabata?', 'Hoe was het eten?', 'restaurant', ['kon', 'lidwoord', 'tabata']),
+  s('y28', 'Kon bo a bin aki?', 'Hoe ben je hier gekomen?', 'vakantie', ['kon', 'a']),
+  // kaba
+  s('y29', 'E bùs a bai kaba.', 'De bus is al weg.', 'vakantie', ['kaba', 'lidwoord', 'a']),
+  s('y30', 'Bo a kaba?', 'Ben je klaar?', 'dagelijks', ['kaba', 'a']),
+  s('y31', 'Mi no a kome ainda.', 'Ik heb nog niet gegeten.', 'tijd', ['no', 'a']),
+  s('y32', 'Nos a paga kaba.', 'We hebben al betaald.', 'restaurant', ['kaba', 'pronomen', 'a']),
+  s('y33', 'E wega a kaba.', 'De wedstrijd is afgelopen.', 'voetbal', ['kaba', 'lidwoord', 'a']),
+  // sa
+  s('y34', 'Mi sa landa.', 'Ik kan zwemmen.', 'vakantie', ['sa'], { review: true, note: 'Sa + werkwoord = weten hoe / kunnen.' }),
+  s('y35', 'Mi sa bai playa djadumingu.', 'Op zondag ga ik meestal naar het strand.', 'vakantie', ['sa'], { review: true, note: 'Sa als gewoonte; laten controleren.' }),
+  s('y36', 'Bo sa unda e playa ta?', 'Weet jij waar het strand is?', 'vakantie', ['sa', 'unda', 'lidwoord', 'ta']),
+  s('y37', 'Mi no sa kon e yama.', 'Ik weet niet hoe hij heet.', 'kennismaken', ['sa', 'no', 'kon']),
+  // tin ku
+  s('y38', 'Mi tin ku bai.', 'Ik moet gaan.', 'dagelijks', ['tinku', 'tin']),
+  s('y39', 'Bo tin ku paga awor.', 'Je moet nu betalen.', 'winkelen', ['tinku', 'tin']),
+  s('y40', 'Nos tin ku traha mañan.', 'Wij moeten morgen werken.', 'tijd', ['tinku', 'tin', 'pronomen']),
+  s('y41', 'Bo no tin ku bin.', 'Je hoeft niet te komen.', 'dagelijks', ['tinku', 'tin', 'no']),
+  // ku
+  s('y42', 'Mi ta bai ku mi amigu.', 'Ik ga met mijn vriend.', 'dagelijks', ['ku', 'ta']),
+  s('y43', 'Un kòfi ku lechi, por fabor.', 'Een koffie met melk, alstublieft.', 'restaurant', ['ku', 'lidwoord']),
+  s('y44', 'Mi ta papia ku bo.', 'Ik praat met jou.', 'dagelijks', ['ku', 'ta']),
+  s('y45', 'Mi ta kome ku mi famia.', 'Ik eet met mijn familie.', 'eten', ['ku', 'ta']),
+  // pa
+  s('y46', 'Esaki ta pa bo.', 'Dit is voor jou.', 'winkelen', ['pa', 'ta']),
+  s('y47', 'Mi a bin pa traha.', 'Ik ben gekomen om te werken.', 'dagelijks', ['pa', 'a']),
+  s('y48', 'Masha danki pa e kuminda.', 'Heel erg bedankt voor het eten.', 'restaurant', ['pa', 'lidwoord']),
+  s('y49', 'Mi ta kumpra fruta pa e yunan.', 'Ik koop fruit voor de kinderen.', 'winkelen', ['pa', 'ta', 'lidwoord', 'nan']),
+  // na
+  s('y50', 'Mi ta biba na Hulanda.', 'Ik woon in Nederland.', 'kennismaken', ['na', 'ta']),
+  s('y51', 'E ta na kas.', 'Hij is thuis.', 'dagelijks', ['na', 'ta', 'pronomen'], { altNl: ['Zij is thuis.'] }),
+  s('y52', 'Nos ta na playa.', 'We zijn op het strand.', 'vakantie', ['na', 'ta', 'pronomen']),
+  s('y53', 'Na Kòrsou tin hopi playa.', 'Op Curaçao zijn veel stranden.', 'vakantie', ['na', 'tin']),
+  // di
+  s('y54', 'E kas di mi mama ta grandi.', 'Het huis van mijn moeder is groot.', 'dagelijks', ['di', 'ta', 'lidwoord']),
+  s('y55', 'Esaki ta e outo di Pedro.', 'Dit is de auto van Pedro.', 'dagelijks', ['di', 'ta', 'lidwoord']),
+  s('y56', 'Un glas di awa, por fabor.', 'Een glas water, alstublieft.', 'restaurant', ['di', 'lidwoord']),
+  s('y57', 'Nan ta di Hulanda.', 'Zij komen uit Nederland.', 'kennismaken', ['di', 'ta', 'pronomen']),
+  // mas
+  s('y58', 'Kòrsou ta mas kayente ku Hulanda.', 'Curaçao is warmer dan Nederland.', 'vakantie', ['mas', 'ku', 'ta']),
+  s('y59', 'Esaki ta mas barata ku esei.', 'Dit is goedkoper dan dat.', 'winkelen', ['mas', 'ku', 'ta']),
+  s('y60', 'Mi ke mas awa, por fabor.', 'Ik wil meer water, alstublieft.', 'restaurant', ['mas', 'ke']),
+  s('y61', 'E outo ta mas karu ku e bùs.', 'De auto is duurder dan de bus.', 'winkelen', ['mas', 'ku', 'ta', 'lidwoord']),
+  s('y62', 'E playa aki ta e mas bunita.', 'Dit strand is het mooiste.', 'vakantie', ['mas', 'ta', 'lidwoord'], { review: true, note: 'Overtreffende trap; controleren of "esun mas bunita" gebruikelijker is.' }),
+  // gebiedende wijs
+  s('y63', 'Bin aki!', 'Kom hier!', 'dagelijks', ['gebiedend']),
+  s('y64', 'Wak e laman!', 'Kijk naar de zee!', 'vakantie', ['gebiedend', 'lidwoord']),
+  s('y65', 'No bai!', 'Ga niet!', 'dagelijks', ['gebiedend', 'no']),
+  s('y66', 'Ban bai!', 'Laten we gaan!', 'dagelijks', ['gebiedend']),
+  s('y67', 'Sinta, por fabor.', 'Ga zitten, alstublieft.', 'restaurant', ['gebiedend'])
 
 ];
 

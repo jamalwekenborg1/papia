@@ -16,6 +16,7 @@ import ProgressPage from './pages/ProgressPage';
 import MorePage from './pages/MorePage';
 import ReviewListPage from './pages/ReviewListPage';
 import ConversationBasicsPage from './pages/ConversationBasicsPage';
+import MnemonicsPage from './pages/MnemonicsPage';
 import OfflineBadge from './components/OfflineBadge';
 
 export default function App() {
@@ -45,6 +46,7 @@ export default function App() {
           <Route path="/meer" element={<MorePage />} />
           <Route path="/controle" element={<ReviewListPage />} />
           <Route path="/gespreksbasis" element={<ConversationBasicsPage />} />
+          <Route path="/ezelsbruggetjes" element={<MnemonicsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

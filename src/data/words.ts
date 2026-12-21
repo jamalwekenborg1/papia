@@ -334,7 +334,27 @@ export const words: Word[] = [
   w('problema', 'problema', 'probleem', 'vakantie'),
   w('limpia', 'limpia', 'schoonmaken', 'vakantie'),
   w('sosega', 'sosegá', 'uitrusten', 'dagelijks'),
-  w('kacho', 'kachó', 'hond', 'dagelijks')
+  w('kacho', 'kachó', 'hond', 'dagelijks'),
+
+  // ── Uitbreiding 4: grammatica-woordjes ──────────────────
+  w('mi', 'mi', 'ik / mij / mijn', 'kennismaken'),
+  w('bo', 'bo', 'jij / jou / jouw', 'kennismaken'),
+  w('nos', 'nos', 'wij / ons', 'kennismaken'),
+  w('boso', 'boso', 'jullie', 'kennismaken'),
+  w('nan', 'nan', 'zij (meervoud) / hun', 'kennismaken'),
+  w('e', 'e', 'de / het (ook: hij, zij, het)', 'dagelijks'),
+  w('su', 'su', 'zijn / haar', 'kennismaken'),
+  w('kon', 'kon', 'hoe', 'kennismaken'),
+  w('ku', 'ku', 'met / dan', 'dagelijks'),
+  w('pa', 'pa', 'voor / om te', 'dagelijks'),
+  w('na', 'na', 'in / op / te', 'dagelijks'),
+  w('di', 'di', 'van / uit', 'dagelijks'),
+  w('mas', 'mas', 'meer / -er', 'winkelen'),
+  w('esei', 'esei', 'dat (daar)', 'winkelen'),
+  w('kayente', 'kayente', 'warm / heet', 'vakantie'),
+  w('mira', 'mira', 'zien', 'dagelijks'),
+  w('ban', 'ban', 'laten we …', 'dagelijks'),
+  w('sinta', 'sinta', 'zitten / ga zitten', 'dagelijks')
 
 ];
 

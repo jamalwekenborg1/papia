@@ -35,13 +35,19 @@ const shot = async (name) => SHOTS && page.screenshot({ path: `${SHOTS}/${name}.
 const progress = () => page.evaluate(() => JSON.parse(localStorage.getItem('papia-progress-v1') || '{}'));
 
 /** Beantwoord vragen tot het eindscherm verschijnt. */
+let judgeSeen = 0;
 async function playRun(maxSteps = 60) {
-  const any = '[data-testid=finish], [data-testid=mc-option], [data-testid=match-L], [data-testid=build-token], [data-testid=translate-input], [data-testid=order-line]';
+  const any = '[data-testid=finish], [data-testid=mc-option], [data-testid=match-L], [data-testid=build-token], [data-testid=translate-input], [data-testid=order-line], [data-testid=judge-option]';
   for (let i = 0; i < maxSteps; i++) {
     await page.locator(any).first().waitFor({ timeout: 5000 });
     if (await page.locator('[data-testid=finish]').count()) return true;
     if (await page.locator('[data-testid=mc-option]').count()) {
       await page.locator('[data-testid=mc-option]').first().click();
+    } else if (await page.locator('[data-testid=judge-option]').count()) {
+      // Afwisselend goed en fout antwoorden.
+      const want = i % 3 === 0 ? 'false' : 'true';
+      await page.locator(`[data-testid=judge-option][data-correct="${want}"]`).click();
+      judgeSeen++;
     } else if (await page.locator('[data-testid=match-L]').count()) {
       const ids = await page.locator('[data-testid=match-L]:not([disabled])').evaluateAll((els) => els.map((e) => e.dataset.pair));
       // Eén foute poging om de foutregistratie te testen, daarna alles goed.
@@ -115,7 +121,7 @@ try {
   await page.locator('[data-testid=done]').click();
 
   console.log('Oefenmodi');
-  for (const mode of ['mix', 'reply', 'order', 'mc', 'match', 'build', 'translate']) {
+  for (const mode of ['mix', 'reply', 'order', 'grammar', 'judge', 'ezelsbrug', 'mc', 'match', 'build', 'translate']) {
     await page.goto(BASE + '#/oefenen');
     await page.locator(`[data-testid=mode-${mode}]`).click();
     if (mode === 'translate') await shot('05-vertalen');
@@ -153,7 +159,34 @@ try {
 
   console.log('Grammatica');
   await page.goto(BASE + '#/grammatica');
-  ok((await page.locator('[data-testid=grammar-link]').count()) === 15, '15 grammatica-onderwerpen');
+  ok((await page.locator('[data-testid=grammar-link]').count()) === 30, '30 grammatica-onderwerpen');
+  ok((await page.locator('main h2, h2').filter({ hasText: 'Voorzetsels' }).count()) === 1, 'grammatica gegroepeerd');
+  await shot('10a-grammatica-overzicht');
+  await page.locator('[data-testid=grammar-mnemonics]').click();
+  await page.locator('[data-testid=group-mnemonic]').first().waitFor();
+  ok((await page.locator('[data-testid=group-mnemonic]').count()) >= 6, 'groeps-ezelsbruggetjes getoond');
+  ok(await page.locator('[data-testid=group-mnemonic-body]').isVisible(), 'eerste geheugensteun open');
+  await page.locator('[data-testid=group-mnemonic] button').nth(4).click();
+  ok((await page.locator('[data-testid=group-mnemonic-body]').textContent()).includes('KUmpel'), 'voorzetsels-ezelsbrug opent');
+  ok((await page.locator('[data-testid=mnemo-card]').count()) === 30, '30 ezelsbruggetjes-kaarten');
+  await page.locator('[data-testid=mnemo-card]').first().click();
+  await page.waitForTimeout(400);
+  ok(await page.locator('.flip-inner.flipped').count() === 1, 'kaart draait om');
+  await shot('10b-ezelsbruggetjes');
+  await page.locator('[data-testid=mnemo-quiz]').click();
+  ok(await playRun(), 'ezelsbruggetjes-quiz doorlopen');
+  await page.goto(BASE + '#/grammatica/mas');
+  await page.locator('[data-testid=grammar-quiz]').click();
+  await page.locator('[data-testid=judge-option], [data-testid=mc-option], [data-testid=translate-input]').first().waitFor();
+  await shot('10c-grammatica-quiz');
+  ok(await playRun(), 'quiz nieuw onderwerp (mas) doorlopen');
+  ok(judgeSeen > 0, `goed/fout-vragen beantwoord (${judgeSeen})`);
+  await page.goto(BASE + '#/oefen/judge');
+  await page.locator('[data-testid=judge-option]').first().waitFor();
+  await page.locator('[data-testid=judge-option][data-correct=false]').click();
+  ok(await page.locator('[data-testid=feedback]').textContent().then((x) => x.includes('Niet helemaal')), 'fout oordeel geeft uitleg');
+  await shot('10d-goed-of-fout');
+  await page.goto(BASE + '#/grammatica');
   await page.goto(BASE + '#/grammatica/pasobra');
   ok((await page.locator('[data-testid=mnemonic]').textContent()).length > 10, 'ezelsbruggetje getoond');
   await shot('10-grammatica');

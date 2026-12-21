@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { grammarById, grammarQuestions, grammarTopics, lessons, sentences, type GrammarId } from '../data';
+import { grammarById, grammarJudgments, grammarQuestions, grammarTopics, grammarTransforms, lessons, sentences, type GrammarId } from '../data';
 import { AudioButton } from '../components/AudioPlayer';
 import PageHeader from '../components/PageHeader';
 import QuestionRunner from '../components/QuestionRunner';
 import ReviewFlag from '../components/ReviewFlag';
-import { buildFromSentence, mcFromGrammar, mcFromSentence } from '../lib/questions';
-import { sample, shuffle } from '../lib/random';
+import { buildFromSentence, grammarTopicQuiz, mcFromSentence } from '../lib/questions';
+import { sample } from '../lib/random';
 import { useProgress } from '../state/ProgressContext';
 
 export default function GrammarDetail() {
@@ -31,12 +31,17 @@ export default function GrammarDetail() {
   const examples = sentences.filter((s) => s.grammar.includes(g.id)).slice(0, 6);
   const idx = grammarTopics.findIndex((t) => t.id === g.id);
   const nextTopic = grammarTopics[idx + 1];
+  const counts = {
+    fill: grammarQuestions.filter((q) => q.grammar === g.id).length,
+    judge: grammarJudgments.filter((q) => q.grammar === g.id).length,
+    transform: grammarTransforms.filter((q) => q.grammar === g.id).length
+  };
 
   if (quiz > 0) {
-    const qs = shuffle([
-      ...grammarQuestions.filter((q) => q.grammar === g.id).map(mcFromGrammar),
-      ...sample(sentences.filter((s) => s.grammar.includes(g.id)), 3).map((s, i) => (i % 2 ? buildFromSentence(s) : mcFromSentence(s, 'nl-pap')))
-    ]);
+    const qs = [
+      ...grammarTopicQuiz(g.id),
+      ...sample(sentences.filter((s) => s.grammar.includes(g.id)), 2).map((s, i) => (i % 2 ? buildFromSentence(s) : mcFromSentence(s, 'nl-pap')))
+    ];
     return (
       <QuestionRunner
         key={quiz}
@@ -83,6 +88,9 @@ export default function GrammarDetail() {
         <button className="btn-primary" onClick={() => setQuiz(1)} data-testid="grammar-quiz">
           Oefen {g.title}
         </button>
+        <p className="-mt-1 text-center text-xs text-slate-500">
+          {counts.fill} invulvragen · {counts.judge} goed/fout · {counts.transform} ombouwen · 1 ezelsbruggetje
+        </p>
         <button
           className="btn-ghost"
           onClick={() => markGrammar(g.id, !studied)}

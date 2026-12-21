@@ -10,6 +10,10 @@ import {
   sentenceById,
   conversationById,
   categories,
+  grammarById,
+  grammarJudgments,
+  grammarTransforms,
+  groupMnemonics,
   responses,
   responseById
 } from '../src/data';
@@ -17,6 +21,13 @@ import { questionBank, tokenize, buildFromSentence, lessonSession } from '../src
 import type { GrammarId } from '../src/data';
 
 const REQUIRED_GRAMMAR: GrammarId[] = ['ta', 'a', 'lo', 'ke', 'mester', 'por', 'no', 'tin', 'pasobra', 'pero', 'i', 'unda', 'kiko', 'ken', 'kuantu'];
+
+/** Komt een grammatica-marker voor in de tokens? "-nan" = achtervoegsel. */
+function hasMarker(toks: string[], g: GrammarId): boolean {
+  const markers = grammarById[g].markers;
+  if (!markers.length) return true;
+  return markers.some((m) => (m.startsWith('-') ? toks.some((t) => t.endsWith(m.slice(1)) && t.length > m.length) : toks.includes(m)));
+}
 
 function unique(ids: string[]) {
   return new Set(ids).size === ids.length;
@@ -32,6 +43,7 @@ describe('databank', () => {
     expect(unique(words.map((x) => x.id))).toBe(true);
     expect(unique(sentences.map((x) => x.id))).toBe(true);
     expect(unique(grammarQuestions.map((x) => x.id))).toBe(true);
+    expect(unique(grammarTopics.map((x) => x.id))).toBe(true);
     expect(unique(conversations.map((x) => x.id))).toBe(true);
     expect(unique(lessons.map((x) => x.id))).toBe(true);
   });
@@ -42,6 +54,52 @@ describe('databank', () => {
       expect(ids).toContain(g);
       expect(grammarQuestions.filter((q) => q.grammar === g).length).toBeGreaterThanOrEqual(3);
       expect(grammarTopics.find((t) => t.id === g)!.mnemonic.length).toBeGreaterThan(5);
+    }
+  });
+
+  it('alle 30 onderwerpen hebben uitleg, ezelsbruggetje en genoeg oefeningen', () => {
+    expect(grammarTopics.length).toBeGreaterThanOrEqual(30);
+    expect(unique(grammarTopics.map((g) => g.id))).toBe(true);
+    for (const g of grammarTopics) {
+      expect(g.mnemonic.length, g.id).toBeGreaterThan(10);
+      expect(g.examples.length, g.id).toBeGreaterThanOrEqual(2);
+      expect(grammarQuestions.filter((q) => q.grammar === g.id).length, g.id).toBeGreaterThanOrEqual(3);
+      expect(lessons.some((l) => l.grammar.includes(g.id)), `${g.id} wordt in geen les geïntroduceerd`).toBe(true);
+    }
+  });
+
+  it('"Goed of fout?"-zinnen zijn consistent', () => {
+    expect(grammarJudgments.length).toBeGreaterThanOrEqual(30);
+    expect(unique(grammarJudgments.map((j) => j.id))).toBe(true);
+    for (const j of grammarJudgments) {
+      expect(grammarById[j.grammar], j.id).toBeTruthy();
+      if (j.correct) expect(j.fix, j.id).toBeUndefined();
+      else {
+        expect(j.fix, j.id).toBeTruthy();
+        expect(j.fix, j.id).not.toBe(j.sentence);
+      }
+    }
+    // Zowel goede als foute zinnen, zodat gokken niet werkt.
+    const good = grammarJudgments.filter((j) => j.correct).length;
+    expect(good).toBeGreaterThan(10);
+    expect(grammarJudgments.length - good).toBeGreaterThan(10);
+  });
+
+  it('"Zin ombouwen"-opdrachten zijn consistent', () => {
+    expect(grammarTransforms.length).toBeGreaterThanOrEqual(20);
+    expect(unique(grammarTransforms.map((x) => x.id))).toBe(true);
+    for (const x of grammarTransforms) {
+      expect(x.answers.length, x.id).toBeGreaterThan(0);
+      expect(x.answers, x.id).not.toContain(x.from);
+      expect(grammarById[x.grammar], x.id).toBeTruthy();
+    }
+  });
+
+  it('groeps-ezelsbruggetjes verwijzen naar bestaande grammatica', () => {
+    expect(groupMnemonics.length).toBeGreaterThanOrEqual(6);
+    for (const m of groupMnemonics) {
+      expect(m.rows.length, m.id).toBeGreaterThanOrEqual(3);
+      for (const g of m.grammar) expect(grammarById[g], `${m.id}: ${g}`).toBeTruthy();
     }
   });
 
@@ -56,8 +114,7 @@ describe('databank', () => {
     for (const s of sentences) {
       const toks = tokenize(s.pap).map((t) => t.toLowerCase());
       for (const g of s.grammar) {
-        const ok = g === 'ta' ? toks.some((t) => t === 'ta' || t === 'tabata') : toks.includes(g);
-        expect(ok, `${s.id} mist "${g}": ${s.pap}`).toBe(true);
+        expect(hasMarker(toks, g), `${s.id} mist "${g}": ${s.pap}`).toBe(true);
       }
     }
   });
@@ -83,7 +140,7 @@ describe('databank', () => {
     const tagged: GrammarId[] = ['a', 'lo', 'ke', 'mester', 'pasobra', 'pero', 'unda', 'kiko', 'ken', 'kuantu', 'tin', 'ta'];
     for (const r of responses) {
       const toks = tokenize(`${r.prompt} ${r.reply}`).map((t) => t.toLowerCase());
-      for (const g of r.grammar) expect(toks.includes(g) || (g === 'ta' && toks.includes('tabata')), `${r.id} mist ${g}`).toBe(true);
+      for (const g of r.grammar) expect(hasMarker(toks, g), `${r.id} mist ${g}`).toBe(true);
       for (const g of tagged) if (toks.includes(g)) expect(r.grammar, `${r.id} gebruikt "${g}" maar is niet getagd`).toContain(g);
     }
   });

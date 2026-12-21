@@ -11,6 +11,7 @@ import MultipleChoice from './exercises/MultipleChoice';
 import SentenceBuilder from './exercises/SentenceBuilder';
 import Translate from './exercises/Translate';
 import OrderLines from './exercises/OrderLines';
+import JudgeSentence from './exercises/JudgeSentence';
 import type { ExerciseResult } from './exercises/types';
 
 export interface RunSummary {
@@ -153,6 +154,7 @@ export default function QuestionRunner({ questions, onExit, onFinish, finishExtr
         {q.kind === 'build' && <SentenceBuilder key={key} question={q} onResult={handleResult} done={done} />}
         {q.kind === 'translate' && <Translate key={key} question={q} onResult={handleResult} done={done} />}
         {q.kind === 'order' && <OrderLines key={key} question={q} onResult={handleResult} done={done} />}
+        {q.kind === 'judge' && <JudgeSentence key={key} question={q} onResult={handleResult} done={done} />}
       </div>
 
       {result && (

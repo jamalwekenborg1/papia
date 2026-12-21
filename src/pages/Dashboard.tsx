@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categoryById, lessons } from '../data';
+import { categoryById, grammarTopics, lessons } from '../data';
 import Icon from '../components/Icon';
 import { Ring } from '../components/ProgressBar';
 import { addDays, dayKey } from '../lib/date';
@@ -133,7 +133,9 @@ export default function Dashboard() {
         {[
           { to: '/gespreksbasis', icon: 'chat', label: 'Gespreksbasis', sub: 'Beginnen & terugpraten', c: 'text-rose-600 bg-rose-50' },
           { to: '/oefen/reply', icon: 'refresh', label: 'Wat antwoord je?', sub: 'Snel reageren', c: 'text-orange-600 bg-orange-50' },
-          { to: '/grammatica', icon: 'lightbulb', label: 'Grammatica', sub: '15 onderwerpen', c: 'text-amber-600 bg-amber-50' },
+          { to: '/grammatica', icon: 'lightbulb', label: 'Grammatica', sub: `${grammarTopics.length} onderwerpen`, c: 'text-amber-600 bg-amber-50' },
+          { to: '/ezelsbruggetjes', icon: 'star', label: 'Ezelsbruggetjes', sub: 'Slim onthouden', c: 'text-yellow-700 bg-yellow-50' },
+          { to: '/oefen/grammar', icon: 'check', label: 'Grammatica-training', sub: 'Goed of fout & ombouwen', c: 'text-violet-600 bg-violet-50' },
           { to: '/gesprekken', icon: 'chat', label: 'Gesprekken', sub: 'Op vakantie', c: 'text-sea-600 bg-sea-50' },
           { to: '/oefenen', icon: 'target', label: 'Oefenen', sub: 'Kies je oefening', c: 'text-lagoon-600 bg-lagoon-50' },
           { to: '/audio', icon: 'music', label: 'Audio', sub: 'Luisteren', c: 'text-indigo-600 bg-indigo-50' }

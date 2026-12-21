@@ -38,7 +38,10 @@ s('e17', 'Mi ke un djus di fruta.', 'Ik wil een vruchtensap.', 'eten', ['ke'], {
 ```
 
 Het vierde argument is de lijst met **grammatica** die in de zin voorkomt
-(`ta, a, lo, ke, mester, por, no, tin, pasobra, pero, i, unda, kiko, ken, kuantu`).
+(zie `GrammarId` in `types.ts`, bijv. `ta, a, lo, ke, mester, por, no, tin, pasobra, pero, i,
+unda, kiko, ken, kuantu, pronomen, lidwoord, nan, bezit, tabata, kon, kaba, sa, tinku, ku, pa, na,
+di, mas, gebiedend`). Elk onderwerp heeft `markers`: woorden die in een getagde zin moeten staan
+(`-nan` = achtervoegsel; leeg = geen controle).
 Dit is belangrijk: de **herhalingsmodus** toont alleen zinnen waarvan alle
 grammatica al geleerd is. De test waarschuwt als je een tag vergeet.
 
@@ -108,3 +111,17 @@ Zet `review: true` (en eventueel `note: '…'`) bij alles wat nog niet door een
 moedertaalspreker (Curaçao) is gecontroleerd. In de app krijgt het een oranje
 **⚠ controle**-label en staat het op de pagina *Meer → Ter controle*, waar je de
 lijst kunt kopiëren. Na controle: verwijder `review: true`.
+
+## Grammatica toevoegen (`grammar.ts`)
+
+- **Onderwerp:** voeg een object toe aan `grammarTopics` met `id`, `title`, `group`
+  (`tijden | modaal | vragen | verbinden | voorzetsels | zinsbouw`), `markers`, `meaning`,
+  `explanation`, `mnemonic` (ezelsbruggetje), `examples` en optioneel `tip`.
+  Voeg de id ook toe aan `GrammarId` in `types.ts` en introduceer het in een les.
+- **Invulvraag:** `q('id', 'grammatica', 'Zin met ___', 'NL hint', [opties], 'antwoord', 'uitleg')`.
+- **Goed of fout?:** `j('id', 'grammatica', 'zin', 'bedoelde betekenis', true/false, 'uitleg', 'verbetering')`.
+  Een foute zin moet altijd een verbetering hebben (wordt getest).
+- **Zin ombouwen:** `t('id', 'grammatica', 'opdracht', 'startzin', ['goede antwoorden'], 'betekenis')`.
+- **Groeps-ezelsbruggetje:** voeg een item toe aan `groupMnemonics` (titel, hook, uitleg, rijen, voorbeeld).
+
+Elk onderwerp heeft minimaal 3 invulvragen nodig (automatisch getest).

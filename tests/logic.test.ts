@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { checkAnswer } from '../src/lib/answer';
 import { applyAnswer, priority, pickByPriority } from '../src/lib/srs';
 import { addXp, currentStreak, defaultProgress, recordAnswer, sanitize } from '../src/state/progress';
-import { candidateItems, practiceSession, itemAllowed } from '../src/lib/questions';
+import { candidateItems, practiceSession, itemAllowed, itemGrammar, transformFromGrammar, mnemonicQuiz, lessonSession, grammarTopicQuiz } from '../src/lib/questions';
+import { grammarTransforms, lessonById, type GrammarId } from '../src/data';
 
 describe('antwoordcontrole', () => {
   it('negeert hoofdletters en leestekens', () => expect(checkAnswer('mi ta kome', ['Mi ta kome.']).result).toBe('exact'));
@@ -113,5 +114,64 @@ describe('woord van de dag en badges', () => {
     const p2 = { ...p, xp: 150, completedLessons: { 'l-01': { completedAt: '2026-01-01', bestScore: 90, times: 1 } } };
     const unlocked = computeBadges(p2, 0).filter((b) => b.unlocked).map((b) => b.id);
     expect(unlocked).toEqual(expect.arrayContaining(['les1', 'xp100']));
+  });
+});
+
+describe('grammatica-training', () => {
+  it('grammatica-modus geeft invul-, goed/fout- en ombouwvragen', () => {
+    const qs = practiceSession({ kind: 'grammar', stats: {}, count: 40 });
+    expect(qs.length).toBe(40);
+    expect(qs.every((q) => q.itemIds.every((id) => /^g[jt]?-/.test(id)))).toBe(true);
+    const kinds = new Set(qs.map((q) => q.kind));
+    expect(kinds.has('mc')).toBe(true);
+    expect(kinds.has('judge')).toBe(true);
+  });
+
+  it('filtert op één grammatica-onderwerp', () => {
+    const qs = practiceSession({ kind: 'grammar', grammar: 'mas', stats: {}, count: 20 });
+    expect(qs.length).toBeGreaterThanOrEqual(5);
+    for (const q of qs) for (const id of q.itemIds) expect(itemGrammar(id)).toEqual(['mas']);
+  });
+
+  it('goed-of-fout-modus geeft alleen judge-vragen', () => {
+    const qs = practiceSession({ kind: 'judge', stats: {}, count: 10 });
+    expect(qs.length).toBe(10);
+    expect(qs.every((q) => q.kind === 'judge')).toBe(true);
+  });
+
+  it('respecteert geleerde grammatica', () => {
+    const learned = new Set<GrammarId>(['ta', 'a']);
+    const qs = practiceSession({ kind: 'grammar', learned, stats: {}, count: 30 });
+    expect(qs.length).toBeGreaterThan(0);
+    for (const q of qs) for (const id of q.itemIds) expect(itemGrammar(id).every((g) => learned.has(g))).toBe(true);
+  });
+
+  it('ombouwvraag accepteert alle goede antwoorden', () => {
+    const t = grammarTransforms.find((x) => x.answers.length > 1)!;
+    const q = transformFromGrammar(t);
+    for (const a of t.answers) expect(checkAnswer(a, q.answers).result).toBe('exact');
+    expect(q.label).toBe('Zin ombouwen');
+  });
+
+  it('ezelsbruggetjes-quiz heeft unieke opties met het juiste antwoord', () => {
+    const qs = mnemonicQuiz(undefined, 30);
+    expect(qs.length).toBe(30);
+    for (const q of qs) {
+      expect(q.options).toContain(q.answer);
+      expect(new Set(q.options).size).toBe(q.options.length);
+      expect(q.options.length).toBe(4);
+    }
+  });
+
+  it('les met nieuwe grammatica bevat goed/fout en ombouwen', () => {
+    const qs = lessonSession(lessonById['l-59']);
+    expect(qs.some((q) => q.kind === 'judge')).toBe(true);
+    expect(qs.some((q) => q.kind === 'translate' && q.label === 'Zin ombouwen')).toBe(true);
+  });
+
+  it('detailquiz begint met het ezelsbruggetje', () => {
+    const qs = grammarTopicQuiz('ku');
+    expect(qs[0].id).toBe('mnemo-ku');
+    expect(qs.length).toBeGreaterThanOrEqual(5);
   });
 });

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { categoryById, sentences, words, type CategoryId } from '../data';
+import { categoryById, grammarById, sentences, words, type CategoryId, type GrammarId } from '../data';
 import QuestionRunner from '../components/QuestionRunner';
-import { lessonItemIds, practiceSession, questionForItem, type Question, type QuestionKind } from '../lib/questions';
+import { lessonItemIds, mnemonicQuiz, practiceSession, questionForItem, type PracticeOptions, type Question } from '../lib/questions';
 import { pickByPriority } from '../lib/srs';
 import { useProgress } from '../state/ProgressContext';
 
@@ -10,6 +10,9 @@ const titles: Record<string, string> = {
   herhaling: 'Herhalingsmodus',
   mix: 'Mix',
   reply: 'Wat antwoord je?',
+  grammar: 'Grammatica-training',
+  judge: 'Goed of fout?',
+  ezelsbrug: 'Ezelsbruggetjes-quiz',
   order: 'Gesprek op volgorde',
   mc: 'Meerkeuze',
   match: 'Woorden verbinden',
@@ -25,6 +28,8 @@ export default function PracticeRun() {
   const [run, setRun] = useState(0);
   const cat = (params.get('cat') ?? 'alle') as CategoryId | 'alle';
   const known = params.get('known') === '1';
+  const g = params.get('g') as GrammarId | null;
+  const topic = g ? grammarById[g] : undefined;
 
   // Bevries stats/grammatica op het moment van starten, zodat de sessie niet verspringt.
   const questions = useMemo<Question[]>(() => {
@@ -40,11 +45,19 @@ export default function PracticeRun() {
       }
       return qs;
     }
-    const kind = (titles[mode] ? mode : 'mix') as QuestionKind | 'mix' | 'reply';
-    return practiceSession({ kind, category: cat, learned: known ? learnedGrammar : undefined, stats: progress.items, count: 10 });
-  }, [mode, cat, known, run]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (mode === 'ezelsbrug') return mnemonicQuiz(known ? learnedGrammar : undefined, 10);
+    const kind = (titles[mode] ? mode : 'mix') as PracticeOptions['kind'];
+    return practiceSession({
+      kind,
+      category: cat,
+      grammar: topic?.id,
+      learned: known ? learnedGrammar : undefined,
+      stats: progress.items,
+      count: mode === 'grammar' || mode === 'judge' ? 12 : 10
+    });
+  }, [mode, cat, known, g, run]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const sub = mode !== 'herhaling' && cat !== 'alle' ? ` · ${categoryById[cat]?.title ?? ''}` : '';
+  const sub = topic ? ` · ${topic.title}` : mode !== 'herhaling' && cat !== 'alle' ? ` · ${categoryById[cat]?.title ?? ''}` : '';
   return (
     <QuestionRunner
       key={`${mode}-${run}`}

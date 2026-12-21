@@ -17,7 +17,12 @@ export type CategoryId =
 
 export type GrammarId =
   | 'ta' | 'a' | 'lo' | 'ke' | 'mester' | 'por' | 'no' | 'tin'
-  | 'pasobra' | 'pero' | 'i' | 'unda' | 'kiko' | 'ken' | 'kuantu';
+  | 'pasobra' | 'pero' | 'i' | 'unda' | 'kiko' | 'ken' | 'kuantu'
+  // uitbreiding
+  | 'pronomen' | 'bezit' | 'lidwoord' | 'nan' | 'tabata' | 'sa' | 'kaba'
+  | 'tinku' | 'kon' | 'ku' | 'pa' | 'na' | 'di' | 'mas' | 'gebiedend';
+
+export type GrammarGroup = 'tijden' | 'modaal' | 'vragen' | 'verbinden' | 'voorzetsels' | 'zinsbouw';
 
 /** Gemeenschappelijke velden voor alles wat een vertaling bevat. */
 export interface Checkable {
@@ -97,12 +102,42 @@ export interface ResponsePair extends Checkable {
 export interface GrammarTopic {
   id: GrammarId;
   title: string;
+  group: GrammarGroup;
+  /**
+   * Woorden die in een zin moeten staan als die met deze grammatica getagd is
+   * (voor de automatische controle). Leeg = geen controle (bijv. zinsbouw).
+   */
+  markers: string[];
   meaning: string;
   explanation: string;
   /** Ezelsbruggetje. */
   mnemonic: string;
   examples: { pap: string; nl: string; review?: boolean; audio?: string }[];
   tip?: string;
+}
+
+/** "Goed of fout?" – is deze zin grammaticaal juist? */
+export interface GrammarJudgment extends Checkable {
+  id: string;
+  grammar: GrammarId;
+  sentence: string;
+  /** Wat de zin zou moeten betekenen. */
+  nl: string;
+  correct: boolean;
+  /** Verbeterde zin (bij fout). */
+  fix?: string;
+  explanation: string;
+}
+
+/** "Zin ombouwen" – pas een zin aan volgens een opdracht. */
+export interface GrammarTransform extends Checkable {
+  id: string;
+  grammar: GrammarId;
+  instruction: string;
+  from: string;
+  answers: string[];
+  /** Betekenis van het antwoord. */
+  nl: string;
 }
 
 export interface DialogueLine extends Checkable {

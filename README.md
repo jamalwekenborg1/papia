@@ -29,7 +29,7 @@ GitHub Pages (`.github/workflows/deploy.yml`). Eenmalig instellen:
 ## Functies
 
 - **Dashboard** met dagplan (les, herhaling, 10 flitskaarten), dagdoel, XP, streak en weekgrafiek.
-- **45 dagelijkse lessen** in 8 categorieën; grammatica wordt stap voor stap geïntroduceerd.
+- **60 dagelijkse lessen** in 8 categorieën; grammatica wordt stap voor stap geïntroduceerd.
 - **Gespreksbasis:** hoe je een gesprek begint, antwoordt, terugvraagt ("I bo?"), doorvraagt en afsluit.
 - **Wat antwoord je?** – reageer op wat iemand zegt (kiezen, omgekeerd raden of zelf typen).
 - **Speel het gesprek** – de ander praat, jij kiest steeds wat je terugzegt (met hint bij een fout).
@@ -40,8 +40,15 @@ GitHub Pages (`.github/workflows/deploy.yml`). Eenmalig instellen:
 - **Herhalingsmodus** zonder nieuwe grammatica: alleen items met grammatica die je al geleerd hebt.
 - **Slim herhalingssysteem** (Leitner): fouten komen binnen de sessie terug én vaker in latere sessies.
 - **Flitskaarten** NL → Papiamentu en andersom, per categorie, slim of willekeurig.
-- **Grammatica** (ta, a, lo, ke, mester, por, no, tin, pasobra, pero, i, unda, kiko, ken, kuantu)
-  met uitleg, ezelsbruggetjes, voorbeelden en een quiz.
+- **Grammatica: 30 onderwerpen** in 6 groepen (tijden, willen/kunnen/moeten, vraagwoorden,
+  verbindingswoorden, voorzetsels, zinsbouw) met uitleg, ezelsbruggetjes, voorbeelden en een quiz.
+  Naast ta, a, lo, ke, mester, por, no, tin, pasobra, pero, i, unda, kiko, ken, kuantu ook:
+  mi/bo/e/nos/boso/nan, e/un, meervoud -nan, bezit (su), tabata, kon, kaba, sa, tin ku, ku, pa, na, di,
+  mas … ku en de gebiedende wijs.
+- **Grammatica-training:** invulvragen, **Goed of fout?** (zie jij de fout?) en **Zin ombouwen**
+  (verleden tijd, ontkennend, meervoud, vraag maken…).
+- **Ezelsbruggetjes-pagina:** 7 grote geheugensteunen (tijdlijn A–TA–LO, de K-familie, Keus–Power–Meester,
+  NA–DI–PA–KU, …), omdraaikaarten voor alle 30 onderwerpen en een ezelsbruggetjes-quiz.
 - **28 praktische gesprekken** met vertaling aan/uit, oefenmodus en interactief meespelen.
 - **Audiospeler** voor MP3: afspelen, pauzeren, opnieuw, herhalen (loop), snelheid, zoeken; ook eigen MP3's openen.
 - **Voortgang:** statistieken, moeilijkste items, instellingen, back-up exporteren/importeren, resetten.
@@ -51,13 +58,16 @@ GitHub Pages (`.github/workflows/deploy.yml`). Eenmalig instellen:
 
 | | Aantal |
 |---|---|
-| Flitskaarten | 284 |
-| Zinnen | 227 |
-| Grammatica-invulvragen | 46 |
+| Flitskaarten | 302 |
+| Zinnen | 294 |
+| Grammatica-onderwerpen | 30 |
+| Grammatica-invulvragen | 100 |
+| "Goed of fout?"-zinnen | 38 |
+| "Zin ombouwen"-opdrachten | 24 |
 | Reactieparen ("Wat antwoord je?") | 60 |
-| Herhalingsvragen totaal (automatisch uit de databank) | 1418 |
+| Herhalingsvragen totaal (automatisch uit de databank) | 1820 |
 | Gesprekken | 28 |
-| Lessen | 45 |
+| Lessen | 60 |
 
 Lessen en audio toevoegen: zie **[DATABANK.md](DATABANK.md)**.
 
