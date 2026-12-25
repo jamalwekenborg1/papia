@@ -14,6 +14,10 @@ import {
   grammarJudgments,
   grammarTransforms,
   groupMnemonics,
+  blockSentences,
+  blockSentenceById,
+  buildSteps,
+  slotInfo,
   responses,
   responseById
 } from '../src/data';
@@ -57,8 +61,8 @@ describe('databank', () => {
     }
   });
 
-  it('alle 30 onderwerpen hebben uitleg, ezelsbruggetje en genoeg oefeningen', () => {
-    expect(grammarTopics.length).toBeGreaterThanOrEqual(30);
+  it('alle 40 onderwerpen hebben uitleg, ezelsbruggetje en genoeg oefeningen', () => {
+    expect(grammarTopics.length).toBeGreaterThanOrEqual(40);
     expect(unique(grammarTopics.map((g) => g.id))).toBe(true);
     for (const g of grammarTopics) {
       expect(g.mnemonic.length, g.id).toBeGreaterThan(10);
@@ -92,6 +96,27 @@ describe('databank', () => {
       expect(x.answers.length, x.id).toBeGreaterThan(0);
       expect(x.answers, x.id).not.toContain(x.from);
       expect(grammarById[x.grammar], x.id).toBeTruthy();
+    }
+  });
+
+  it('blokzinnen (zinsbouw) zijn geldig', () => {
+    expect(blockSentences.length).toBeGreaterThanOrEqual(20);
+    expect(unique(blockSentences.map((b) => b.id))).toBe(true);
+    for (const b of blockSentences) {
+      expect(b.parts.length, b.id).toBeGreaterThanOrEqual(2);
+      for (const p of b.parts) {
+        expect(p.text.trim(), b.id).not.toBe('');
+        expect(slotInfo[p.role], `${b.id}: ${p.role}`).toBeTruthy();
+      }
+      for (const g of b.grammar) expect(grammarById[g], `${b.id}: ${g}`).toBeTruthy();
+      // Blokken zijn uniek, anders is de volgorde niet eenduidig te controleren.
+      const toks = tokenize(b.parts.map((p) => p.text).join(' ')).map((t) => t.toLowerCase());
+      for (const g of b.grammar) expect(hasMarker(toks, g), `${b.id} mist ${g}`).toBe(true);
+    }
+    for (const s of buildSteps) expect(blockSentenceById[s.block], s.block).toBeTruthy();
+    // Elk zinsbouw-onderwerp heeft blokzinnen om mee te oefenen.
+    for (const g of grammarTopics.filter((x) => x.group === 'zinnen' && !['si', 'ora', 'aanwijzend', 'bijvnw'].includes(x.id))) {
+      expect(blockSentences.some((b) => b.grammar.includes(g.id)), g.id).toBe(true);
     }
   });
 

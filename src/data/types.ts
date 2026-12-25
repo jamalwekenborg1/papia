@@ -20,9 +20,22 @@ export type GrammarId =
   | 'pasobra' | 'pero' | 'i' | 'unda' | 'kiko' | 'ken' | 'kuantu'
   // uitbreiding
   | 'pronomen' | 'bezit' | 'lidwoord' | 'nan' | 'tabata' | 'sa' | 'kaba'
-  | 'tinku' | 'kon' | 'ku' | 'pa' | 'na' | 'di' | 'mas' | 'gebiedend';
+  | 'tinku' | 'kon' | 'ku' | 'pa' | 'na' | 'di' | 'mas' | 'gebiedend'
+  // zinsbouw
+  | 'volgorde' | 'vraagzin' | 'bijvnw' | 'aanwijzend' | 'tijdwoord' | 'kuzin' | 'si' | 'ora' | 'nada' | 'tambe';
 
-export type GrammarGroup = 'tijden' | 'modaal' | 'vragen' | 'verbinden' | 'voorzetsels' | 'zinsbouw';
+export type GrammarGroup = 'zinnen' | 'tijden' | 'modaal' | 'vragen' | 'verbinden' | 'voorzetsels' | 'zinsbouw';
+
+/** Rol van een blok in de zin (bouwtekening). */
+export type SlotRole = 'vraag' | 'wanneer' | 'wie' | 'niet' | 'tijd' | 'doet' | 'wat' | 'hoe' | 'metwie' | 'waar' | 'verbind';
+
+/** Zin opgedeeld in blokken met hun rol – voor "Bouw de zin met blokken". */
+export interface BlockSentence extends Checkable {
+  id: string;
+  nl: string;
+  grammar: GrammarId[];
+  parts: { text: string; role: SlotRole }[];
+}
 
 /** Gemeenschappelijke velden voor alles wat een vertaling bevat. */
 export interface Checkable {

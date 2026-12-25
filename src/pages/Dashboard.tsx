@@ -138,7 +138,7 @@ export default function Dashboard() {
           { to: '/oefen/grammar', icon: 'check', label: 'Grammatica-training', sub: 'Goed of fout & ombouwen', c: 'text-violet-600 bg-violet-50' },
           { to: '/gesprekken', icon: 'chat', label: 'Gesprekken', sub: 'Op vakantie', c: 'text-sea-600 bg-sea-50' },
           { to: '/oefenen', icon: 'target', label: 'Oefenen', sub: 'Kies je oefening', c: 'text-lagoon-600 bg-lagoon-50' },
-          { to: '/audio', icon: 'music', label: 'Audio', sub: 'Luisteren', c: 'text-indigo-600 bg-indigo-50' }
+          { to: '/zinsbouw', icon: 'cards', label: 'Zinsbouw', sub: 'Zo bouw je een zin', c: 'text-indigo-600 bg-indigo-50' }
         ].map((t) => (
           <Link key={t.to} to={t.to} className="card !p-4 transition active:scale-[0.98]">
             <div className={`mb-3 inline-flex rounded-xl p-2 ${t.c}`}>

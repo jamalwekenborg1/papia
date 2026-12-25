@@ -121,7 +121,7 @@ try {
   await page.locator('[data-testid=done]').click();
 
   console.log('Oefenmodi');
-  for (const mode of ['mix', 'reply', 'order', 'grammar', 'judge', 'ezelsbrug', 'mc', 'match', 'build', 'translate']) {
+  for (const mode of ['mix', 'reply', 'order', 'blocks', 'grammar', 'judge', 'ezelsbrug', 'mc', 'match', 'build', 'translate']) {
     await page.goto(BASE + '#/oefenen');
     await page.locator(`[data-testid=mode-${mode}]`).click();
     if (mode === 'translate') await shot('05-vertalen');
@@ -158,17 +158,40 @@ try {
   ok(await page.locator('[data-testid=flashcard]').isVisible(), 'nieuwe stapel gestart');
 
   console.log('Grammatica');
+  console.log('Zinsbouw');
   await page.goto(BASE + '#/grammatica');
-  ok((await page.locator('[data-testid=grammar-link]').count()) === 30, '30 grammatica-onderwerpen');
+  await page.locator('[data-testid=grammar-structure]').click();
+  await page.locator('[data-testid=blueprint]').waitFor();
+  ok((await page.locator('[data-testid=step-count]').textContent()) === '1/8', 'bouwstappen beginnen bij 1');
+  const s1 = await page.locator('[data-testid=step-sentence]').textContent();
+  for (let k = 0; k < 7; k++) await page.locator('[data-testid=step-next]').click();
+  ok((await page.locator('[data-testid=step-count]').textContent()) === '8/8', 'alle bouwstappen doorlopen');
+  ok(await page.locator('[data-testid=step-next]').isDisabled(), 'laatste stap: volgende uitgeschakeld');
+  await page.locator('[data-testid=step-prev]').click();
+  ok((await page.locator('[data-testid=step-sentence]').textContent()) !== s1, 'stap terug werkt');
+  await page.locator('[data-testid=toggle-analysed]').click();
+  ok((await page.locator('[data-testid=analysed-sentence]').count()) >= 20, 'alle ontlede zinnen getoond');
+  ok((await page.locator('[data-testid=structure-topic]').count()) === 10, '10 zinsbouw-onderwerpen');
+  await page.locator('[data-testid=step-prev]').scrollIntoViewIfNeeded();
+  await shot('10e-zinsbouw');
+  await page.locator('[data-testid=practice-blocks]').click();
+  await page.locator('[data-testid=build-token]').first().waitFor();
+  ok(await page.locator('text=Bouw de zin met blokken').isVisible(), 'blokkenoefening geopend');
+  await page.locator('[data-testid=build-token]').first().click();
+  await page.locator('[data-testid=check]').click();
+  ok(await page.locator('[data-testid=block-roles]').isVisible(), 'rollen van de blokken getoond na controle');
+  await shot('10f-blokken');
+  await page.goto(BASE + '#/grammatica');
+  ok((await page.locator('[data-testid=grammar-link]').count()) === 40, '40 grammatica-onderwerpen');
   ok((await page.locator('main h2, h2').filter({ hasText: 'Voorzetsels' }).count()) === 1, 'grammatica gegroepeerd');
   await shot('10a-grammatica-overzicht');
   await page.locator('[data-testid=grammar-mnemonics]').click();
   await page.locator('[data-testid=group-mnemonic]').first().waitFor();
   ok((await page.locator('[data-testid=group-mnemonic]').count()) >= 6, 'groeps-ezelsbruggetjes getoond');
   ok(await page.locator('[data-testid=group-mnemonic-body]').isVisible(), 'eerste geheugensteun open');
-  await page.locator('[data-testid=group-mnemonic] button').nth(4).click();
+  await page.locator('[data-testid=group-mnemonic] button', { hasText: 'NA – DI – PA – KU' }).click();
   ok((await page.locator('[data-testid=group-mnemonic-body]').textContent()).includes('KUmpel'), 'voorzetsels-ezelsbrug opent');
-  ok((await page.locator('[data-testid=mnemo-card]').count()) === 30, '30 ezelsbruggetjes-kaarten');
+  ok((await page.locator('[data-testid=mnemo-card]').count()) === 40, '40 ezelsbruggetjes-kaarten');
   await page.locator('[data-testid=mnemo-card]').first().click();
   await page.waitForTimeout(400);
   ok(await page.locator('.flip-inner.flipped').count() === 1, 'kaart draait om');

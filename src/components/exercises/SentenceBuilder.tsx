@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { normalize } from '../../lib/answer';
 import type { BuildQuestion } from '../../lib/questions';
+import { slotInfo } from '../../data';
 import ReviewFlag from '../ReviewFlag';
 import type { ExerciseProps } from './types';
 
@@ -18,7 +19,9 @@ export default function SentenceBuilder({ question: q, onResult, done }: Exercis
 
   return (
     <div className="animate-pop">
-      <p className="text-sm font-semibold uppercase tracking-wide text-lagoon-700">Bouw de zin in het Papiamentu</p>
+      <p className="text-sm font-semibold uppercase tracking-wide text-lagoon-700">
+        {q.blocks ? '🧱 Bouw de zin met blokken' : 'Bouw de zin in het Papiamentu'}
+      </p>
       <h2 className="mt-2 text-2xl font-bold leading-snug text-slate-900" data-testid="prompt">
         {q.prompt}
       </h2>
@@ -57,6 +60,19 @@ export default function SentenceBuilder({ question: q, onResult, done }: Exercis
           );
         })}
       </div>
+      {done && q.blocks && (
+        <div className="mt-5 rounded-2xl bg-white p-3 ring-1 ring-slate-900/5" data-testid="block-roles">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Zo is de zin opgebouwd</p>
+          <div className="flex flex-wrap gap-1.5">
+            {q.blocks.map((b, i) => (
+              <span key={i} className={`flex flex-col rounded-xl px-2.5 py-1 ring-1 ${slotInfo[b.role].color}`}>
+                <span className="font-semibold">{b.text}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wide opacity-70">{slotInfo[b.role].label}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
       {!done && (
         <div className="mt-6 flex gap-3">
           <button className="btn-ghost flex-1" onClick={() => setChosen([])} disabled={!chosen.length}>

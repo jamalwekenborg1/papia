@@ -40,7 +40,7 @@ s('e17', 'Mi ke un djus di fruta.', 'Ik wil een vruchtensap.', 'eten', ['ke'], {
 Het vierde argument is de lijst met **grammatica** die in de zin voorkomt
 (zie `GrammarId` in `types.ts`, bijv. `ta, a, lo, ke, mester, por, no, tin, pasobra, pero, i,
 unda, kiko, ken, kuantu, pronomen, lidwoord, nan, bezit, tabata, kon, kaba, sa, tinku, ku, pa, na,
-di, mas, gebiedend`). Elk onderwerp heeft `markers`: woorden die in een getagde zin moeten staan
+di, mas, gebiedend, volgorde, vraagzin, bijvnw, aanwijzend, tijdwoord, kuzin, si, ora, nada, tambe`). Elk onderwerp heeft `markers`: woorden die in een getagde zin moeten staan
 (`-nan` = achtervoegsel; leeg = geen controle).
 Dit is belangrijk: de **herhalingsmodus** toont alleen zinnen waarvan alle
 grammatica al geleerd is. De test waarschuwt als je een tag vergeet.
@@ -115,13 +115,16 @@ lijst kunt kopiëren. Na controle: verwijder `review: true`.
 ## Grammatica toevoegen (`grammar.ts`)
 
 - **Onderwerp:** voeg een object toe aan `grammarTopics` met `id`, `title`, `group`
-  (`tijden | modaal | vragen | verbinden | voorzetsels | zinsbouw`), `markers`, `meaning`,
+  (`zinnen | tijden | modaal | vragen | verbinden | voorzetsels | zinsbouw`), `markers`, `meaning`,
   `explanation`, `mnemonic` (ezelsbruggetje), `examples` en optioneel `tip`.
   Voeg de id ook toe aan `GrammarId` in `types.ts` en introduceer het in een les.
 - **Invulvraag:** `q('id', 'grammatica', 'Zin met ___', 'NL hint', [opties], 'antwoord', 'uitleg')`.
 - **Goed of fout?:** `j('id', 'grammatica', 'zin', 'bedoelde betekenis', true/false, 'uitleg', 'verbetering')`.
   Een foute zin moet altijd een verbetering hebben (wordt getest).
 - **Zin ombouwen:** `t('id', 'grammatica', 'opdracht', 'startzin', ['goede antwoorden'], 'betekenis')`.
+- **Zin met blokken:** `b('id', 'NL', [grammatica], [P('Mi', 'wie'), P('ta', 'tijd'), P('kome', 'doet'), P('piská', 'wat')])`.
+  Rollen: `vraag, wanneer, wie, niet, tijd, doet, wat, hoe, metwie, waar, verbind` (kleuren in `slotInfo`).
+  De bouwstappen op de Zinsbouw-pagina staan in `buildSteps`.
 - **Groeps-ezelsbruggetje:** voeg een item toe aan `groupMnemonics` (titel, hook, uitleg, rijen, voorbeeld).
 
 Elk onderwerp heeft minimaal 3 invulvragen nodig (automatisch getest).

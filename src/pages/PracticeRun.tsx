@@ -11,6 +11,7 @@ const titles: Record<string, string> = {
   mix: 'Mix',
   reply: 'Wat antwoord je?',
   grammar: 'Grammatica-training',
+  blocks: 'Bouwen met blokken',
   judge: 'Goed of fout?',
   ezelsbrug: 'Ezelsbruggetjes-quiz',
   order: 'Gesprek op volgorde',

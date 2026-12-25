@@ -21,6 +21,13 @@ export default function GrammarPage() {
           <p className="mt-1 font-bold">Ezelsbruggetjes</p>
           <p className="text-sm text-amber-800">Slim onthouden</p>
         </Link>
+        <Link to="/zinsbouw" className="card col-span-2 flex items-center gap-3 !p-4 bg-gradient-to-r from-indigo-50 to-sky-50 ring-1 ring-indigo-100" data-testid="grammar-structure">
+          <span className="text-3xl">🏗️</span>
+          <span className="flex-1">
+            <span className="block font-bold text-indigo-950">Zinsbouw: zo bouw je een zin</span>
+            <span className="block text-sm text-indigo-800">Bouwtekening, stap voor stap en zinnen ontleed</span>
+          </span>
+        </Link>
       </div>
       {grammarGroups.map((grp) => {
         const topics = grammarTopics.filter((g) => g.group === grp.id);

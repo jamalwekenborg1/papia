@@ -431,7 +431,59 @@ export const sentences: Sentence[] = [
   s('y64', 'Wak e laman!', 'Kijk naar de zee!', 'vakantie', ['gebiedend', 'lidwoord']),
   s('y65', 'No bai!', 'Ga niet!', 'dagelijks', ['gebiedend', 'no']),
   s('y66', 'Ban bai!', 'Laten we gaan!', 'dagelijks', ['gebiedend']),
-  s('y67', 'Sinta, por fabor.', 'Ga zitten, alstublieft.', 'restaurant', ['gebiedend'])
+  s('y67', 'Sinta, por fabor.', 'Ga zitten, alstublieft.', 'restaurant', ['gebiedend']),
+
+  // ── Uitbreiding 5: zinsbouw ─────────────────────────────
+  // woordvolgorde
+  s('z1', 'Mi ta kome piská na playa.', 'Ik eet vis op het strand.', 'eten', ['volgorde', 'ta', 'na']),
+  s('z2', 'Ayera mi a kumpra pan.', 'Gisteren heb ik brood gekocht.', 'tijd', ['volgorde', 'a'], { altNl: ['Ik heb gisteren brood gekocht.'] }),
+  s('z3', 'Mi no a kome piská.', 'Ik heb geen vis gegeten.', 'eten', ['volgorde', 'no', 'a']),
+  s('z4', 'Nos ta bai Punda ku nos amigunan.', 'Wij gaan met onze vrienden naar Punda.', 'vakantie', ['volgorde', 'ta', 'ku', 'pronomen', 'nan']),
+  s('z5', 'Mi mama ta traha na kas.', 'Mijn moeder werkt thuis.', 'dagelijks', ['volgorde', 'ta', 'na']),
+  // ja/nee-vragen
+  s('z6', 'Bo tin hamber?', 'Heb je honger?', 'eten', ['vraagzin', 'tin']),
+  s('z7', 'Bo a kome kaba?', 'Heb je al gegeten?', 'tijd', ['vraagzin', 'a', 'kaba']),
+  s('z8', 'Bo ke bai ku nos?', 'Wil je met ons mee?', 'dagelijks', ['vraagzin', 'ke', 'ku', 'pronomen']),
+  s('z9', 'Bo ta kansá?', 'Ben je moe?', 'dagelijks', ['vraagzin', 'ta']),
+  // bijvoeglijk naamwoord
+  s('z10', 'Mi ke un serbes friu.', 'Ik wil een koud biertje.', 'restaurant', ['bijvnw', 'ke', 'lidwoord']),
+  s('z11', 'Nan tin un kas grandi.', 'Zij hebben een groot huis.', 'dagelijks', ['bijvnw', 'tin', 'lidwoord', 'pronomen']),
+  s('z12', 'E tin un outo blanku.', 'Hij heeft een witte auto.', 'dagelijks', ['bijvnw', 'tin', 'lidwoord'], { altNl: ['Zij heeft een witte auto.'] }),
+  s('z13', 'Kòrsou tin playanan bunita.', 'Curaçao heeft mooie stranden.', 'vakantie', ['bijvnw', 'tin', 'nan']),
+  // aanwijzend
+  s('z14', 'Mi ke esaki.', 'Ik wil dit.', 'winkelen', ['aanwijzend', 'ke']),
+  s('z15', 'E kas aki ta mi kas.', 'Dit huis is mijn huis.', 'dagelijks', ['aanwijzend', 'ta', 'lidwoord']),
+  s('z16', 'Kuantu e buki ei ta kosta?', 'Hoeveel kost dat boek?', 'winkelen', ['aanwijzend', 'kuantu', 'ta', 'lidwoord']),
+  s('z17', 'Esei ta karu.', 'Dat is duur.', 'winkelen', ['aanwijzend', 'ta']),
+  // tijdwoorden
+  s('z18', 'Ayera nos a bai playa.', 'Gisteren zijn we naar het strand gegaan.', 'tijd', ['tijdwoord', 'a', 'pronomen']),
+  s('z19', 'Mi ta traha awe.', 'Ik werk vandaag.', 'tijd', ['tijdwoord', 'ta']),
+  s('z20', 'Mañan lo nos bai playa.', 'Morgen gaan we naar het strand.', 'tijd', ['tijdwoord', 'lo', 'pronomen']),
+  s('z21', 'Awor mi tin hamber.', 'Nu heb ik honger.', 'tijd', ['tijdwoord', 'tin']),
+  // ku = die / dat
+  s('z22', 'Mi sa ku bo ta kansá.', 'Ik weet dat je moe bent.', 'dagelijks', ['kuzin', 'sa', 'ta']),
+  s('z23', 'Mi ta kere ku e ta bin.', 'Ik denk dat hij komt.', 'dagelijks', ['kuzin', 'ta'], { altNl: ['Ik denk dat zij komt.', 'Ik geloof dat hij komt.'] }),
+  s('z24', 'E hende ku ta biba aki ta mi amigu.', 'De persoon die hier woont is mijn vriend.', 'kennismaken', ['kuzin', 'ta', 'lidwoord']),
+  s('z25', 'Mi ta spera ku bo ta bon.', 'Ik hoop dat het goed met je gaat.', 'kennismaken', ['kuzin', 'ta']),
+  // si
+  s('z26', 'Si bo ke, nos por bai.', 'Als je wilt, kunnen we gaan.', 'dagelijks', ['si', 'ke', 'por', 'pronomen']),
+  s('z27', 'Si bo tin hamber, bo por kome.', 'Als je honger hebt, kun je eten.', 'eten', ['si', 'tin', 'por']),
+  s('z28', 'Si mi tin plaka, lo mi kumpra un outo.', 'Als ik geld heb, koop ik een auto.', 'winkelen', ['si', 'tin', 'lo', 'lidwoord']),
+  // ora
+  s('z29', 'Ora mi tabata chikí, mi tabata biba na Hulanda.', 'Toen ik klein was, woonde ik in Nederland.', 'tijd', ['ora', 'tabata', 'na']),
+  s('z30', 'Ora bo yega, yama mi.', 'Bel me wanneer je aankomt.', 'dagelijks', ['ora', 'gebiedend']),
+  s('z31', 'Ora mi ta kansá, mi ta drumi.', 'Als ik moe ben, ga ik slapen.', 'dagelijks', ['ora', 'ta']),
+  s('z32', 'Ki ora ta?', 'Hoe laat is het?', 'tijd', ['ora', 'ta']),
+  // no … nada / nunka
+  s('z33', 'Mi no tin nada.', 'Ik heb niets.', 'dagelijks', ['nada', 'no', 'tin']),
+  s('z34', 'Mi no a kome nada.', 'Ik heb niets gegeten.', 'eten', ['nada', 'no', 'a']),
+  s('z35', 'Mi no ta bebe serbes nunka.', 'Ik drink nooit bier.', 'restaurant', ['nada', 'no', 'ta']),
+  s('z36', 'Mi no sa nada.', 'Ik weet niets.', 'dagelijks', ['nada', 'no', 'sa']),
+  // tambe / tampoko
+  s('z37', 'Ami tambe!', 'Ik ook!', 'kennismaken', ['tambe']),
+  s('z38', 'Mi ke un serbes tambe.', 'Ik wil ook een biertje.', 'restaurant', ['tambe', 'ke', 'lidwoord']),
+  s('z39', 'Mi no sa tampoko.', 'Ik weet het ook niet.', 'dagelijks', ['tambe', 'no', 'sa']),
+  s('z40', 'Ami tampoko.', 'Ik ook niet.', 'kennismaken', ['tambe'])
 
 ];
 

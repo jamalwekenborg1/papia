@@ -12,7 +12,12 @@ export {
   grammarJudgments,
   grammarJudgmentById,
   grammarTransforms,
-  grammarTransformById
+  grammarTransformById,
+  slotInfo,
+  blueprint,
+  blockSentences,
+  blockSentenceById,
+  buildSteps
 } from './grammar';
 export type { GroupMnemonic } from './grammar';
 export { conversations, conversationById } from './conversations';

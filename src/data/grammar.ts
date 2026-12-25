@@ -1,4 +1,4 @@
-import type { GrammarGroup, GrammarId, GrammarJudgment, GrammarQuestion, GrammarTopic, GrammarTransform } from './types';
+import type { BlockSentence, GrammarGroup, GrammarId, SlotRole, GrammarJudgment, GrammarQuestion, GrammarTopic, GrammarTransform } from './types';
 
 /**
  * GRAMMATICA – uitleg, ezelsbruggetjes en voorbeelden.
@@ -453,6 +453,159 @@ export const grammarTopics: GrammarTopic[] = [
       { pap: 'Ban bai!', nl: 'Laten we gaan!' }
     ],
     tip: 'Beleefd maken? Zet er "por fabor" achter: "Sinta, por fabor." = Ga zitten, alstublieft.'
+  },
+  // ── Zinsbouw: hoe bouw je een zin? ──────────────────────
+  {
+    id: 'volgorde',
+    title: 'Woordvolgorde',
+    group: 'zinnen',
+    markers: [],
+    meaning: 'wie – doet – wat – waar – wanneer',
+    explanation:
+      'Een Papiamentse zin heeft een vaste volgorde: wie (mi) → eventueel no → tijdwoordje of ke/por/mester (ta, a…) → werkwoord (kome) → wat (piská) → waar (na playa) → met wie (ku …) → wanneer (ayera). Het werkwoord verandert nooit en er is geen omkering zoals in het Nederlands: "Ayera mi a kome" (gisteren ík heb gegeten), níet "ayera a mi kome".',
+    mnemonic: 'Stel de vraag "WIE DOET WAT, WAAR en WANNEER?" – het Papiamentu volgt precies die volgorde. Mi ta kome piská na playa awe.',
+    examples: [
+      { pap: 'Mi ta kome piská na playa.', nl: 'Ik eet vis op het strand.' },
+      { pap: 'Mi a kumpra pan ayera.', nl: 'Ik heb gisteren brood gekocht.' },
+      { pap: 'Ayera mi a kumpra pan.', nl: 'Gisteren heb ik brood gekocht.' }
+    ],
+    tip: 'Nederlands zet het werkwoord vaak op plek 2 ("Gisteren kocht ik"). Papiamentu niet: persoon blijft vóór het werkwoord.'
+  },
+  {
+    id: 'vraagzin',
+    title: 'Ja/nee-vragen',
+    group: 'zinnen',
+    markers: [],
+    meaning: 'vragen zonder omdraaien',
+    explanation:
+      'Een ja/nee-vraag is gewoon dezelfde zin met een vraagteken: "Bo ta kansá." (je bent moe) → "Bo ta kansá?" (ben je moe?). Je draait niets om; je laat alleen je stem aan het eind omhoog gaan. Met een vraagwoord zet je dat vooraan, de rest blijft gelijk: "Kiko bo ta kome?"',
+    mnemonic: 'ZELFDE ZIN, ANDER TOONTJE ↗. Niks omdraaien – alleen je stem gaat omhoog, alsof de zin een trap oploopt.',
+    examples: [
+      { pap: 'Bo tin hamber?', nl: 'Heb je honger?' },
+      { pap: 'Bo a kome kaba?', nl: 'Heb je al gegeten?' },
+      { pap: 'Bo ke bai ku nos?', nl: 'Wil je met ons mee?' }
+    ]
+  },
+  {
+    id: 'bijvnw',
+    title: 'kas grandi',
+    group: 'zinnen',
+    markers: [],
+    meaning: 'bijvoeglijk naamwoord áchter het woord',
+    explanation:
+      'Een bijvoeglijk naamwoord staat meestal áchter het zelfstandig naamwoord: "un kas grandi" = een groot huis, "un serbes friu" = een koud biertje. Een paar korte woordjes, zoals bon, staan ervoor: "bon dia". Na ta blijft het gewoon achteraan: "E kas ta grandi."',
+    mnemonic: 'Eerst het DING, dan HOE het is: "kas grandi" = huis-groot. Denk aan een menukaart: "piská fresku" – eerst wat je krijgt, dan hoe.',
+    examples: [
+      { pap: 'Mi ke un serbes friu.', nl: 'Ik wil een koud biertje.' },
+      { pap: 'Nan tin un kas grandi.', nl: 'Zij hebben een groot huis.' },
+      { pap: 'E tin un outo blanku.', nl: 'Hij heeft een witte auto.' }
+    ],
+    tip: 'Meervoud? Dan komt -nan achter het zelfstandig naamwoord, niet achter het bijvoeglijk naamwoord: "e kasnan grandi".'
+  },
+  {
+    id: 'aanwijzend',
+    title: 'esaki / esei',
+    group: 'zinnen',
+    markers: ['esaki', 'esei', 'aki', 'ei'],
+    meaning: 'dit / dat · dit huis / dat huis',
+    explanation:
+      'Losstaand: esaki = dit, esei = dat. Bij een zelfstandig naamwoord maak je een "sandwich": e + woord + aki (dit, hier) of ei (dat, daar): "e kas aki" = dit huis, "e kas ei" = dat huis.',
+    mnemonic: 'AKI = hier, EI = daar. ES-AKI = "dit hier", ES-EI = "dat daar". En de sandwich: E … AKI / E … EI – het woord zit er als beleg tussen.',
+    examples: [
+      { pap: 'Mi ke esaki.', nl: 'Ik wil dit.' },
+      { pap: 'E kas aki ta mi kas.', nl: 'Dit huis is mijn huis.' },
+      { pap: 'Kuantu e buki ei ta kosta?', nl: 'Hoeveel kost dat boek?' }
+    ]
+  },
+  {
+    id: 'tijdwoord',
+    title: 'ayera, awe, mañan',
+    group: 'zinnen',
+    markers: ['ayera', 'awe', 'mañan', 'awor'],
+    meaning: 'plaats van tijdwoorden',
+    explanation:
+      'Woorden als ayera (gisteren), awe (vandaag), mañan (morgen) en awor (nu) staan vooraan of helemaal achteraan in de zin. Het tijdwoordje (a, ta, lo) past zich aan: ayera → a, awor → ta, mañan → lo. Er volgt géén omdraaiing: "Awe mi ta traha."',
+    mnemonic: 'Tijdwoorden zijn BOEKENSTEUNEN: ze staan links of rechts van de zin, nooit ertussen. En ze kiezen hun maatje: AYERA-A, AWOR-TA, MAÑAN-LO.',
+    examples: [
+      { pap: 'Ayera mi a traha.', nl: 'Gisteren heb ik gewerkt.' },
+      { pap: 'Mi ta traha awe.', nl: 'Ik werk vandaag.' },
+      { pap: 'Mañan lo nos bai playa.', nl: 'Morgen gaan we naar het strand.' }
+    ]
+  },
+  {
+    id: 'kuzin',
+    title: 'ku (die / dat)',
+    group: 'zinnen',
+    markers: ['ku'],
+    meaning: 'zinnen koppelen: die / dat',
+    explanation:
+      'Ku koppelt een tweede zin vast. Na een persoon of ding betekent het "die/dat": "E hende ku ta biba aki" = de persoon die hier woont. Na werkwoorden als sa (weten) of kere (denken) betekent het "dat": "Mi sa ku bo ta kansá" = ik weet dat je moe bent. Na ku blijft de woordvolgorde normaal.',
+    mnemonic: 'KU = KoppelstUk. Je kent ku al als "met": het plakt dingen samen. Hier plakt het een hele zin vast. Werkwoord niet naar achteren zoals in het Nederlands!',
+    examples: [
+      { pap: 'Mi sa ku bo ta kansá.', nl: 'Ik weet dat je moe bent.' },
+      { pap: 'Mi ta kere ku e ta bin.', nl: 'Ik denk dat hij komt.' },
+      { pap: 'E hende ku ta biba aki ta mi amigu.', nl: 'De persoon die hier woont is mijn vriend.' }
+    ]
+  },
+  {
+    id: 'si',
+    title: 'si (als)',
+    group: 'zinnen',
+    markers: ['si'],
+    meaning: 'als / indien',
+    explanation:
+      'Si begint een voorwaarde: "Si bo ke, nos por bai" = als je wilt, kunnen we gaan. Na de komma begint gewoon een nieuwe zin met de normale volgorde (persoon eerst). Voor de toekomst gebruik je vaak lo: "Si mi tin plaka, lo mi kumpra un outo."',
+    mnemonic: 'SI = "Stel, Ik…" → als. (In het Spaans is si ook "als".) Let op: sí mét accent betekent "ja".',
+    examples: [
+      { pap: 'Si bo ke, nos por bai.', nl: 'Als je wilt, kunnen we gaan.' },
+      { pap: 'Si bo tin hamber, bo por kome.', nl: 'Als je honger hebt, kun je eten.' },
+      { pap: 'Si mi tin plaka, lo mi kumpra un outo.', nl: 'Als ik geld heb, koop ik een auto.' }
+    ]
+  },
+  {
+    id: 'ora',
+    title: 'ora (wanneer / toen)',
+    group: 'zinnen',
+    markers: ['ora'],
+    meaning: 'wanneer / toen · tijdzin',
+    explanation:
+      'Ora betekent "uur/tijd", maar aan het begin van een bijzin "wanneer" of "toen": "Ora mi tabata chikí, mi tabata biba na Hulanda" = toen ik klein was, woonde ik in Nederland. Ook hier: na de komma persoon eerst, geen omdraaiing. "Ki ora?" = hoe laat?',
+    mnemonic: 'ORA = hOuR / hORloge → het gaat over tijd: wanneer, toen. Op de klok kijken: "Ki ora ta?" = hoe laat is het?',
+    examples: [
+      { pap: 'Ora mi tabata chikí, mi tabata biba na Hulanda.', nl: 'Toen ik klein was, woonde ik in Nederland.' },
+      { pap: 'Ora bo yega, yama mi.', nl: 'Bel me wanneer je aankomt.' },
+      { pap: 'Ora mi ta kansá, mi ta drumi.', nl: 'Als ik moe ben, ga ik slapen.' }
+    ]
+  },
+  {
+    id: 'nada',
+    title: 'no … nada / nunka',
+    group: 'zinnen',
+    markers: ['nada', 'nunka'],
+    meaning: 'niets / nooit (dubbele ontkenning)',
+    explanation:
+      'In het Papiamentu blijft no gewoon staan naast nada (niets) en nunka (nooit): "Mi no tin nada" = ik heb niets (letterlijk: ik heb niet niets). "Mi no ta bebe serbes nunka" = ik drink nooit bier. In het Nederlands is dat fout, in het Papiamentu juist goed!',
+    mnemonic: 'NO + NADA = NADA DUBBEL. Twee keer nee is nog steeds nee – net als in het Spaans ("no tengo nada"). No blijft altijd op zijn vaste plek na de persoon.',
+    examples: [
+      { pap: 'Mi no tin nada.', nl: 'Ik heb niets.' },
+      { pap: 'Mi no a kome nada.', nl: 'Ik heb niets gegeten.' },
+      { pap: 'Mi no ta bebe serbes nunka.', nl: 'Ik drink nooit bier.' }
+    ]
+  },
+  {
+    id: 'tambe',
+    title: 'tambe / tampoko',
+    group: 'zinnen',
+    markers: ['tambe', 'tampoko'],
+    meaning: 'ook / ook niet',
+    explanation:
+      'Tambe (ook) staat meestal achteraan: "Mi ke un serbes tambe" = ik wil ook een biertje. Kort antwoord: "Ami tambe!" = ik ook! Ontkennend gebruik je tampoko: "Mi no sa tampoko" = ik weet het ook niet; "Ami tampoko" = ik ook niet.',
+    mnemonic: 'TAMBE = staartje achteraan: "…tambe!" = …ook! TAMPOKO = tambe mét een POKO (een beetje) nee erin → ook niet.',
+    examples: [
+      { pap: 'Ami tambe!', nl: 'Ik ook!' },
+      { pap: 'Mi ke un serbes tambe.', nl: 'Ik wil ook een biertje.' },
+      { pap: 'Mi no sa tampoko.', nl: 'Ik weet het ook niet.' }
+    ]
   }
 
 ];
@@ -605,12 +758,56 @@ export const grammarQuestions: GrammarQuestion[] = [
   q('a4', 'a', 'Nos ___ bai playa ayera.', 'Wij zijn gisteren naar het strand gegaan.', ['ta', 'lo', 'a', 'sa'], 'a', 'Ayera → verleden tijd met a.'),
   q('lo4', 'lo', '___ e bùs bin mañan?', 'Komt de bus morgen?', ['Lo', 'A', 'Ta', 'Kaba'], 'Lo', 'Mañan → toekomst met lo.'),
   q('no4', 'no', 'Mi ___ ke karni.', 'Ik wil geen vlees.', ['no', 'ta', 'tin', 'kaba'], 'no', 'No staat direct na de persoon.'),
-  q('ti4', 'tin', 'Mi ___ dos ruman.', 'Ik heb twee broers/zussen.', ['ta', 'tin', 'ke', 'sa'], 'tin', 'Hebben = tin.')
+  q('ti4', 'tin', 'Mi ___ dos ruman.', 'Ik heb twee broers/zussen.', ['ta', 'tin', 'ke', 'sa'], 'tin', 'Hebben = tin.'),
+  // ── zinsbouw ──
+  // volgorde
+  q('vo1', 'volgorde', 'Ayera ___ a kumpra pan.', 'Gisteren heb ik brood gekocht.', ['mi', 'a mi', 'ta', 'lo'], 'mi', 'Persoon blijft vóór a: geen omdraaiing zoals in het Nederlands.'),
+  q('vo2', 'volgorde', 'Mi ta kome ___ na playa.', 'Ik eet vis op het strand.', ['piská', 'ayera', 'no', 'ku'], 'piská', 'Wie – doet – wát – waar.'),
+  q('vo3', 'volgorde', 'Mi ta kome piská ___.', 'Ik eet vis op het strand.', ['na playa', 'ku playa', 'di playa', 'pa playa'], 'na playa', 'Waar komt na wat: … piská na playa.'),
+  q('vo4', 'volgorde', 'Mi ___ a kome.', 'Ik heb niet gegeten.', ['no', 'nada', 'tambe', 'ta'], 'no', 'No direct na de persoon, vóór a.'),
+  // vraagzin
+  q('vz1', 'vraagzin', 'Bo ___ hamber?', 'Heb je honger?', ['tin', 'ta tin', 'tin bo', 'ke'], 'tin', 'Vraag = zelfde zin + vraagteken: Bo tin hamber?'),
+  q('vz2', 'vraagzin', '___ bo ta kome?', 'Wat eet je?', ['Kiko', 'Ta', 'Bo', 'Si'], 'Kiko', 'Vraagwoord vooraan, de rest blijft gelijk.'),
+  q('vz3', 'vraagzin', 'Bo ___ kansá?', 'Ben je moe?', ['ta', 'tin', 'a', 'ke'], 'ta', 'Bo ta kansá. → Bo ta kansá?'),
+  // bijvnw
+  q('bv1', 'bijvnw', 'Mi ke un serbes ___.', 'Ik wil een koud biertje.', ['friu', 'ta friu', 'di friu', 'ku friu'], 'friu', 'Bijvoeglijk naamwoord áchter het woord.'),
+  q('bv2', 'bijvnw', 'Nan tin un ___.', 'Zij hebben een groot huis.', ['kas grandi', 'grandi kas', 'kas ta grandi', 'grandi'], 'kas grandi', 'Eerst het ding, dan hoe het is.'),
+  q('bv3', 'bijvnw', 'E tin un ___ blanku.', 'Hij heeft een witte auto.', ['outo', 'blanku', 'ta', 'di'], 'outo', 'Outo blanku: ding + kleur.'),
+  // aanwijzend
+  q('aw1', 'aanwijzend', 'Mi ke ___.', 'Ik wil dit.', ['esaki', 'esei', 'aki', 'e'], 'esaki', 'Dit = esaki.'),
+  q('aw2', 'aanwijzend', 'E kas ___ ta mi kas.', 'Dit huis is mijn huis.', ['aki', 'ei', 'esaki', 'di'], 'aki', 'E … aki = dit (hier).'),
+  q('aw3', 'aanwijzend', 'Kuantu e buki ___ ta kosta?', 'Hoeveel kost dat boek?', ['ei', 'aki', 'esaki', 'na'], 'ei', 'E … ei = dat (daar).'),
+  q('aw4', 'aanwijzend', '___ ta karu.', 'Dat is duur.', ['Esei', 'Esaki', 'Aki', 'Ei'], 'Esei', 'Dat = esei.'),
+  // tijdwoord
+  q('tw1', 'tijdwoord', '___ mi a traha.', 'Gisteren heb ik gewerkt.', ['Ayera', 'Mañan', 'Awor', 'Awe'], 'Ayera', 'Ayera gaat samen met a.'),
+  q('tw2', 'tijdwoord', 'Mañan ___ nos bai playa.', 'Morgen gaan we naar het strand.', ['lo', 'a', 'ta', 'tabata'], 'lo', 'Mañan gaat samen met lo.'),
+  q('tw3', 'tijdwoord', 'Mi ta traha ___.', 'Ik werk vandaag.', ['awe', 'ayera', 'mañan', 'kaba'], 'awe', 'Vandaag = awe, achteraan mag ook.'),
+  // ku (die/dat)
+  q('kz1', 'kuzin', 'Mi sa ___ bo ta kansá.', 'Ik weet dat je moe bent.', ['ku', 'ki', 'si', 'pa'], 'ku', 'Dat = ku.'),
+  q('kz2', 'kuzin', 'E hende ___ ta biba aki ta mi amigu.', 'De persoon die hier woont is mijn vriend.', ['ku', 'ken', 'kiko', 'di'], 'ku', 'Die = ku (geen ken!).'),
+  q('kz3', 'kuzin', 'Mi ta kere ku e ___.', 'Ik denk dat hij komt.', ['ta bin', 'bin ta', 'a bin ta', 'bin'], 'ta bin', 'Na ku blijft de volgorde normaal: e ta bin.'),
+  // si
+  q('si1', 'si', '___ bo ke, nos por bai.', 'Als je wilt, kunnen we gaan.', ['Si', 'Ora', 'Pero', 'Ku'], 'Si', 'Als = si.'),
+  q('si2', 'si', 'Si bo tin hamber, ___ por kome.', 'Als je honger hebt, kun je eten.', ['bo', 'por bo', 'si', 'ta'], 'bo', 'Na de komma: persoon eerst.'),
+  q('si3', 'si', 'Si mi tin plaka, ___ mi kumpra un outo.', 'Als ik geld heb, koop ik een auto.', ['lo', 'a', 'tabata', 'kaba'], 'lo', 'Toekomst → lo.'),
+  // ora
+  q('or1', 'ora', '___ mi tabata chikí, mi tabata biba na Hulanda.', 'Toen ik klein was, woonde ik in Nederland.', ['Ora', 'Si', 'Unda', 'Pero'], 'Ora', 'Toen = ora.'),
+  q('or2', 'ora', 'Ora bo yega, ___ mi.', 'Bel me wanneer je aankomt.', ['yama', 'bo yama', 'ta yama', 'yama bo'], 'yama', 'Opdracht = kaal werkwoord.'),
+  q('or3', 'ora', 'Ki ___ ta?', 'Hoe laat is het?', ['ora', 'kon', 'dia', 'si'], 'ora', 'Ki ora? = hoe laat?'),
+  // nada / nunka
+  q('nd1', 'nada', 'Mi no tin ___.', 'Ik heb niets.', ['nada', 'nunka', 'no', 'tambe'], 'nada', 'Niets = nada, en no blijft staan.'),
+  q('nd2', 'nada', 'Mi ___ ta bebe serbes nunka.', 'Ik drink nooit bier.', ['no', 'nada', 'tambe', 'si'], 'no', 'Dubbele ontkenning: no … nunka.'),
+  q('nd3', 'nada', 'Mi no a kome ___.', 'Ik heb niets gegeten.', ['nada', 'nunka', 'kaba', 'tampoko'], 'nada', 'No … nada = niets.'),
+  // tambe / tampoko
+  q('tm1', 'tambe', 'Mi ke un serbes ___.', 'Ik wil ook een biertje.', ['tambe', 'tampoko', 'nada', 'mas'], 'tambe', 'Ook = tambe, achteraan.'),
+  q('tm2', 'tambe', 'Mi no sa ___.', 'Ik weet het ook niet.', ['tampoko', 'tambe', 'nunka', 'nada'], 'tampoko', 'Ook niet = tampoko.'),
+  q('tm3', 'tambe', 'Ami ___!', 'Ik ook!', ['tambe', 'tampoko', 'si', 'mas'], 'tambe', 'Ik ook = ami tambe.')
 
 ];
 
 /** Groepen voor het grammatica-overzicht. */
 export const grammarGroups: { id: GrammarGroup; title: string; emoji: string }[] = [
+  { id: 'zinnen', title: 'Zinnen bouwen', emoji: '🏗️' },
   { id: 'tijden', title: 'Tijden', emoji: '⏳' },
   { id: 'modaal', title: 'Willen, kunnen, moeten', emoji: '💪' },
   { id: 'vragen', title: 'Vraagwoorden', emoji: '❓' },
@@ -635,6 +832,44 @@ export interface GroupMnemonic {
 }
 
 export const groupMnemonics: GroupMnemonic[] = [
+  {
+    id: 'zinsplan',
+    title: 'Wie doet wat, waar en wanneer?',
+    emoji: '🏗️',
+    hook: 'Stel jezelf die vraag en vul de antwoorden in, in díe volgorde. Tijdwoorden zijn boekensteunen: vooraan of achteraan.',
+    explanation:
+      'Papiamentu draait nooit om: de persoon staat altijd vóór het werkwoord, ook na ayera, si of ora, en ook in een vraag. Bouw je zin als een rij blokjes.',
+    rows: [
+      { pap: '(Ayera)', nl: 'wanneer – boekensteun', hint: 'Vooraan óf achteraan' },
+      { pap: 'mi', nl: 'wie', hint: 'Altijd vóór het werkwoord' },
+      { pap: 'no', nl: 'niet', hint: 'Direct na de persoon' },
+      { pap: 'a / ta / lo / ke', nl: 'tijd of hulpwoord', hint: 'Het "wanneer-woordje"' },
+      { pap: 'kome', nl: 'doet', hint: 'Verandert nooit' },
+      { pap: 'piská', nl: 'wat', hint: 'Direct na het werkwoord' },
+      { pap: 'na playa', nl: 'waar', hint: 'Na wat' },
+      { pap: 'ku mi famia', nl: 'met wie', hint: 'Sluit aan' }
+    ],
+    example: { pap: 'Ayera mi no a kome piská na playa.', nl: 'Gisteren heb ik geen vis gegeten op het strand.' },
+    grammar: ['volgorde', 'tijdwoord', 'no']
+  },
+  {
+    id: 'koppelen',
+    title: 'Zinnen koppelen: I – PERO – PASOBRA – KU – SI – ORA',
+    emoji: '🧩',
+    hook: 'Het koppelwoord gaat vooraan, daarna komt een héle gewone zin. Geen werkwoord naar achteren zoals in het Nederlands!',
+    explanation:
+      'Nederlands: "…dat je moe bent" (werkwoord achteraan). Papiamentu: "…ku bo ta kansá" (gewone volgorde). Dat maakt lange zinnen veel makkelijker.',
+    rows: [
+      { pap: 'i', nl: 'en', hint: '+' },
+      { pap: 'pero', nl: 'maar', hint: '–' },
+      { pap: 'pasobra', nl: 'want / omdat', hint: 'reden' },
+      { pap: 'ku', nl: 'die / dat', hint: 'KoppelstUk' },
+      { pap: 'si', nl: 'als', hint: 'Stel, Ik…' },
+      { pap: 'ora', nl: 'wanneer / toen', hint: 'hORloge' }
+    ],
+    example: { pap: 'Mi sa ku bo ta kansá, pero si bo ke, nos por bai.', nl: 'Ik weet dat je moe bent, maar als je wilt, kunnen we gaan.' },
+    grammar: ['kuzin', 'si', 'ora', 'pero', 'pasobra']
+  },
   {
     id: 'tijdlijn',
     title: 'De tijdlijn: A – TA – LO',
@@ -800,7 +1035,28 @@ export const grammarJudgments: GrammarJudgment[] = [
   j('35', 'pronomen', 'Boso ta kontentu?', 'Zijn jullie blij?', true, 'Jullie = boso: klopt.'),
   j('36', 'kuantu', 'Kiko esaki ta kosta?', 'Hoeveel kost dit?', false, 'Hoeveel = kuantu.', 'Kuantu esaki ta kosta?'),
   j('37', 'unda', 'Unda e baño ta?', 'Waar is het toilet?', true, 'Waar = unda: klopt.'),
-  j('38', 'ta', 'E laman bunita.', 'De zee is mooi.', false, '"Is" = ta; die mag je niet weglaten.', 'E laman ta bunita.')
+  j('38', 'ta', 'E laman bunita.', 'De zee is mooi.', false, '"Is" = ta; die mag je niet weglaten.', 'E laman ta bunita.')  ,
+  // zinsbouw
+  j('39', 'volgorde', 'Ayera a mi kumpra pan.', 'Gisteren heb ik brood gekocht.', false, 'Geen omdraaiing: persoon blijft vóór a.', 'Ayera mi a kumpra pan.'),
+  j('40', 'volgorde', 'Mi ta kome piská na playa.', 'Ik eet vis op het strand.', true, 'Wie – doet – wat – waar: klopt.'),
+  j('41', 'volgorde', 'Mi ta na playa piská kome.', 'Ik eet vis op het strand.', false, 'Werkwoord niet naar achteren: wie – doet – wat – waar.', 'Mi ta kome piská na playa.'),
+  j('42', 'vraagzin', 'Ta bo kansá?', 'Ben je moe?', false, 'Niet omdraaien: zelfde zin + vraagteken.', 'Bo ta kansá?'),
+  j('43', 'vraagzin', 'Bo tin hamber?', 'Heb je honger?', true, 'Vraag zonder omdraaien: klopt.'),
+  j('44', 'bijvnw', 'Mi ke un friu serbes.', 'Ik wil een koud biertje.', false, 'Bijvoeglijk naamwoord áchter het woord.', 'Mi ke un serbes friu.'),
+  j('45', 'bijvnw', 'Nan tin un kas grandi.', 'Zij hebben een groot huis.', true, 'Ding + hoe het is: klopt.'),
+  j('46', 'aanwijzend', 'Mi ke e kas esaki.', 'Ik wil dit huis.', false, 'Bij een woord: e … aki (sandwich).', 'Mi ke e kas aki.'),
+  j('47', 'aanwijzend', 'Esei ta karu.', 'Dat is duur.', true, 'Dat = esei: klopt.'),
+  j('48', 'tijdwoord', 'Mañan mi a bai playa.', 'Morgen ga ik naar het strand.', false, 'Mañan hoort bij lo.', 'Mañan lo mi bai playa.'),
+  j('49', 'tijdwoord', 'Ayera mi a traha.', 'Gisteren heb ik gewerkt.', true, 'Ayera + a: klopt.'),
+  j('50', 'kuzin', 'Mi sa ku bo ta kansá.', 'Ik weet dat je moe bent.', true, 'Dat = ku, normale volgorde: klopt.'),
+  j('51', 'kuzin', 'E hende ken ta biba aki ta mi amigu.', 'De persoon die hier woont is mijn vriend.', false, '"Die" in een bijzin = ku. Ken is alleen een vraagwoord (wie?).', 'E hende ku ta biba aki ta mi amigu.'),
+  j('52', 'si', 'Si bo ke, nos por bai.', 'Als je wilt, kunnen we gaan.', true, 'Si = als, daarna persoon eerst: klopt.'),
+  j('53', 'si', 'Si bo ke, por nos bai.', 'Als je wilt, kunnen we gaan.', false, 'Na de komma niet omdraaien: persoon eerst.', 'Si bo ke, nos por bai.'),
+  j('54', 'ora', 'Ora mi ta kansá, mi ta drumi.', 'Als ik moe ben, ga ik slapen.', true, 'Ora = wanneer: klopt.'),
+  j('55', 'nada', 'Mi tin nada.', 'Ik heb niets.', false, 'No blijft erbij: dubbele ontkenning.', 'Mi no tin nada.'),
+  j('56', 'nada', 'Mi no ta bebe serbes nunka.', 'Ik drink nooit bier.', true, 'No … nunka: klopt.'),
+  j('57', 'tambe', 'Mi no sa tambe.', 'Ik weet het ook niet.', false, 'Ook niet = tampoko.', 'Mi no sa tampoko.'),
+  j('58', 'tambe', 'Ami tambe!', 'Ik ook!', true, 'Ik ook = ami tambe: klopt.')
 ];
 
 /**
@@ -841,8 +1097,91 @@ export const grammarTransforms: GrammarTransform[] = [
   t('21', 'ku', 'Zeg dat je mét je vriend gaat', 'Mi ta bai.', ['Mi ta bai ku mi amigu.'], 'Ik ga met mijn vriend.'),
   t('22', 'gebiedend', 'Verbied het (ga niet!)', 'Bai!', ['No bai!', 'No bai.'], 'Ga niet!'),
   t('23', 'a', 'Zet in de verleden tijd', 'Nos ta bai playa.', ['Nos a bai playa.'], 'Wij zijn naar het strand gegaan.'),
-  t('24', 'lo', 'Zet in de toekomst', 'Nan ta bin.', ['Lo nan bin.', 'Nan lo bin.'], 'Zij zullen komen.')
+  t('24', 'lo', 'Zet in de toekomst', 'Nan ta bin.', ['Lo nan bin.', 'Nan lo bin.'], 'Zij zullen komen.')  ,
+  // zinsbouw: zinnen uitbreiden
+  t('25', 'volgorde', 'Voeg toe: op het strand (na playa)', 'Mi ta kome piská.', ['Mi ta kome piská na playa.'], 'Ik eet vis op het strand.'),
+  t('26', 'volgorde', 'Begin met "Ayera"', 'Mi a kumpra pan.', ['Ayera mi a kumpra pan.'], 'Gisteren heb ik brood gekocht.'),
+  t('27', 'vraagzin', 'Maak er een ja/nee-vraag van', 'Bo ta kansá.', ['Bo ta kansá?'], 'Ben je moe?'),
+  t('28', 'vraagzin', 'Vraag wát hij eet', 'E ta kome piská.', ['Kiko e ta kome?'], 'Wat eet hij?'),
+  t('29', 'bijvnw', 'Voeg "koud" (friu) toe', 'Mi ke un serbes.', ['Mi ke un serbes friu.'], 'Ik wil een koud biertje.'),
+  t('30', 'aanwijzend', 'Maak er "dit huis" van', 'E kas ta grandi.', ['E kas aki ta grandi.'], 'Dit huis is groot.'),
+  t('31', 'tijdwoord', 'Zeg dat het morgen gebeurt (begin met Mañan)', 'Mi ta bai playa.', ['Mañan lo mi bai playa.', 'Mañan mi lo bai playa.'], 'Morgen ga ik naar het strand.'),
+  t('32', 'kuzin', 'Begin met "Mi sa ku"', 'Bo ta kansá.', ['Mi sa ku bo ta kansá.'], 'Ik weet dat je moe bent.'),
+  t('33', 'si', 'Maak er een als-zin van: als je wilt, …', 'Nos por bai.', ['Si bo ke, nos por bai.'], 'Als je wilt, kunnen we gaan.'),
+  t('34', 'nada', 'Zeg dat je níets hebt', 'Mi tin plaka.', ['Mi no tin nada.'], 'Ik heb niets.'),
+  t('35', 'nada', 'Zeg dat je het nóóit doet', 'Mi ta bebe serbes.', ['Mi no ta bebe serbes nunka.', 'Mi nunka ta bebe serbes.'], 'Ik drink nooit bier.', { review: true }),
+  t('36', 'tambe', 'Zeg dat jij het óók wilt', 'Mi ke un serbes.', ['Mi ke un serbes tambe.', 'Mi tambe ke un serbes.'], 'Ik wil ook een biertje.')
 ];
 
 export const grammarJudgmentById = Object.fromEntries(grammarJudgments.map((x) => [x.id, x])) as Record<string, GrammarJudgment>;
 export const grammarTransformById = Object.fromEntries(grammarTransforms.map((x) => [x.id, x])) as Record<string, GrammarTransform>;
+
+/** Kleuren en uitleg van de blokken in de bouwtekening. */
+export const slotInfo: Record<SlotRole, { label: string; question: string; color: string }> = {
+  vraag: { label: 'Vraagwoord', question: 'wat? waar?', color: 'bg-fuchsia-100 text-fuchsia-900 ring-fuchsia-300' },
+  wanneer: { label: 'Wanneer', question: 'wanneer?', color: 'bg-indigo-100 text-indigo-900 ring-indigo-300' },
+  wie: { label: 'Wie', question: 'wie?', color: 'bg-sky-100 text-sky-900 ring-sky-300' },
+  niet: { label: 'No', question: 'niet', color: 'bg-rose-100 text-rose-900 ring-rose-300' },
+  tijd: { label: 'Tijd / hulpwoord', question: 'ta, a, lo, ke…', color: 'bg-amber-100 text-amber-900 ring-amber-300' },
+  doet: { label: 'Doet', question: 'werkwoord', color: 'bg-lagoon-100 text-lagoon-900 ring-lagoon-300' },
+  wat: { label: 'Wat', question: 'wat?', color: 'bg-emerald-100 text-emerald-900 ring-emerald-300' },
+  hoe: { label: 'Hoe', question: 'hoe is het?', color: 'bg-lime-100 text-lime-900 ring-lime-300' },
+  metwie: { label: 'Met wie', question: 'met wie?', color: 'bg-violet-100 text-violet-900 ring-violet-300' },
+  waar: { label: 'Waar', question: 'waar?', color: 'bg-cyan-100 text-cyan-900 ring-cyan-300' },
+  verbind: { label: 'Verbinden', question: 'i, pero, ku, si…', color: 'bg-slate-200 text-slate-800 ring-slate-300' }
+};
+
+/** De vaste volgorde van de bouwtekening (zonder vraag/verbind). */
+export const blueprint: SlotRole[] = ['wanneer', 'wie', 'niet', 'tijd', 'doet', 'wat', 'waar', 'metwie', 'wanneer'];
+
+const P = (text: string, role: SlotRole) => ({ text, role });
+const b = (id: string, nl: string, grammar: GrammarId[], parts: { text: string; role: SlotRole }[], extra: Partial<BlockSentence> = {}): BlockSentence => ({
+  id: `zb-${id}`,
+  nl,
+  grammar,
+  parts,
+  ...extra
+});
+
+/**
+ * ZINNEN MET BLOKKEN – iedere zin in delen met hun rol.
+ * Gebruikt voor de bouwstappen op de Zinsbouw-pagina en de oefening "Bouw de zin met blokken".
+ */
+export const blockSentences: BlockSentence[] = [
+  b('1', 'Ik eet.', ['volgorde', 'ta'], [P('Mi', 'wie'), P('ta', 'tijd'), P('kome', 'doet')]),
+  b('2', 'Ik eet vis.', ['volgorde', 'ta'], [P('Mi', 'wie'), P('ta', 'tijd'), P('kome', 'doet'), P('piská', 'wat')]),
+  b('3', 'Ik eet geen vis.', ['volgorde', 'ta', 'no'], [P('Mi', 'wie'), P('no', 'niet'), P('ta', 'tijd'), P('kome', 'doet'), P('piská', 'wat')]),
+  b('4', 'Ik eet geen vis op het strand.', ['volgorde', 'ta', 'no', 'na'], [P('Mi', 'wie'), P('no', 'niet'), P('ta', 'tijd'), P('kome', 'doet'), P('piská', 'wat'), P('na playa', 'waar')]),
+  b('5', 'Gisteren heb ik vis gegeten op het strand.', ['volgorde', 'a', 'na', 'tijdwoord'], [P('Ayera', 'wanneer'), P('mi', 'wie'), P('a', 'tijd'), P('kome', 'doet'), P('piská', 'wat'), P('na playa', 'waar')]),
+  b('6', 'Morgen eet ik vis op het strand met mijn familie.', ['volgorde', 'lo', 'ku', 'na', 'tijdwoord'], [P('Mañan', 'wanneer'), P('lo', 'tijd'), P('mi', 'wie'), P('kome', 'doet'), P('piská', 'wat'), P('na playa', 'waar'), P('ku mi famia', 'metwie')]),
+  b('7', 'Wat eet je op het strand?', ['kiko', 'ta', 'na', 'vraagzin'], [P('Kiko', 'vraag'), P('bo', 'wie'), P('ta', 'tijd'), P('kome', 'doet'), P('na playa', 'waar')]),
+  b('8', 'Ik eet geen vis, maar ik eet kip.', ['ta', 'no', 'pero'], [P('Mi', 'wie'), P('no', 'niet'), P('ta', 'tijd'), P('kome', 'doet'), P('piská,', 'wat'), P('pero', 'verbind'), P('mi', 'wie'), P('ta', 'tijd'), P('kome', 'doet'), P('galiña', 'wat')]),
+  b('9', 'Ik wil vandaag naar het strand gaan.', ['volgorde', 'ke', 'tijdwoord'], [P('Mi', 'wie'), P('ke', 'tijd'), P('bai', 'doet'), P('playa', 'waar'), P('awe', 'wanneer')]),
+  b('10', 'Wij zijn gisteren met onze vrienden naar Punda gegaan.', ['volgorde', 'a', 'ku', 'pronomen', 'tijdwoord'], [P('Nos', 'wie'), P('a', 'tijd'), P('bai', 'doet'), P('Punda', 'waar'), P('ku nos amigunan', 'metwie'), P('ayera', 'wanneer')]),
+  b('11', 'Ik kan niet komen, want ik ben ziek.', ['por', 'no', 'pasobra', 'ta'], [P('Mi', 'wie'), P('no', 'niet'), P('por', 'tijd'), P('bin,', 'doet'), P('pasobra', 'verbind'), P('mi', 'wie'), P('ta', 'tijd'), P('malu', 'hoe')]),
+  b('12', 'Het huis is groot.', ['ta', 'lidwoord'], [P('E kas', 'wie'), P('ta', 'tijd'), P('grandi', 'hoe')]),
+  b('13', 'Ik wil een koud biertje.', ['ke', 'bijvnw', 'lidwoord'], [P('Mi', 'wie'), P('ke', 'tijd'), P('un serbes friu', 'wat')]),
+  b('14', 'Heb je honger?', ['tin', 'vraagzin'], [P('Bo', 'wie'), P('tin', 'doet'), P('hamber?', 'wat')]),
+  b('15', 'Ik weet dat je moe bent.', ['sa', 'kuzin', 'ta'], [P('Mi', 'wie'), P('sa', 'doet'), P('ku', 'verbind'), P('bo', 'wie'), P('ta', 'tijd'), P('kansá', 'hoe')]),
+  b('16', 'Als je wilt, kunnen we morgen gaan.', ['si', 'ke', 'por', 'tijdwoord'], [P('Si', 'verbind'), P('bo', 'wie'), P('ke,', 'doet'), P('nos', 'wie'), P('por', 'tijd'), P('bai', 'doet'), P('mañan', 'wanneer')]),
+  b('17', 'Ik heb niets gegeten.', ['a', 'nada'], [P('Mi', 'wie'), P('no', 'niet'), P('a', 'tijd'), P('kome', 'doet'), P('nada', 'wat')]),
+  b('18', 'Waar woon je?', ['unda', 'ta'], [P('Unda', 'vraag'), P('bo', 'wie'), P('ta', 'tijd'), P('biba?', 'doet')]),
+  b('19', 'Morgen ga ik niet werken.', ['lo', 'no', 'tijdwoord'], [P('Mañan', 'wanneer'), P('lo', 'tijd'), P('mi', 'wie'), P('no', 'niet'), P('traha', 'doet')], { review: true, note: 'Plaats van no na lo: "Mañan lo mi no traha" – laten controleren.' }),
+  b('20', 'Toen ik klein was, woonde ik in Nederland.', ['ora', 'tabata', 'na'], [P('Ora', 'verbind'), P('mi', 'wie'), P('tabata', 'tijd'), P('chikí,', 'hoe'), P('mi', 'wie'), P('tabata', 'tijd'), P('biba', 'doet'), P('na Hulanda', 'waar')]),
+  b('21', 'Ik ga vandaag met mijn vriend naar het strand.', ['volgorde', 'ta', 'ku', 'tijdwoord'], [P('Awe', 'wanneer'), P('mi', 'wie'), P('ta', 'tijd'), P('bai', 'doet'), P('playa', 'waar'), P('ku mi amigu', 'metwie')]),
+  b('22', 'Ik wil ook een koffie.', ['ke', 'tambe', 'lidwoord'], [P('Mi', 'wie'), P('ke', 'tijd'), P('un kòfi', 'wat'), P('tambe', 'hoe')])
+];
+
+/** De stappen op de Zinsbouw-pagina: een zin die blok voor blok groeit. */
+export const buildSteps: { block: string; title: string; tip: string }[] = [
+  { block: 'zb-1', title: 'Start: wie + tijdwoordje + werkwoord', tip: 'De kleinste zin. Het werkwoord kome verandert nooit.' },
+  { block: 'zb-2', title: 'Voeg toe: wát', tip: 'Wat je eet komt direct na het werkwoord.' },
+  { block: 'zb-3', title: 'Ontkennen: no', tip: 'No staat altijd direct na de persoon.' },
+  { block: 'zb-4', title: 'Voeg toe: wáár', tip: 'Waar komt na wat: na playa.' },
+  { block: 'zb-5', title: 'Andere tijd: wanneer + a', tip: 'Ayera vooraan, persoon blijft vóór het werkwoord (geen omdraaiing).' },
+  { block: 'zb-6', title: 'Volle zin: wanneer – wie – doet – wat – waar – met wie', tip: 'Lo staat vooraan. Met wie (ku …) sluit achteraan aan.' },
+  { block: 'zb-7', title: 'Vraag maken', tip: 'Vraagwoord vooraan, de rest blijft precies gelijk.' },
+  { block: 'zb-8', title: 'Twee zinnen verbinden', tip: 'Met pero, i, pasobra of ku plak je twee gewone zinnen aan elkaar.' }
+];
+
+export const blockSentenceById = Object.fromEntries(blockSentences.map((x) => [x.id, x])) as Record<string, BlockSentence>;

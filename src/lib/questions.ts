@@ -2,6 +2,8 @@
  * Vraaggenerator: zet de databank om in oefenvragen.
  */
 import {
+  blockSentenceById,
+  blockSentences,
   conversations,
   grammarById,
   grammarJudgmentById,
@@ -17,7 +19,9 @@ import {
   sentenceById,
   words,
   wordById,
+  type BlockSentence,
   type CategoryId,
+  type SlotRole,
   type Conversation,
   type GrammarId,
   type GrammarJudgment,
@@ -56,6 +60,8 @@ export interface BuildQuestion extends Base {
   prompt: string;
   answer: string;
   tokens: string[];
+  /** Bouwen met blokken: rollen per blok, getoond na controle. */
+  blocks?: { text: string; role: SlotRole }[];
 }
 export interface TranslateQuestion extends Base {
   kind: 'translate';
@@ -103,6 +109,7 @@ export function itemGrammar(itemId: string): GrammarId[] {
     return g ? [g.grammar] : [];
   }
   if (itemId.startsWith('gj-')) return grammarJudgmentById[itemId] ? [grammarJudgmentById[itemId].grammar] : [];
+  if (itemId.startsWith('zb-')) return blockSentenceById[itemId]?.grammar ?? [];
   if (itemId.startsWith('gt-')) return grammarTransformById[itemId] ? [grammarTransformById[itemId].grammar] : [];
   return [];
 }
@@ -228,6 +235,20 @@ export function translateFromSentence(s: Sentence, dir: Direction): TranslateQue
     answers: dir === 'nl-pap' ? [s.pap, ...(s.alt ?? [])] : [s.nl, ...(s.altNl ?? [])],
     review: s.review,
     audio: dir === 'pap-nl' ? s.audio : undefined
+  };
+}
+
+/** "Bouw de zin met blokken" – de zin in brokken (wie, doet, wat, waar…). */
+export function blocksFromSentence(b: BlockSentence): BuildQuestion {
+  return {
+    kind: 'build',
+    id: `blocks-${b.id}`,
+    itemIds: [b.id],
+    prompt: b.nl,
+    answer: b.parts.map((p) => p.text).join(' '),
+    tokens: shuffle(b.parts.map((p) => p.text)),
+    blocks: b.parts,
+    review: b.review
   };
 }
 
@@ -367,6 +388,7 @@ export function questionBank(): Question[] {
   for (const g of grammarQuestions) out.push(mcFromGrammar(g));
   for (const j of grammarJudgments) out.push(judgeFromGrammar(j));
   for (const g of grammarTransforms) out.push(transformFromGrammar(g));
+  for (const b of blockSentences) out.push(blocksFromSentence(b));
   for (const s of sentences) {
     out.push(mcFromSentence(s, 'nl-pap'));
     out.push(buildFromSentence(s));
@@ -391,6 +413,10 @@ export function questionForItem(itemId: string, kinds: QuestionKind[] = ['mc', '
   if (itemId.startsWith('gj-')) {
     const j = grammarJudgmentById[itemId];
     return j ? judgeFromGrammar(j) : null;
+  }
+  if (itemId.startsWith('zb-')) {
+    const b = blockSentenceById[itemId];
+    return b ? blocksFromSentence(b) : null;
   }
   if (itemId.startsWith('gt-')) {
     const g = grammarTransformById[itemId];
@@ -427,7 +453,10 @@ export function lessonSession(lesson: Lesson): Question[] {
   const qs: Question[] = [];
   for (const w of sample(ws, 4)) qs.push(mcFromWord(w, 'pap-nl'));
   for (const group of chunk(shuffle(ws), 5)) if (group.length >= 3) qs.push(matchFromWords(group));
-  for (const g of lesson.grammar) qs.push(...grammarDrill(g, 2, 1, 1));
+  for (const g of lesson.grammar) {
+    qs.push(...grammarDrill(g, 2, 1, 1));
+    if (grammarById[g]?.group === 'zinnen') qs.push(...sample(blockSentences.filter((b) => b.grammar.includes(g)), 2).map(blocksFromSentence));
+  }
   ss.forEach((s, i) => {
     const m = i % 3;
     if (m === 0) qs.push(mcFromSentence(s, 'nl-pap'));
@@ -466,7 +495,7 @@ export function mnemonicQuiz(learned?: ReadonlySet<GrammarId>, n = 10, rand = Ma
 
 export interface PracticeOptions {
   /** 'reply' = alleen "Wat antwoord je?" (reactieparen); 'grammar' = grammatica-training. */
-  kind: QuestionKind | 'mix' | 'reply' | 'grammar';
+  kind: QuestionKind | 'mix' | 'reply' | 'grammar' | 'blocks';
   /** Alleen dit grammatica-onderwerp (bij 'grammar'). */
   grammar?: GrammarId;
   category?: CategoryId | 'alle';
@@ -489,8 +518,13 @@ export function candidateItems(opts: PracticeOptions): string[] {
     .map((x) => x.id);
   if (opts.kind === 'order') {
     ids = [];
+  } else if (opts.kind === 'blocks') {
+    ids = blockSentences.map((b) => b.id);
   } else if (opts.kind === 'grammar' || opts.kind === 'judge') {
-    ids = opts.kind === 'judge' ? grammarIds.filter((id) => id.startsWith('gj-')) : grammarIds;
+    ids =
+      opts.kind === 'judge'
+        ? grammarIds.filter((id) => id.startsWith('gj-'))
+        : [...grammarIds, ...blockSentences.filter((b) => opts.grammar && b.grammar.includes(opts.grammar)).map((b) => b.id)];
   } else if (opts.kind === 'reply') {
     ids = resp;
   } else if (opts.kind === 'match') {
@@ -502,7 +536,8 @@ export function candidateItems(opts: PracticeOptions): string[] {
       ...sentences.filter((s) => !cat || s.category === cat).map((s) => s.id),
       ...words.filter((w) => !cat || w.category === cat).map((w) => w.id),
       ...resp,
-      ...(cat ? [] : grammarIds)
+      ...(cat ? [] : grammarIds),
+      ...(cat ? [] : blockSentences.map((b) => b.id))
     ];
   }
   if (opts.learned) ids = ids.filter((id) => itemAllowed(id, opts.learned!));
@@ -527,7 +562,7 @@ export function practiceSession(opts: PracticeOptions, rand = Math.random): Ques
   }
   const picked = pickByPriority(ids, opts.stats, Math.min(ids.length, n), Date.now(), rand);
   const kinds: QuestionKind[] =
-    opts.kind === 'mix' || opts.kind === 'reply' || opts.kind === 'grammar' ? ['mc', 'build', 'translate'] : [opts.kind];
+    opts.kind === 'mix' || opts.kind === 'reply' || opts.kind === 'grammar' || opts.kind === 'blocks' ? ['mc', 'build', 'translate'] : [opts.kind];
   const qs = picked.map((id) => questionForItem(id, kinds, rand)).filter((q): q is Question => !!q);
   if (opts.kind === 'mix') {
     const wordIds = picked.filter((id) => id.startsWith('w-'));
@@ -548,6 +583,9 @@ export function lessonItemIds(lessonIds: string[]): Set<string> {
     [...grammarQuestions, ...grammarJudgments, ...grammarTransforms]
       .filter((g) => l.grammar.includes(g.grammar))
       .forEach((g) => set.add(g.id));
+    blockSentences
+      .filter((b) => l.grammar.some((g) => grammarById[g]?.group === 'zinnen' && b.grammar.includes(g)))
+      .forEach((b) => set.add(b.id));
   }
   return set;
 }

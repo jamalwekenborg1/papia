@@ -354,7 +354,15 @@ export const words: Word[] = [
   w('kayente', 'kayente', 'warm / heet', 'vakantie'),
   w('mira', 'mira', 'zien', 'dagelijks'),
   w('ban', 'ban', 'laten we …', 'dagelijks'),
-  w('sinta', 'sinta', 'zitten / ga zitten', 'dagelijks')
+  w('sinta', 'sinta', 'zitten / ga zitten', 'dagelijks'),
+
+  // ── Uitbreiding 5: zinsbouw ─────────────────────────────
+  w('ei', 'ei', 'daar (e … ei = dat …)', 'dagelijks'),
+  w('tampoko', 'tampoko', 'ook niet', 'dagelijks'),
+  w('chiki', 'chikí', 'klein', 'dagelijks'),
+  w('kere', 'kere', 'geloven / denken', 'dagelijks'),
+  w('spera', 'spera', 'hopen / wachten', 'dagelijks'),
+  w('buki', 'buki', 'boek', 'winkelen')
 
 ];
 

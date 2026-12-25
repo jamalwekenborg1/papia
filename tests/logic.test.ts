@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { checkAnswer } from '../src/lib/answer';
 import { applyAnswer, priority, pickByPriority } from '../src/lib/srs';
 import { addXp, currentStreak, defaultProgress, recordAnswer, sanitize } from '../src/state/progress';
-import { candidateItems, practiceSession, itemAllowed, itemGrammar, transformFromGrammar, mnemonicQuiz, lessonSession, grammarTopicQuiz } from '../src/lib/questions';
-import { grammarTransforms, lessonById, type GrammarId } from '../src/data';
+import { candidateItems, practiceSession, itemAllowed, itemGrammar, blocksFromSentence, transformFromGrammar, mnemonicQuiz, lessonSession, grammarTopicQuiz } from '../src/lib/questions';
+import { blockSentences, grammarTransforms, lessonById, type GrammarId } from '../src/data';
+import { normalize } from '../src/lib/answer';
 
 describe('antwoordcontrole', () => {
   it('negeert hoofdletters en leestekens', () => expect(checkAnswer('mi ta kome', ['Mi ta kome.']).result).toBe('exact'));
@@ -173,5 +174,25 @@ describe('grammatica-training', () => {
     const qs = grammarTopicQuiz('ku');
     expect(qs[0].id).toBe('mnemo-ku');
     expect(qs.length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('zinsbouw met blokken', () => {
+  it('blokvraag is op te lossen met de blokken', () => {
+    for (const b of blockSentences) {
+      const q = blocksFromSentence(b);
+      expect(q.tokens.length).toBe(b.parts.length);
+      expect(normalize(b.parts.map((p) => p.text).join(' '))).toBe(normalize(q.answer));
+      expect(q.blocks).toEqual(b.parts);
+    }
+  });
+  it('oefenmodus blocks geeft alleen blokvragen', () => {
+    const qs = practiceSession({ kind: 'blocks', stats: {}, count: 10 });
+    expect(qs.length).toBe(10);
+    expect(qs.every((q) => q.kind === 'build' && !!q.blocks)).toBe(true);
+  });
+  it('zinsbouw-les bevat blokvragen', () => {
+    const qs = lessonSession(lessonById['l-61']);
+    expect(qs.some((q) => q.kind === 'build' && !!q.blocks)).toBe(true);
   });
 });

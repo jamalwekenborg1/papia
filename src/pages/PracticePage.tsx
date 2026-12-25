@@ -10,6 +10,7 @@ const modes = [
   { id: 'mix', label: 'Mix', desc: 'Alle soorten vragen door elkaar', icon: 'shuffle' },
   { id: 'reply', label: 'Wat antwoord je?', desc: 'Reageer op wat iemand tegen je zegt', icon: 'chat' },
   { id: 'order', label: 'Gesprek op volgorde', desc: 'Zet de zinnen van een gesprek in de goede volgorde', icon: 'swap' },
+  { id: 'blocks', label: 'Bouwen met blokken', desc: 'Zet de zinsdelen (wie, doet, wat, waar…) op hun plek', icon: 'cards' },
   { id: 'grammar', label: 'Grammatica-training', desc: 'Invullen, goed of fout en zinnen ombouwen', icon: 'lightbulb' },
   { id: 'judge', label: 'Goed of fout?', desc: 'Zie jij de grammaticafout?', icon: 'check' },
   { id: 'ezelsbrug', label: 'Ezelsbruggetjes-quiz', desc: 'Wat betekent dit grammaticawoord?', icon: 'star' },

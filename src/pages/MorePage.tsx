@@ -6,6 +6,7 @@ import { useInstallPrompt } from '../lib/install';
 const links = [
   { to: '/gespreksbasis', icon: 'chat', label: 'Gespreksbasis', sub: 'Een gesprek beginnen en terugpraten' },
   { to: '/grammatica', icon: 'lightbulb', label: 'Grammatica', sub: 'Uitleg en ezelsbruggetjes' },
+  { to: '/zinsbouw', icon: 'cards', label: 'Zinsbouw', sub: 'Zo bouw je een zin – stap voor stap' },
   { to: '/ezelsbruggetjes', icon: 'star', label: 'Ezelsbruggetjes', sub: 'Geheugensteuntjes, kaarten en quiz' },
   { to: '/oefen/grammar', icon: 'target', label: 'Grammatica-training', sub: 'Invullen, goed of fout, ombouwen' },
   { to: '/gesprekken', icon: 'chat', label: 'Gesprekken', sub: 'Praktische vakantiegesprekken' },
